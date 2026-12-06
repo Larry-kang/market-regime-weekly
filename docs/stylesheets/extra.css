@@ -192,3 +192,10 @@ body { background:var(--report-paper); }
 .observatory-spark polyline { fill:none; stroke:currentColor; stroke-width:2; }
 .observatory-spark circle { fill:currentColor; }
 .observatory-spark .observatory-mid { stroke:var(--md-default-fg-color--light); stroke-dasharray:3 4; stroke-width:.7; }
+
+.close-date-panel { border:1px solid var(--md-default-fg-color--lightest); border-radius:.7rem; padding:.65rem .85rem; margin:.85rem 0; }
+.md-typeset .close-date-panel h2 { font-size:1rem; margin:0 0 .35rem; font-weight:700; }
+.close-date-panel p { margin:.35rem 0 0; font-size:.78rem; }
+.md-typeset .close-date-panel ul { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr)); gap:.3rem .55rem; list-style:none; margin:.45rem 0; padding:0; }
+.md-typeset .close-date-panel li { display:grid; margin:0; padding:.22rem .45rem; border-radius:.25rem; background:var(--md-code-bg-color); }
+.close-date-panel time { font-variant-numeric:tabular-nums; }
