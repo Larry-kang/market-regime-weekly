@@ -13,6 +13,7 @@ hide:
     <legend>比較方式</legend>
     <label><input type="radio" name="mode" value="assets" checked><span>不同標的</span></label>
     <label><input type="radio" name="mode" value="frequency"><span>每月 vs 每週</span></label>
+    <label><input type="radio" name="mode" value="lump"><span>單筆 vs 定投</span></label>
   </fieldset>
   <fieldset class="dca-ranges">
     <legend>一鍵比較</legend>
@@ -61,6 +62,7 @@ hide:
   <header class="dca-results-head">
     <h2 id="dca-results">比較結果</h2>
     <p data-period></p>
+    <p data-lump-note hidden></p>
   </header>
   <div data-metrics class="dca-metrics"></div>
   <figure class="dca-figure">
@@ -68,6 +70,10 @@ hide:
     <ul data-legend class="dca-legend"></ul>
     <div data-chart></div>
   </figure>
+  <details class="dca-custom" data-rolling hidden>
+    <summary>換個月開始，結果會不同嗎？</summary>
+    <p></p>
+  </details>
 </section>
 </section>
 
@@ -88,5 +94,6 @@ hide:
 - 兩組都使用同一比較幣別與同一預算（預設 TWD，可切 USD）。外幣標的用報價日期之前最近的 USD/TWD 歷史匯率（最多回看 7 個日曆日）換算買入與估值；缺匯率時縮短可用期間，不用今日匯率補。使用同一幣別且無需換匯的組合不依賴匯率。估值隨各標的下一筆報價重算，休市不假造報價。
 - 預設「含息再投入」使用調整後收盤價（Adj Close）近似配息再投入，不另加配息。取消勾選藉收盤價（Close）比較單純的價格變動，保留來源已做的拆股／分割調整。兩種模式使用同一組具備兩種報價的日期，均模擬零股，不含手續費、稅、滑價或現金利息。大盤指數、期貨序列、VIX、DXY、殖利率和匯率不是定投標的。來源：[已公開的歷史日線](https://github.com/Larry-kang/market-regime-weekly/tree/main/data/market_history)。
 - 月扣以每月 1 日為排程日；週扣將同一月預算平均分在該月各星期一，尾差以所選幣別的最小試算單位（0.01）分配。兩者都在排程當日或當月下一個可用收盤價買入；當月不再有報價時，該筆保留為現金。週扣與月扣的期末累計投入相同。
+- 單筆 vs 定投使用同一標的，單筆在起始月第一個可用收盤投入「完整月數 × 月預算」。定投按月買；兩組期末累計投入相同。滾動起點只計相同長度的有效歷史視窗，單筆領先比例不是未來勝率。
 - 計算只接受已結束的月份。YTD 從今年 1 月算到最新一個可比較的完整月份；「最長」使用兩組設定共用的最新連續歷史期間。期末估值沿用各標的於該期最後可用報價，結果會標示報價日。最大回撤用換成比較幣別後、所選口徑的收盤序列計算，不拿未扣款的時間或追加投入影響回撤。
 - 這是歷史情境試算，不是預測或投資建議。投入金額與試算結果只留在瀏覽器；歷史報價只從本站下載。

@@ -1,6 +1,6 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {availableRanges, monthWindow, parseQuotes, simulate} from "../docs/assets/dca-core.js";
+import {availableRanges, monthWindow, parseQuotes, rollingLumpGap, simulate} from "../docs/assets/dca-core.js";
 const june = monthWindow("2026-06","2026-06","2026-07");
 const quotes=[["2026-06-01",100],["2026-06-08",80],["2026-06-15",100],["2026-06-22",100],["2026-06-29",100],["2026-06-30",100]];
 
@@ -105,4 +105,27 @@ test("toggle changes price basis without changing available dates or contributio
   assert.ok(Math.abs(withIncome.value - 100 / 90 * 100) < 1e-8);
   assert.equal(withoutIncome.value, 100);
   assert.throws(() => parseQuotes("Date,Adj Close\n2026-06-01,90", {includeDividends:false}), /收盤價欄位/);
+});
+
+test("lump matches one month, then differs on a rising two-month price path", () => {
+  const history=[["2026-05-04",100],["2026-05-29",150],["2026-06-01",200],["2026-06-30",300]];
+  const may=monthWindow("2026-05","2026-05","2026-07");
+  assert.equal(simulate(history,may,10000,"lump").value,simulate(history,may,10000).value);
+  const window=monthWindow("2026-05","2026-06","2026-07");
+  const lump=simulate(history,window,10000,"lump"), dca=simulate(history,window,10000);
+  assert.equal(lump.paid,200); assert.equal(lump.paid,dca.paid);
+  assert.equal(lump.orders,1); assert.equal(dca.orders,2);
+  assert.equal(lump.value,600); assert.equal(dca.value,450);
+  assert.equal(lump.series[0].paid,0);
+  assert.equal(lump.series[3].paid,200);
+});
+
+test("rolling lump compares same-length completed windows without counting ties as wins", () => {
+  const history=[["2026-04-01",100],["2026-04-30",100],["2026-05-01",200],["2026-05-29",200],["2026-06-01",100],["2026-06-30",100],["2026-07-01",9999]];
+  const matched=rollingLumpGap(history,2,"2026-07");
+  assert.equal(matched.count,2); assert.equal(matched.wins,1); assert.equal(matched.ties,0);
+  assert.ok(Math.abs(matched.median-.125)<1e-9);
+  assert.ok(Math.abs(matched.worst+.25)<1e-9);
+  assert.equal(rollingLumpGap(history,1,"2026-07").ties,3);
+  assert.equal(rollingLumpGap(history,4,"2026-07"),null);
 });
