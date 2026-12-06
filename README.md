@@ -2,7 +2,7 @@
 
 公開市場週報與共用 Market Data Hub。
 
-網站：<https://larry-kang.github.io/market-regime-weekly/>
+網站：<https://market.larrykang.com/>
 
 本 repo 有兩個明確責任：
 
