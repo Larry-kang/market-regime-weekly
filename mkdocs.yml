@@ -6,6 +6,7 @@ edit_uri: edit/main/docs/
 
 nav:
   - 首頁: index.md
+  - DCA 歷史試算: dca.md
   - 最新日報:
       - 最新總覽: daily/index.md
   - 最新週報:
@@ -35,6 +36,11 @@ theme:
 
 extra_css:
   - stylesheets/extra.css
+  - stylesheets/dca.css
+
+extra_javascript:
+  - path: assets/dca-ui.js
+    type: module
 
 markdown_extensions:
   - admonition
