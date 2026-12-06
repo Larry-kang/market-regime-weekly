@@ -24,6 +24,46 @@ export function parseQuotes(csv) {
   return [...rows].sort(([a], [b]) => a.localeCompare(b));
 }
 
+function shiftMonth(month, offset) {
+  const d = new Date(utc(month + "-01"));
+  d.setUTCMonth(d.getUTCMonth() + offset);
+  return iso(d.getTime()).slice(0, 7);
+}
+
+// Only compare against months both histories can simulate. Never pad pre-listing months.
+export function availableRanges(histories, now = new Date().toISOString().slice(0, 7)) {
+  const ranges = {ytd: null, "1y": null, "3y": null, "5y": null, "10y": null, max: null};
+  if (!histories.length || histories.some(rows => !rows.length)) return ranges;
+  const bounds = histories.map(rows => {
+    const months = new Map();
+    for (const [date] of rows) {
+      const month = date.slice(0, 7), time = utc(date);
+      if (!months.has(month)) months.set(month, {first: time, last: time});
+      else months.get(month).last = time;
+    }
+    return months;
+  });
+  const latestFirst = histories.map(rows => rows[0][0].slice(0, 7)).sort().at(-1);
+  const earliestLast = histories.map(rows => rows.at(-1)[0].slice(0, 7)).sort()[0];
+  const validStart = m => bounds.every(b => b.has(m) && b.get(m).first - utc(m + "-01") <= 7 * DAY);
+  let to = [shiftMonth(now, -1), earliestLast].sort()[0];
+  for (; to >= latestFirst; to = shiftMonth(to, -1)) {
+    const lastDay = utc(shiftMonth(to, 1) + "-01") - DAY;
+    if (!bounds.every(b => b.has(to) && lastDay - b.get(to).last <= 7 * DAY)) continue;
+    let earliest = null;
+    for (let m = to; m >= latestFirst && bounds.every(b => b.has(m)); m = shiftMonth(m, -1)) {
+      if (validStart(m)) earliest = m;
+    }
+    if (!earliest) continue;
+    const range = from => from >= earliest && from <= to && validStart(from) ? {from, to} : null;
+    ranges.max = range(earliest);
+    ranges.ytd = range(now.slice(0, 4) + "-01");
+    for (const years of [1, 3, 5, 10]) ranges[years + "y"] = range(shiftMonth(to, 1 - years * 12));
+    break;
+  }
+  return ranges;
+}
+
 export function monthWindow(from, to, now = new Date().toISOString().slice(0, 7)) {
   const pattern = /^\d{4}-(0[1-9]|1[0-2])$/;
   if (!pattern.test(from) || !pattern.test(to) || from > to || to >= now) {
@@ -35,7 +75,6 @@ export function monthWindow(from, to, now = new Date().toISOString().slice(0, 7)
     d.setUTCMonth(d.getUTCMonth() + 1);
     const after = d.getTime();
     months.push({start, after});
-    if (months.length > 120) throw new Error("最多比較 120 個月。");
     start = after;
   }
   return months;
@@ -55,8 +94,14 @@ export function simulate(quotes, months, monthlyCents, weekly = false) {
   const quotesByDate = new Map(selected);
   const contributions = new Map();
   const purchases = new Map();
+  const byMonth = new Map();
+  for (const row of selected) {
+    const key = row[0].slice(0, 7);
+    if (!byMonth.has(key)) byMonth.set(key, []);
+    byMonth.get(key).push(row);
+  }
   for (const {start, after} of months) {
-    const dates = selected.filter(([date]) => date >= iso(start) && date < iso(after));
+    const dates = byMonth.get(iso(start).slice(0, 7)) ?? [];
     if (!dates.length) throw new Error(iso(start).slice(0, 7) + " 缺少整月報價，無法公平比較。");
     const slots = [];
     if (weekly) {

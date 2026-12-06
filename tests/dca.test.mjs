@@ -1,6 +1,6 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {monthWindow, parseQuotes, simulate} from "../docs/assets/dca-core.js";
+import {availableRanges, monthWindow, parseQuotes, simulate} from "../docs/assets/dca-core.js";
 const june = monthWindow("2026-06","2026-06","2026-07");
 const quotes=[["2026-06-01",100],["2026-06-08",80],["2026-06-15",100],["2026-06-22",100],["2026-06-29",100],["2026-06-30",100]];
 
@@ -37,4 +37,40 @@ test("every week uses exactly the same cents as monthly across different month l
   assert.equal(monthly.paid,200.02);
   assert.equal(weekly.paid,monthly.paid);
   assert.ok(Math.abs(weekly.value-monthly.value)<1e-8);
+});
+
+const monthsOf = (from, to) => monthWindow(from, to, "2040-01").flatMap(({start,after}) =>
+  [start+86400000,after-86400000].map(day=>[new Date(day).toISOString().slice(0,10),100]));
+
+test("compares exact lookbacks and full overlapping history, without the 120-month cap",()=>{
+  const btc=monthsOf("2016-08","2026-12"), qqq=monthsOf("2016-09","2026-11");
+  const ranges=availableRanges([btc,qqq],"2026-12");
+  assert.deepEqual(ranges.ytd,{from:"2026-01",to:"2026-11"});
+  assert.deepEqual(ranges["1y"],{from:"2025-12",to:"2026-11"});
+  assert.deepEqual(ranges["3y"],{from:"2023-12",to:"2026-11"});
+  assert.deepEqual(ranges["5y"],{from:"2021-12",to:"2026-11"});
+  assert.deepEqual(ranges["10y"],{from:"2016-12",to:"2026-11"});
+  assert.deepEqual(ranges.max,{from:"2016-09",to:"2026-11"});
+  const months=monthWindow(ranges.max.from,ranges.max.to,"2026-12");
+  assert.equal(months.length,123);
+  assert.equal(simulate(btc,months,100).paid,123);
+});
+
+test("disables presets before listing and excludes sparse terminal months and a mid-month listing",()=>{
+  const btc=monthsOf("2021-01","2026-12");
+  const ibit=[["2024-01-11",100],["2024-01-31",100],...monthsOf("2024-02","2026-10"),["2026-11-04",100]];
+  const ranges=availableRanges([btc,ibit],"2026-12");
+  assert.deepEqual(ranges.max,{from:"2024-02",to:"2026-10"});
+  assert.equal(ranges["3y"],null);
+  assert.equal(ranges["5y"],null);
+  assert.equal(ranges["10y"],null);
+  assert.deepEqual(ranges.ytd,{from:"2026-01",to:"2026-10"});
+});
+
+test("a missing middle month limits overlap; YTD is unavailable in January",()=>{
+  const quotes=monthsOf("2024-01","2026-12").filter(([d])=>!d.startsWith("2026-05"));
+  const ranges=availableRanges([quotes],"2027-01");
+  assert.deepEqual(ranges.max,{from:"2026-06",to:"2026-12"});
+  assert.equal(ranges.ytd,null);
+  assert.equal(ranges["1y"],null);
 });
