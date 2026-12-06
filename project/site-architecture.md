@@ -1,0 +1,51 @@
+# 網站結構與資料流（已上線）
+
+核對：2026-12-06，正式站基準 main `9fdd00d`、Pages 部署 `47654094143`。本文件描述已上線能力；施工項目見 [功能規劃](market-site-roadmap.md)。
+
+## 入口與現況
+
+| 路徑 | 內容與資料口徑 |
+| --- | --- |
+| `/` | 市場摘要、8 個核心標的的週期／短線與各自的完成收盤日、日週報入口、兩份已發布週報比較 |
+| `/market/{btc,taiex,sp500,qqq,gold,us10y,dxy,vix}/` | 同批完成收盤行情重算的階段、短線、均線、RSI、MACD；資料不足或過舊不顯示新判斷 |
+| `/observatory/` | BTC／QQQ 的短中長期描述與風險背景；BTC 情緒用 Alternative.me、QQQ 另顯示 VIX，不是美股恐懼貪婪指數 |
+| `/dca/` | 不同標的、每月 vs 每週；36 個可試算標的、9 條獨立參考序列；新台幣／美元、快速區間及自訂、含息切換（預設開啟） |
+| `/daily/`、`/weekly/` 與日期子頁 | 保留當期產出時的日報／週報，不由最新行情覆寫既有歸檔 |
+| `/data/universe.json`、`/data/latest.json` | 供下游重用的標的契約、價格與指標快照；以穩定 key 存取，日期勿視為即時 |
+| `/assets/dca-history/*.csv.gz` | 同次網站建置發布的歷史行情；瀏覽器直接從本站讀取，不向行情供應商即時查價格 |
+
+公開入口為 `http://market.larrykang.com/`。GitHub Pages 設定自訂網域，舊 github.io 路徑轉到它；網站設定的 canonical 是 HTTPS，但核對時 Pages 憑證尚未就緒、未開 Enforce HTTPS。不要把 canonical 當成可連線的證據。
+
+Material for MkDocs 每個頁面共用主題與導覽。主題預設跟隨作業系統，頁首可切亮色、暗色並記住手動選擇；外觀不影響任何資料或試算。
+
+## 程式與資料責任
+
+| 層 | 檔案 | 責任 |
+| --- | --- | --- |
+| 資料蒐集 | `scripts/update_market_data.py`、`market_universe.py`、`market_snapshot.py` | Yahoo Finance 日線公開行情分發；更新並保存 gzip 歷史、產生 manifest／最新快照 |
+| 保存層 | `data/market_history/`、`docs/data/` | 日線欄位 Date、OHLC、Adj Close、Volume；不含逐筆配息、股數、流通量、基金淨資產或金屬存量 |
+| 歷史報表 | `scripts/generate_site.py`、`site_ext.py`、`validate_generated_site.py` | 按日／週從 cache 產生並驗證歷史快照；模板不授權交易 |
+| 網站建置 | `mkdocs.yml`、`scripts/live_market_layout.py`、`close_date_layout.py`、`report_layout.py` | 依已保存且完成收盤的日線重算首頁與標的頁；不改回原始報表或採集 |
+| 觀察室 | `scripts/observatory.py`、`observatory_layout.py` | 共用收盤截點，情緒資料在 Pages 建置時可選抓取，失敗仍能發布其他內容 |
+| 試算 | `scripts/dca_universe_layout.py`、`docs/assets/dca-core.js`、`dca-ui.js` | 動態選項、資料封裝、瀏覽器內計算與繪圖；參考圖不當成可交易標的 |
+
+截止核對：manifest 與各歷史檔支援 **45 條序列**；其中 36 可試算、9 供參考。當時 `latest.json` 尚只有 36 個 key，新增 9 檔已提供歷史但待後續採集重建快照；勿把兩者的筆數混為一談。公開市場頁維持 8 個。週期與短線皆是描述性規則，不是經驗證的買入／賣出訊號。[#10](https://github.com/Larry-kang/market-regime-weekly/pull/10) 僅研究草稿。
+
+## 例行更新
+
+| 台灣時間 | Workflow | 更新 |
+| --- | --- | --- |
+| 每日 08:20、平日 13:50 | `update-market-data.yml` | 更新資料層；必要來源失敗時不發布新快照 |
+| 平日 14:10 | `generate-daily.yml` | 用 cache 產生日報 |
+| 週一 09:05 | `generate-weekly.yml` | 用 cache 產生週報 |
+| main push、成功的上述工作之後或手動 | `deploy.yml` | checkout main → MkDocs strict build → Pages；不保證與排程同分鐘上線 |
+| PR 或手動 | `ci.yml` | Python、Node、strict build、連結／錨點檢查 |
+
+日線依市場區分完成時間；BTC 是 UTC 日線，台灣 08:00 完成前一日。首頁與行情日期可以先前進，史料日期不會因此重寫。勿拿盤中 bar、休市日或缺值補做最新判斷。GitHub repo 公開但 Pages 由 main 部署；核對時 main 尚未設保護，不能假設所有更新都經 PR gate。規則若調整須保留採集存檔。
+
+## 本次核對發現
+
+- 舊 README 已寫 45 條，但清單漏列新增的 4 檔台股及 5 檔美股；本次補齊。
+- 舊描述只提到日報和週報，漏列 DCA、觀察室、最新行情驅動的頁面、含息切換和主題；本文件列出。
+- 舊部署描述把所有產物都當成 Git 提交；歷史、快照和報表有提交，Pages HTML 與打包行情是建置產物，不提交。
+- 資產排行、單筆 vs 定投、滾動回測與組合再平衡均尚未正式上線。

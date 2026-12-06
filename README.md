@@ -2,7 +2,9 @@
 
 公開市場週報與共用 Market Data Hub。
 
-網站：<https://market.larrykang.com/>
+網站：<http://market.larrykang.com/>
+
+專案文件：[網站結構與資料流](project/site-architecture.md) · [功能規劃](project/market-site-roadmap.md)
 
 本 repo 有兩個明確責任：
 
@@ -56,6 +58,8 @@ GitHub Pages 對應固定路徑：
 | 台股與目前策略標的 | `0050.TW`, `0056.TW`, `00713.TW`, `00878.TW`, `00662.TW`, `00670L.TW`, `00685L.TW` |
 | 現金流／防禦／特殊 ETF | `BOXX`, `QQQI`, `SPYI`, `SPCX` |
 | 科技／半導體脈絡 | `NVDA`, `TSM`, `TSLA`, `SMH` |
+| 台股個股 | `2330.TW`, `2317.TW`, `2454.TW`, `2308.TW` |
+| 美股個股 | `AAPL`, `MSFT`, `GOOGL`, `AMZN`, `META` |
 
 其中 `required=true` 的核心市場、目前持倉與主要策略資料若抓取失敗，更新 workflow 會 fail closed；較新的候選工具屬 optional，單一來源暫時缺失時不阻塞整個 Hub，並由快照中的 freshness / status 反映。
 
@@ -104,7 +108,7 @@ Data Universe 的增加不會自動增加公開標的頁。
 - **14:10 台灣時間，週一至週五**：使用 repo 內 cache 產生公開日報，不再由每次 data refresh 觸發。
 - **每週一 09:05 台灣時間**：產生公開週報。
 - 價格更新、日報與週報均保留 `workflow_dispatch`。
-- GitHub Pages 會在資料或文件 push 後自動建置發布。
+- GitHub Pages 在 main push 或資料／日週報 workflow 成功後建置發布，亦可手動執行。
 
 Yahoo Finance 是資料分發來源；不同標的可能有交易所延遲、休市、代理商品與資料缺漏限制。資料層保留 `status`、`latest_date` 與 `generated_at`，下游必須檢查 freshness，不得把 stale value 當即時值。
 
@@ -122,4 +126,4 @@ mkdocs build --strict
 
 ## 部署
 
-所有自動產物均由 GitHub Actions 產生並 commit。Data Hub 與報表 generation 已解耦，讓其他專案能只依賴市場資料，不必觸發或解析公開報表。
+行情快照、歷史行情及報表由 GitHub Actions 更新並提交；Pages HTML 和發布用的歷史檔屬建置產物，不提交。Data Hub 與報表分離，讓其他專案只依賴行情，不必觸發或解析公開報表。
