@@ -24,6 +24,21 @@ nav:
 theme:
   name: material
   language: zh-TW
+  palette:
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: 切換為亮色
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/weather-sunny
+        name: 切換為暗色
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/weather-night
+        name: 跟隨系統主題
   features:
     - navigation.instant
     - navigation.sections
