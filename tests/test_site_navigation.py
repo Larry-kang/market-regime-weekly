@@ -23,7 +23,7 @@ class SiteNavigationTests(unittest.TestCase):
         self.assertIn("weekly/2026-07-27/", html)
         self.assertIn("daily/2026-07-27/", html)
         self.assertLess(html.index("讀最新日報"), html.index("市場摘要"))
-        self.assertLess(html.index("讀本週週報"), html.index("市場摘要"))
+        self.assertLess(html.index("讀最新週報"), html.index("市場摘要"))
         self.assertEqual(html.count('href="daily/2026-07-27/"'), 1)
         self.assertEqual(html.count('href="weekly/2026-07-27/"'), 1)
         self.assertNotIn("weekly/2026-07-27.md", html)
@@ -39,7 +39,7 @@ class SiteNavigationTests(unittest.TestCase):
         mkdocs = (ROOT / "mkdocs.yml").read_text(encoding="utf-8")
 
         self.assertIsNone(re.search(r"weekly/\d{4}-\d{2}-\d{2}\.md", mkdocs))
-        self.assertIn("最新總覽: weekly/index.md", mkdocs)
+        self.assertIn("週報歸檔: weekly/index.md", mkdocs)
 
     def test_weekly_index_puts_latest_report_first(self) -> None:
         report_files = [
@@ -116,7 +116,7 @@ class SiteNavigationTests(unittest.TestCase):
         css = (ROOT / "docs/stylesheets/extra.css").read_text(encoding="utf-8")
         self.assertIn("@media (max-width: 768px)", css)
         self.assertIn("overflow-x: auto", css)
-        self.assertIn(".card-grid", css)
+        self.assertIn(".thread-feed", css)
 
     def test_ndx_is_removed_and_qqq_is_retained(self) -> None:
         mkdocs = (ROOT / "mkdocs.yml").read_text(encoding="utf-8")

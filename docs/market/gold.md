@@ -8,7 +8,7 @@ date: 2026-12-04
 <div class="thread-feed">
   <div class="thread-card thread-connector">
     <div class="thread-meta"><span class="thread-avatar"></span><span class="thread-badge">目前結論</span><span>黃金 / 復甦</span></div>
-    <p>**階段：復甦**。可小量布局。</p>
+    <p><strong>階段：復甦</strong>。可小量布局。</p>
   </div>
 
   <div class="thread-card thread-connector">

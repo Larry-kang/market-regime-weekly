@@ -7,10 +7,8 @@ edit_uri: edit/main/docs/
 nav:
   - 首頁: index.md
   - DCA 歷史試算: dca.md
-  - 最新日報:
-      - 最新總覽: daily/index.md
-  - 最新週報:
-      - 最新總覽: weekly/index.md
+  - 日報歸檔: daily/index.md
+  - 週報歸檔: weekly/index.md
   - 標的頁:
       - BTC: market/btc.md
       - TAIEX: market/taiex.md
@@ -58,7 +56,7 @@ markdown_extensions:
       permalink: true
 
 hooks:
-  - scripts/daily_mobile.py
+  - scripts/report_layout.py
 
 plugins:
   - search

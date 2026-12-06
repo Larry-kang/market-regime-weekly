@@ -135,7 +135,7 @@ def render_weekly_index_page(report_files: list[Path], latest_report: str, snaps
 ## 本週週報結論（{latest_report} 產出）
 {stage_summary}
 
-即時階段以[首頁](../)與各[標的頁](../market/btc/)為準；下表是本週週報產出時的快照，不會隨日報重算。
+以上為週報產出時的快照，不會隨日報重算。最新階段以[首頁](../index.md)的各標的狀態為準。
 
 ## 歷史歸檔
 {archives}

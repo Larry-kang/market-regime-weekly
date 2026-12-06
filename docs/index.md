@@ -2,7 +2,7 @@
 
 <nav class="report-entries" aria-label="最新報告">
   <a class="report-entry" href="daily/2026-12-04/"><strong>讀最新日報</strong><span>2026-12-04 台灣市場日報</span></a>
-  <a class="report-entry" href="weekly/2026-11-30/"><strong>讀本週週報</strong><span>2026-11-30 台灣市場週報</span></a>
+  <a class="report-entry" href="weekly/2026-11-30/"><strong>讀最新週報</strong><span>2026-11-30 台灣市場週報</span></a>
 </nav>
 
 <p class="report-archives"><a href="daily/">日報歷史索引</a> <a href="weekly/">週報歷史索引</a></p>

@@ -8,7 +8,7 @@ date: 2026-12-04
 <div class="thread-feed">
   <div class="thread-card thread-connector">
     <div class="thread-meta"><span class="thread-avatar"></span><span class="thread-badge">目前結論</span><span>DXY / 復甦</span></div>
-    <p>**階段：復甦**。若美元回落可提高風險偏好。</p>
+    <p><strong>階段：復甦</strong>。若美元回落可提高風險偏好。</p>
   </div>
 
   <div class="thread-card thread-connector">

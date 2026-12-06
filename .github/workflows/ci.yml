@@ -45,3 +45,6 @@ jobs:
 
       - name: MkDocs strict build
         run: mkdocs build --strict
+
+      - name: Check generated links and anchors
+        run: python scripts/check_built_site.py

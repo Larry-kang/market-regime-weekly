@@ -8,7 +8,7 @@ date: 2026-12-04
 <div class="thread-feed">
   <div class="thread-card thread-connector">
     <div class="thread-meta"><span class="thread-avatar"></span><span class="thread-badge">目前結論</span><span>美國 10Y / 牛初</span></div>
-    <p>**階段：牛初**。若趨勢穩定可視為順風。</p>
+    <p><strong>階段：牛初</strong>。若趨勢穩定可視為順風。</p>
   </div>
 
   <div class="thread-card thread-connector">

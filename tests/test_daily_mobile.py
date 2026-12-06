@@ -1,7 +1,7 @@
 import unittest
 from types import SimpleNamespace
 
-from scripts.daily_mobile import add_mobile_cards, on_post_page
+from scripts.report_layout import add_mobile_cards, on_post_page
 
 
 def comparison(with_freshness=True):
@@ -21,7 +21,8 @@ class DailyMobileTests(unittest.TestCase):
     def test_daily_cards_preserve_the_table_and_report_values(self):
         table = comparison()
         result = add_mobile_cards(table, "2026-12-04")
-        self.assertIn(f'<div class="daily-table-desktop">{table}</div>', result)
+        self.assertIn('class="daily-table-desktop" role="region" tabindex="0"', result)
+        self.assertIn(f'>{table}</div>', result)
         self.assertIn("<h3>S&amp;P 500</h3>", result)
         self.assertIn("<dt>7 日報酬</dt><dd>+2.5%</dd>", result)
         self.assertIn("<dt>資料日期</dt><dd>2026-12-03</dd>", result)
