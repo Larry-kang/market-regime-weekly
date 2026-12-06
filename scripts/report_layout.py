@@ -203,6 +203,11 @@ def on_page_content(html, page, config, files):
         tool = files.get_file_from_path("dca.md")
         cta = link(page, tool, "開啟 DCA 試算 →", ' class="report-tool-link"')
         html = html.replace('<p class="report-archives">', '<p class="report-archives">' + cta + " ", 1)
+        html = re.sub(
+            r'(<p class="report-archives">.*?</p>)',
+            r'\1<p class="related-tools"><a href="https://lab.larrykang.com/tools/">Larry Lab：探索其他財金試算工具 →</a></p>',
+            html, count=1,
+        )
         html = re.sub(r"(<h1\b)", r'<p class="page-kicker">市場觀察 · 日報與週報</p>\1', html, count=1)
         html += phase_brief(page, files)
     if source == "index.md" or source.startswith("market/"):
