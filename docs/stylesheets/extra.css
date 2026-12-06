@@ -175,3 +175,11 @@ body { background:var(--report-paper); }
   .md-typeset .phase-changes summary { font-size:.72rem; padding-inline:.39rem; }
   .md-typeset .phase-evidence dl { grid-template-columns:minmax(4.5rem,40%) minmax(0,1fr); }
 }
+
+.signal-lab-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); align-items: start; }
+.signal-lab-card { min-width: 0; overflow-wrap: anywhere; padding: 14px; border: 1px solid var(--md-default-fg-color--lightest); border-radius: 12px; background: var(--md-default-bg-color); }
+.signal-lab-card h3 { margin: 0 0 .45rem; font-size: .82rem; }
+.signal-lab-card strong { font-size: 1rem; }
+.signal-lab-card details { margin-bottom: 0; }
+.signal-lab-card dl { margin-bottom: 0; }
+.signal-lab-card dd { margin-inline-start: 0; margin-bottom: .45rem; }
