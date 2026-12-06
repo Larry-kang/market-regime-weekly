@@ -126,7 +126,7 @@ def render_homepage(latest_date: str, latest_report: str, snaps: dict[str, dict]
 def render_weekly_index_page(report_files: list[Path], latest_report: str, snaps: dict[str, dict]) -> str:
     rows = [[spec["label"], snaps[spec["key"]]["stage"], gs.advice_for(spec, snaps[spec["key"]]["stage"])] for spec in gs.ASSETS]
     stage_summary = gs.table(["標的", "階段", "判斷結果"], rows)
-    archives = "\n".join([f'<a href="{p.stem}/">{p.stem} 台灣市場週報</a><br>' for p in report_files]) if report_files else "- 尚無報告"
+    archives = gs.render_archive_months(report_files, "台灣市場週報")
     return f"""# 最新週報
 
 ## 最新一則

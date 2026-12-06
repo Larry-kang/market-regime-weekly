@@ -367,3 +367,81 @@ body {
     content: none;
   }
 }
+
+/* Compact editorial reading: ink, paper, one accent, and quiet rules. */
+:root {
+  --report-ink: #17223a;
+  --report-secondary: #43566c;
+  --report-rule: #ccd6df;
+  --report-accent: #285783;
+}
+body { background: #f8fafc; }
+.md-header, .md-tabs { background: #fff; backdrop-filter: none; }
+.md-typeset h1 {
+  color: var(--report-ink);
+  font-size: clamp(1.7rem, 3.4vw, 2.55rem);
+  line-height: 1.22;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.md-typeset h2 {
+  padding-left: 0;
+  padding-top: 0.55rem;
+  border-left: 0;
+  border-top: 1px solid var(--report-rule);
+  color: var(--report-ink);
+  font-weight: 700;
+}
+.md-typeset article p, .md-typeset p { line-height: 1.75; }
+.md-typeset article :is(table, time, .report-date, .daily-card dd) { font-variant-numeric: tabular-nums; }
+.md-typeset .thread-feed { gap: 0; }
+.md-typeset .thread-card {
+  border: 0;
+  border-bottom: 1px solid var(--report-rule);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0.75rem 0;
+}
+.md-typeset .thread-card::before, .md-typeset .thread-avatar { display: none; }
+.md-typeset .thread-card p { margin: 0; }
+.md-typeset .thread-meta { margin-bottom: .35rem; color: var(--report-secondary); }
+.md-typeset .thread-badge { padding: .12rem .35rem; border-radius: 4px; background: #e9eef3; }
+.md-typeset .report-summary { border: 1px solid var(--report-rule); border-radius: 12px; box-shadow: none; }
+.md-typeset .archive-month {
+  border: 0;
+  border-bottom: 1px solid var(--report-rule);
+  border-radius: 0;
+  box-shadow: none;
+  margin: 0;
+  background: transparent;
+}
+.md-typeset .archive-month summary {
+  min-height: 44px;
+  padding: .5rem .35rem;
+  color: var(--report-ink);
+  background: transparent;
+  font-variant-numeric: tabular-nums;
+}
+.md-typeset .archive-month summary::before {
+  content: "";
+  display: inline-block;
+  position: static;
+  width: .42rem;
+  height: .42rem;
+  margin: 0 .55rem .1rem 0;
+  border: solid var(--report-secondary);
+  border-width: 0 1.5px 1.5px 0;
+  background: none;
+  mask-image: none;
+  transform: rotate(-45deg);
+}
+.md-typeset .archive-month[open] summary::before { transform: rotate(45deg); }
+.md-typeset .archive-month summary::after { content: none; }
+.md-typeset .archive-month summary span { margin-inline-start: .55rem; color: var(--report-secondary); font-weight: 400; }
+.md-typeset .archive-month ul { margin: .2rem 0 .6rem; padding-inline-start: 1.3rem; }
+.md-typeset .archive-month li a { display: inline-block; padding-block: .3rem; }
+.md-typeset .archive-month summary:hover { background: #eef4fa; }
+.md-typeset .archive-month summary:focus-visible { outline: 2px solid var(--report-accent); outline-offset: -2px; }
+.md-typeset ::selection { background: #dce9f6; color: #17223a; }
