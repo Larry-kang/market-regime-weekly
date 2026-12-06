@@ -535,6 +535,10 @@ def build_snapshot(spec: dict, refresh_history: bool = True) -> dict:
                 f"Insufficient cached history for {spec['symbol']}; "
                 "run update_market_data.py first"
             )
+    return snapshot_from_history(spec, history)
+
+
+def snapshot_from_history(spec: dict, history: pd.DataFrame) -> dict:
     close = history["Close"].astype(float)
     weekly = close.resample("W-FRI").last().dropna()
 
@@ -629,8 +633,8 @@ date: {report_date}
   </div>
 
   <div class="thread-card thread-connector">
-    <div class="thread-meta"><span class="thread-avatar"></span><span class="thread-badge">一句話</span><span>{spec['summary']}</span></div>
-    <p>{spec['risk']} 是現在最需要看的重點。</p>
+    <div class="thread-meta"><span class="thread-avatar"></span><span class="thread-badge">標的特性</span><span>{spec['summary']}</span></div>
+    <p>常見觀察重點：{spec['risk']}。</p>
   </div>
 </div>
 
@@ -655,7 +659,7 @@ date: {report_date}
 - **目前階段**：{snap['stage']}
 - **對應動作**：{advice}
 - **風險重點**：{spec['risk']}
-- **我的解讀**：{spec['summary']}
+- **標的特性**：{spec['summary']}
 """
     return body
 
