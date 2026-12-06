@@ -155,4 +155,7 @@ def add_mobile_cards(html: str, report_date: str) -> str:
 def on_post_page(html, page, **kwargs):
     # Augment final HTML after the search plugin indexes the original article.
     match = re.fullmatch(r"daily/(\d{4}-\d{2}-\d{2})\.md", page.file.src_uri)
+    # Keep the GitHub link, without requesting optional stars/releases from its
+    # unauthenticated API on each visit (which can be rate-limited).
+    html = html.replace('class="md-source" data-md-component="source"', 'class="md-source"')
     return add_mobile_cards(html, match[1]) if match else html
