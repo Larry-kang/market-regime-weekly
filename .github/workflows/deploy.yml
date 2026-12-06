@@ -43,6 +43,8 @@ jobs:
           pip install -r requirements-docs.txt
 
       - name: Build site
+        env:
+          OBSERVATORY_FETCH_SENTIMENT: '1'
         run: mkdocs build --strict
 
       - name: Upload artifact
