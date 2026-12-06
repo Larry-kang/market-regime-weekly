@@ -7,16 +7,21 @@ function iso(time) {
   return new Date(time).toISOString().slice(0, 10);
 }
 
-export function parseQuotes(csv) {
+export function parseQuotes(csv, {includeDividends = true, requireBoth = false} = {}) {
   const [header, ...lines] = csv.trim().split(/\r?\n/);
   const cols = header.replace(/^\uFEFF/, "").split(",");
-  const d = cols.indexOf("Date"), p = cols.indexOf("Adj Close");
-  if (d < 0 || p < 0) throw new Error("資料缺少日期或調整後收盤價。");
+  const d = cols.indexOf("Date"), adjusted = cols.indexOf("Adj Close"), close = cols.indexOf("Close");
+  const p = includeDividends ? adjusted : close;
+  if (d < 0 || p < 0 || (requireBoth && (adjusted < 0 || close < 0))) {
+    throw new Error("歷史資料缺少所需的收盤價欄位。");
+  }
+  const isPrice = value => Number.isFinite(value) && value > 0;
   const rows = new Map();
   for (const line of lines) {
     const parts = line.split(",");
     const date = parts[d], price = Number(parts[p]);
-    if (/^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(utc(date)) && Number.isFinite(price) && price > 0) {
+    const paired = !requireBoth || (isPrice(Number(parts[adjusted])) && isPrice(Number(parts[close])));
+    if (/^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(utc(date)) && isPrice(price) && paired) {
       rows.set(date, price);
     }
   }

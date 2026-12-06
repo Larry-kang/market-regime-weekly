@@ -91,3 +91,18 @@ test("a stale FX interval breaks coverage instead of stitching across a gap", as
   const rates = [["2026-01-01",30],["2026-02-01",32],["2026-02-27",31]];
   assert.deepEqual(convertQuotes(rows,rates,"USD","TWD"), [["2026-02-02",640],["2026-02-28",713]]);
 });
+
+test("toggle changes price basis without changing available dates or contributions", () => {
+  const csv = "Date,Close,Adj Close\n2026-06-01,100,90\n2026-06-15,,95\n2026-06-23,98,\n2026-06-30,100,100";
+  const total = parseQuotes(csv, {requireBoth:true});
+  const price = parseQuotes(csv, {includeDividends:false, requireBoth:true});
+  assert.deepEqual(total.map(([day])=>day), price.map(([day])=>day));
+  assert.deepEqual(availableRanges([total],"2026-07"), availableRanges([price],"2026-07"));
+  const withIncome = simulate(total, june, 10000);
+  const withoutIncome = simulate(price, june, 10000);
+  assert.equal(withIncome.paid, withoutIncome.paid);
+  assert.equal(withIncome.quoteDate, withoutIncome.quoteDate);
+  assert.ok(Math.abs(withIncome.value - 100 / 90 * 100) < 1e-8);
+  assert.equal(withoutIncome.value, 100);
+  assert.throws(() => parseQuotes("Date,Adj Close\n2026-06-01,90", {includeDividends:false}), /收盤價欄位/);
+});

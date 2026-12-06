@@ -42,6 +42,10 @@ hide:
     <label>比較幣別<select name="currency"><option value="TWD">新台幣（TWD）</option><option value="USD">美元（USD）</option></select></label>
     <label><span data-budget-label>每月預算（TWD）</span><input name="budget" type="number" inputmode="decimal" min="0.05" max="1000000" step="0.01" value="10000" required></label>
   </div>
+  <div class="dca-dividend">
+    <label><input type="checkbox" name="includeDividends" checked aria-describedby="dca-dividend-hint"><span>含息再投入</span></label>
+    <p id="dca-dividend-hint">取消後只看價格變動，不計配息；BTC 等無配息標的通常不受影響。</p>
+  </div>
   <details class="dca-custom">
     <summary>自訂起訖月份</summary>
     <div class="dca-fields">
@@ -77,12 +81,12 @@ hide:
   <p data-reference-output role="status"></p>
   <div data-reference-chart></div>
   <p>各圖保留序列自身的單位，不計算定投績效。黃金和白銀採期貨報價序列，未模擬換倉；VIX、殖利率和匯率只作為市場背景。</p>
-</details>
+</section>
 
 ## 試算口徑
 
 - 兩組都使用同一比較幣別與同一預算（預設 TWD，可切 USD）。外幣標的用報價日期之前最近的 USD/TWD 歷史匯率（最多回看 7 個日曆日）換算買入與估值；缺匯率時縮短可用期間，不用今日匯率補。使用同一幣別且無需換匯的組合不依賴匯率。估值隨各標的下一筆報價重算，休市不假造報價。
-- 使用歷史調整後收盤價與模擬零股，不含手續費、稅、滑價或現金利息，不另加已反映在調整價的配息。大盤指數、期貨序列、VIX、DXY、殖利率和匯率不是定投標的。來源：[已公開的歷史日線](https://github.com/Larry-kang/market-regime-weekly/tree/main/data/market_history)。
+- 預設「含息再投入」使用調整後收盤價（Adj Close）近似配息再投入，不另加配息。取消勾選藉收盤價（Close）比較單純的價格變動，保留來源已做的拆股／分割調整。兩種模式使用同一組具備兩種報價的日期，均模擬零股，不含手續費、稅、滑價或現金利息。大盤指數、期貨序列、VIX、DXY、殖利率和匯率不是定投標的。來源：[已公開的歷史日線](https://github.com/Larry-kang/market-regime-weekly/tree/main/data/market_history)。
 - 月扣以每月 1 日為排程日；週扣將同一月預算平均分在該月各星期一，尾差以所選幣別的最小試算單位（0.01）分配。兩者都在排程當日或當月下一個可用收盤價買入；當月不再有報價時，該筆保留為現金。週扣與月扣的期末累計投入相同。
-- 計算只接受已結束的月份。YTD 從今年 1 月算到最新一個可比較的完整月份；「最長」使用兩組設定共用的最新連續歷史期間。期末估值沿用各標的於該期最後可用報價，結果會標示報價日。最大回撤用換成比較幣別後的調整收盤序列計算，不拿未扣款的時間或追加投入影響回撤。
+- 計算只接受已結束的月份。YTD 從今年 1 月算到最新一個可比較的完整月份；「最長」使用兩組設定共用的最新連續歷史期間。期末估值沿用各標的於該期最後可用報價，結果會標示報價日。最大回撤用換成比較幣別後、所選口徑的收盤序列計算，不拿未扣款的時間或追加投入影響回撤。
 - 這是歷史情境試算，不是預測或投資建議。投入金額與試算結果只留在瀏覽器；歷史報價只從本站下載。
