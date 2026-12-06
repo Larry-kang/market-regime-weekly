@@ -9,7 +9,7 @@ class ReportLayoutTests(TestCase):
         head = ["標的", "週期階段", "均線", "日線", "週線", "風險"]
         cards = weekly_cards(head, [["S&P 500", "過熱", "-6%", "短線", "週線", "<關鍵>"]])
         self.assertIn("S&amp;P 500", cards)
-        self.assertIn("週期階段：過熱", cards)
+        self.assertIn('週期階段：<span class="phase-chip phase-hot">過熱</span>', cards)
         self.assertIn("<dt>風險</dt><dd>&lt;關鍵&gt;</dd>", cards)
         self.assertEqual(weekly_cards(head, [["BTC", "過熱"]]), "")
 

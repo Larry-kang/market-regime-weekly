@@ -64,7 +64,7 @@ def weekly_cards(headers, rows):
         terms = "".join(f"<dt>{escape(label)}</dt><dd>{escape(value)}</dd>" for label, value in zip(headers[2:], values))
         cards.append(
             f'<li class="daily-card"><h3>{escape(name)}</h3>'
-            f'<p class="daily-card-state">{escape(headers[1])}：{escape(stage)}</p>'
+            f'<p class="daily-card-state">{escape(headers[1])}：{phase_chip(stage)}</p>'
             f'<details><summary>查看 {escape(name)} 細節</summary><dl>{terms}</dl></details></li>'
         )
     return '<ul class="daily-cards weekly-cards">' + "".join(cards) + "</ul>"
@@ -90,6 +90,103 @@ def _table_layout(match, weekly):
     return f'{hint}<div class="{css}"{attrs}>{table}</div>{cards}'
 
 
+_PHASES = {"熊底": "base", "過渡": "transition", "復甦": "recovery", "牛初": "early", "過熱": "hot"}
+_PHASE_NAMES = "|".join(_PHASES)
+
+
+def normalize_phase(value):
+    return value.strip().replace("復蘇", "復甦")
+
+
+def phase_chip(phase):
+    phase = normalize_phase(phase)
+    return f'<span class="phase-chip phase-{_PHASES[phase]}">{escape(phase)}</span>' if phase in _PHASES else escape(phase)
+
+
+def section_rows(markdown, title):
+    section = re.search(rf"^##[ \t]+{re.escape(title)}[ \t]*$\n(.*?)(?=^#{{1,2}}[ \t]|\Z)", markdown, re.S | re.M)
+    return [
+        [c.strip().strip("*").strip() for c in line.strip().strip("|").split("|")]
+        for line in section[1].splitlines() if line.strip().startswith("|")
+    ] if section else []
+
+
+def weekly_phases(markdown):
+    rows = section_rows(markdown, "階段映射")
+    if not rows or rows[0] != ["標的", "階段"]:
+        return {}
+    phases = {}
+    seen = set()
+    for row in rows[1:]:
+        if len(row) != 2 or row[0] not in _ASSETS.values():
+            continue
+        label, phase = row[0], normalize_phase(row[1])
+        if label in seen:
+            phases.pop(label, None)  # Duplicate evidence is ambiguous.
+        elif phase in _PHASES:
+            phases[label] = phase
+        seen.add(label)
+    return phases
+
+
+def weekly_evidence(markdown):
+    rows = section_rows(markdown, "比較表")
+    if not rows or rows[0][0] != "標的":
+        return {}
+    headers = rows[0]
+    keep = [i for i, header in enumerate(headers) if header in {"與200W MA距離", "週線狀態", "風險重點"}]
+    return {
+        row[0]: [(headers[i], row[i]) for i in keep if row[i]]
+        for row in rows[1:] if len(row) == len(headers) and row[0] in _ASSETS.values()
+    }
+
+
+def phase_brief(page, files):
+    archive = sorted(
+        ((m[2], f) for f in files if (m := _DATE_PAGE.fullmatch(f.src_uri)) and m[1] == "weekly"),
+        key=lambda item: item[0], reverse=True,
+    )
+    title = '<section class="phase-brief" aria-labelledby="phase-brief-title"><h2 id="phase-brief-title">本期變化</h2>'
+    if len(archive) < 2:
+        return title + '<p class="phase-empty">還沒有兩份週報，暫無法比較週期階段。</p></section>'
+    (day, current), (older_day, previous) = archive[:2]
+    before, after = weekly_phases(previous.content_string), weekly_phases(current.content_string)
+    evidence = weekly_evidence(current.content_string)
+    overlap = [label for label in _ASSETS.values() if label in before and label in after]
+    changes = [(slug, label) for slug, label in _ASSETS.items() if label in overlap and before[label] != after[label]]
+    dates = link(page, previous, older_day, ' aria-label="開啟前一期週報"') + " → " + link(page, current, day, ' aria-label="開啟本期週報"')
+    html = title + f'<p class="phase-meta">週期階段 · 兩份已發布週報： {dates}</p>'
+    if not overlap:
+        html += '<p class="phase-empty">兩份週報缺少可互相比對的階段資料。</p>'
+    elif not changes:
+        html += f'<p class="phase-empty">兩期之間，{len(overlap)} 個可比較標的的階段沒有改變。</p>'
+    else:
+        html += '<ul class="phase-changes">'
+        for slug, label in changes:
+            asset = files.get_file_from_path(f"market/{slug}.md")
+            asset_link = link(page, asset, "查看最新標的資料") if asset is not None else ""
+            terms = "".join(f"<dt>{escape(heading)}</dt><dd>{escape(value)}</dd>" for heading, value in evidence.get(label, []))
+            facts = f"<dl>{terms}</dl>" if terms else "<p>本期比較表未列出該標的的判讀資料。</p>"
+            source = link(page, current, "閱讀本期週報")
+            html += (
+                f'<li><details><summary><strong>{escape(label)}</strong>'
+                f'<span class="phase-transition">{phase_chip(before[label])}<span aria-label="轉為"> → </span>{phase_chip(after[label])}</span>'
+                f'<span class="phase-show">看依據</span></summary>'
+                f'<div class="phase-evidence"><p>依據：<time datetime="{day}">{day}</time> 週報，不代表個別報價日。</p>'
+                f'{facts}<p>{source} {asset_link}</p></div></details></li>'
+            )
+        html += "</ul>"
+    if len(overlap) < len(_ASSETS):
+        html += f'<p class="phase-meta">{len(_ASSETS) - len(overlap)} 個標的缺少完整階段紀錄，未納入比較。</p>'
+    return html + "</section>"
+
+
+def decorate_phases(html):
+    # Explicit stage labels only; never color a return, price or short-term signal.
+    html = re.sub(rf"<span>週期：({_PHASE_NAMES})</span>", lambda m: "<span>週期："+phase_chip(m[1])+"</span>", html)
+    return re.sub(rf"<strong>階段：({_PHASE_NAMES})</strong>", lambda m: "<strong>階段："+phase_chip(m[1])+"</strong>", html)
+
+
 def on_page_content(html, page, config, files):
     source = page.file.src_uri
     dated = _DATE_PAGE.fullmatch(source)
@@ -107,6 +204,9 @@ def on_page_content(html, page, config, files):
         cta = link(page, tool, "開啟 DCA 試算 →", ' class="report-tool-link"')
         html = html.replace('<p class="report-archives">', '<p class="report-archives">' + cta + " ", 1)
         html = re.sub(r"(<h1\b)", r'<p class="page-kicker">市場觀察 · 日報與週報</p>\1', html, count=1)
+        html = re.sub(r"(<h2[^>]*>最新標的狀態)", lambda m: phase_brief(page, files) + m[1], html, count=1)
+    if source == "index.md" or source.startswith("market/"):
+        html = decorate_phases(html)
     if source in {"daily/index.md", "weekly/index.md"}:
         html = re.sub(
             r'(<h2[^>]*>最新一則.*?</h2>)\s*(?:<p>)?<a href="(\d{4}-\d{2}-\d{2}/)">([^<]+)</a>(?:</p>)?',
