@@ -46,13 +46,5 @@ jobs:
       - name: MkDocs strict build
         run: mkdocs build --strict
 
-      - name: Preview ranking sources
-        if: github.head_ref == 'feat/asset-size-ranking'
-        env:
-          ASSET_RANKING_FETCH: '1'
-        run: |
-          mkdocs build --strict
-          python -c 'import json; d=json.load(open("site/data/asset-size.json")); print("Verified:", [r["key"] for r in d["rows"]], "Unavailable:", d["omitted"]); assert not d["omitted"]'
-
       - name: Check generated links and anchors
         run: python scripts/check_built_site.py

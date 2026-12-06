@@ -1,6 +1,6 @@
 # 網站結構與資料流（已上線）
 
-核對：2026-12-06，正式站基準 main `9fdd00d`、Pages 部署 `47654094143`。本文件描述已上線能力；施工項目見 [功能規劃](market-site-roadmap.md)。
+核對：2026-12-06。主題基準為 PR #17，新增能力依 PR #20（DCA）、PR #18（排行）維護。施工項目與來源見 [功能規劃](market-site-roadmap.md)。
 
 ## 入口與現況
 
@@ -9,14 +9,15 @@
 | `/` | 市場摘要、8 個核心標的的週期／短線與各自的完成收盤日、日週報入口、兩份已發布週報比較 |
 | `/market/{btc,taiex,sp500,qqq,gold,us10y,dxy,vix}/` | 同批完成收盤行情重算的階段、短線、均線、RSI、MACD；資料不足或過舊不顯示新判斷 |
 | `/observatory/` | BTC／QQQ 的短中長期描述與風險背景；BTC 情緒用 Alternative.me、QQQ 另顯示 VIX，不是美股恐懼貪婪指數 |
-| `/dca/` | 不同標的、每月 vs 每週；36 個可試算標的、9 條獨立參考序列；新台幣／美元、快速區間及自訂、含息切換（預設開啟） |
+| `/dca/` | 不同標的、每月 vs 每週、單筆 vs 每月定投（附滾動起點）；36 個可試算標的、9 條獨立參考序列；新台幣／美元、快速區間及自訂、含息切換（預設開啟） |
+| `/asset-ranking/`、`/data/asset-size.json` | 觀察名單美元規模排行及同批機器可讀快照；首版四檔台股與 BTC／ETH，缺值不排，並非全球榜 |
 | `/daily/`、`/weekly/` 與日期子頁 | 保留當期產出時的日報／週報，不由最新行情覆寫既有歸檔 |
 | `/data/universe.json`、`/data/latest.json` | 供下游重用的標的契約、價格與指標快照；以穩定 key 存取，日期勿視為即時 |
 | `/assets/dca-history/*.csv.gz` | 同次網站建置發布的歷史行情；瀏覽器直接從本站讀取，不向行情供應商即時查價格 |
 
 公開入口為 `http://market.larrykang.com/`。GitHub Pages 設定自訂網域，舊 github.io 路徑轉到它；網站設定的 canonical 是 HTTPS，但核對時 Pages 憑證尚未就緒、未開 Enforce HTTPS。不要把 canonical 當成可連線的證據。
 
-Material for MkDocs 每個頁面共用主題與導覽。主題預設跟隨作業系統，頁首可切亮色、暗色並記住手動選擇；外觀不影響任何資料或試算。
+Material for MkDocs 每個頁面共用主題與導覽。主題預設跟隨作業系統，頁首可切亮色、暗色並記住手動選擇；外觀不影響任何資料或試算。日報與週報歸入「報告歸檔」，原路徑保留。
 
 ## 程式與資料責任
 
@@ -26,6 +27,7 @@ Material for MkDocs 每個頁面共用主題與導覽。主題預設跟隨作業
 | 保存層 | `data/market_history/`、`docs/data/` | 日線欄位 Date、OHLC、Adj Close、Volume；不含逐筆配息、股數、流通量、基金淨資產或金屬存量 |
 | 歷史報表 | `scripts/generate_site.py`、`site_ext.py`、`validate_generated_site.py` | 按日／週從 cache 產生並驗證歷史快照；模板不授權交易 |
 | 網站建置 | `mkdocs.yml`、`scripts/live_market_layout.py`、`close_date_layout.py`、`report_layout.py` | 依已保存且完成收盤的日線重算首頁與標的頁；不改回原始報表或採集 |
+| 規模排行 | `scripts/asset_ranking_layout.py` | 建置時讀可選的證交所、Coin Metrics 與已保存的前一有效匯率；不寫回 Data Hub，沒有歷史排名封存，第三方來源故障只影響排行 |
 | 觀察室 | `scripts/observatory.py`、`observatory_layout.py` | 共用收盤截點，情緒資料在 Pages 建置時可選抓取，失敗仍能發布其他內容 |
 | 試算 | `scripts/dca_universe_layout.py`、`docs/assets/dca-core.js`、`dca-ui.js` | 動態選項、資料封裝、瀏覽器內計算與繪圖；參考圖不當成可交易標的 |
 
@@ -48,4 +50,4 @@ Material for MkDocs 每個頁面共用主題與導覽。主題預設跟隨作業
 - 舊 README 已寫 45 條，但清單漏列新增的 4 檔台股及 5 檔美股；本次補齊。
 - 舊描述只提到日報和週報，漏列 DCA、觀察室、最新行情驅動的頁面、含息切換和主題；本文件列出。
 - 舊部署描述把所有產物都當成 Git 提交；歷史、快照和報表有提交，Pages HTML 與打包行情是建置產物，不提交。
-- 資產排行、單筆 vs 定投、滾動回測與組合再平衡均尚未正式上線。
+- 單筆 vs 定投和滾動起點位於原 DCA 頁；規模排行為單獨一頁；組合再平衡仍在規格階段。
