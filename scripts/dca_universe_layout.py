@@ -16,7 +16,7 @@ def catalog(assets, cache=HISTORY):
     result = []
     for row in assets:
         symbol, category = row["symbol"], row["category"]
-        if category in REFERENCES:
+        if category in REFERENCES or category == "intl_equity":
             continue
         basename = symbol.replace("^", "_").replace("=", "_")
         if not (cache / f"{basename}.csv.gz").is_file():

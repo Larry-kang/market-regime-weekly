@@ -57,6 +57,8 @@ extra_css:
 extra_javascript:
   - path: assets/dca-ui.js
     type: module
+  - path: assets/asset-ranking.js
+    type: module
 
 markdown_extensions:
   - admonition

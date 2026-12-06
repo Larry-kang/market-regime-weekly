@@ -46,7 +46,7 @@ GitHub Pages 對應固定路徑：
 
 ### Data Universe
 
-目前共 45 個共享標的。這個清單刻意比公開報表大，但不等同 SAR 的完整 deep-dive universe。
+目前共 84 個共享標的。這個清單刻意比公開報表大，但不等同 SAR 的完整 deep-dive universe。
 
 | 類別 | 標的 |
 |---|---|
@@ -56,10 +56,11 @@ GitHub Pages 對應固定路徑：
 | BTC 股票代理／槓桿／收益 | `IBIT`, `MSTR`, `BITU`, `BITX`, `BTCI` |
 | Strategy 資本結構 | `STRC`, `STRD`, `STRF`, `STRK` |
 | 台股與目前策略標的 | `0050.TW`, `0056.TW`, `00713.TW`, `00878.TW`, `00662.TW`, `00670L.TW`, `00685L.TW` |
-| 現金流／防禦／特殊 ETF | `BOXX`, `QQQI`, `SPYI`, `SPCX` |
+| 現金流／防禦／特殊 ETF | `BOXX`, `QQQI`, `SPYI` |
 | 科技／半導體脈絡 | `NVDA`, `TSM`, `TSLA`, `SMH` |
 | 台股個股 | `2330.TW`, `2317.TW`, `2454.TW`, `2308.TW` |
-| 美股個股 | `AAPL`, `MSFT`, `GOOGL`, `AMZN`, `META` |
+| 美股個股 | `AAPL`, `MSFT`, `GOOGL`, `AMZN`, `META`, `SPCX` |
+| 市值觀察名單 | 前 50 名參考名單新增 39 檔本幣日線，清單與分類以 `universe.json` 為準 |
 
 其中 `required=true` 的核心市場、目前持倉與主要策略資料若抓取失敗，更新 workflow 會 fail closed；較新的候選工具屬 optional，單一來源暫時缺失時不阻塞整個 Hub，並由快照中的 freshness / status 反映。
 

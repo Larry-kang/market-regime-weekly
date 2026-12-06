@@ -10,7 +10,7 @@
 | `/market/{btc,taiex,sp500,qqq,gold,us10y,dxy,vix}/` | 同批完成收盤行情重算的階段、短線、均線、RSI、MACD；資料不足或過舊不顯示新判斷 |
 | `/observatory/` | BTC／QQQ 的短中長期描述與風險背景；BTC 情緒用 Alternative.me、QQQ 另顯示 VIX，不是美股恐懼貪婪指數 |
 | `/dca/` | 不同標的、每月 vs 每週、單筆 vs 每月定投（附滾動起點）；36 個可試算標的、9 條獨立參考序列；新台幣／美元、快速區間及自訂、含息切換（預設開啟） |
-| `/asset-ranking/`、`/data/asset-size.json` | 觀察名單美元規模排行及同批機器可讀快照；首版四檔台股與 BTC／ETH，缺值不排，並非全球榜 |
+| `/asset-ranking/`、`/data/asset-size.json` | 觀察名單美元規模排行及同批機器可讀快照；按公司、ETF、加密、貴金屬切換；有合格規模才排名，並非全球榜 |
 | `/daily/`、`/weekly/` 與日期子頁 | 保留當期產出時的日報／週報，不由最新行情覆寫既有歸檔 |
 | `/data/universe.json`、`/data/latest.json` | 供下游重用的標的契約、價格與指標快照；以穩定 key 存取，日期勿視為即時 |
 | `/assets/dca-history/*.csv.gz` | 同次網站建置發布的歷史行情；瀏覽器直接從本站讀取，不向行情供應商即時查價格 |
@@ -31,7 +31,7 @@ Material for MkDocs 每個頁面共用主題與導覽。主題預設跟隨作業
 | 觀察室 | `scripts/observatory.py`、`observatory_layout.py` | 共用收盤截點，情緒資料在 Pages 建置時可選抓取，失敗仍能發布其他內容 |
 | 試算 | `scripts/dca_universe_layout.py`、`docs/assets/dca-core.js`、`dca-ui.js` | 動態選項、資料封裝、瀏覽器內計算與繪圖；參考圖不當成可交易標的 |
 
-截止核對：manifest 與各歷史檔支援 **45 條序列**；其中 36 可試算、9 供參考。當時 `latest.json` 尚只有 36 個 key，新增 9 檔已提供歷史但待後續採集重建快照；勿把兩者的筆數混為一談。公開市場頁維持 8 個。週期與短線皆是描述性規則，不是經驗證的買入／賣出訊號。[#10](https://github.com/Larry-kang/market-regime-weekly/pull/10) 僅研究草稿。
+本次擴充後，manifest 與已保存日線支援 **84 條序列**（其中 39 檔來自[前 50 名觀察池](asset-ranking-top50.md)）。非 TWD/USD 的跨市場個股目前只追蹤本幣日線，不允許用錯誤幣別進入 DCA。公開核心市場頁維持 8 個。週期與短線皆是描述性規則，不是經驗證的買入／賣出訊號。[#10](https://github.com/Larry-kang/market-regime-weekly/pull/10) 僅研究草稿。
 
 ## 例行更新
 
