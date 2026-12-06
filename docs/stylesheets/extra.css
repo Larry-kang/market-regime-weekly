@@ -1,20 +1,20 @@
 /* Market editorial system: one ink, one reading accent, one data palette. */
 :root {
-  --report-ink:#162632;
-  --report-secondary:#506575;
-  --report-accent:#0d6570;
-  --report-rule:#d6e1e8;
-  --report-surface:#fff;
-  --report-soft:#eef5f7;
-  --report-paper:#f6f8fa;
-  --report-navy:#17384c;
+  --report-ink:#182b35;
+  --report-secondary:#4c5d62;
+  --report-accent:#0D6B68;
+  --report-rule:#dedbd1;
+  --report-surface:#fffefa;
+  --report-soft:#eef2ec;
+  --report-paper:#F7F5EF;
+  --report-navy:#142C3A;
 }
 body, [data-md-color-scheme="default"] {
   --md-primary-fg-color:var(--report-navy);
   --md-primary-fg-color--dark:#102a3d;
   --md-primary-bg-color:#fff;
   --md-accent-fg-color:var(--report-accent);
-  --md-typeset-a-color:#15616b;
+  --md-typeset-a-color:var(--report-accent);
   --md-default-fg-color:var(--report-ink);
   --md-default-fg-color--light:var(--report-secondary);
   --md-default-bg-color:var(--report-paper);
@@ -58,8 +58,8 @@ body { background:var(--report-paper); }
 .report-entry span,.report-date { color:var(--report-secondary); font-size:.83em; }
 .md-typeset .report-archives { display:flex; flex-wrap:wrap; gap:.25rem .68rem; align-items:center; margin:.53rem 0 .7rem; }
 .report-archives a { display:inline-flex; align-items:center; min-height:44px; font-size:.7rem; }
-.md-typeset .report-tool-link { color:#fff; background:var(--report-navy); border-radius:8px; padding:.16rem .48rem; font-weight:650; }
-.md-typeset a.report-tool-link:hover { color:#fff; background:var(--report-accent); }
+.md-typeset .report-tool-link { color:#fff; background:var(--report-accent); border-radius:8px; padding:.16rem .48rem; font-weight:650; }
+.md-typeset a.report-tool-link:hover { color:#fff; background:#095553; }
 .md-typeset .report-summary {
   padding:.8rem .9rem; background:var(--report-soft); border:1px solid var(--report-rule); border-radius:12px;
 }
@@ -78,7 +78,7 @@ body { background:var(--report-paper); }
   background:var(--report-surface); border:1px solid var(--report-rule); font-size:.7rem; font-weight:650;
 }
 .md-typeset :is(.asset-switch,.page-trail,.report-pager) a:hover { border-color:var(--report-accent); background:var(--report-soft); }
-.md-typeset .asset-switch a[aria-current="page"] { color:#fff; background:var(--report-navy); border-color:var(--report-navy); }
+.md-typeset .asset-switch a[aria-current="page"] { color:#fff; background:var(--report-accent); border-color:var(--report-accent); }
 .page-trail { margin:0 0 .55rem; }
 .report-pager { margin:1rem 0; padding-top:.65rem; border-top:1px solid var(--report-rule); }
 .report-pager a[rel="next"] { margin-inline-start:auto; }
@@ -101,7 +101,7 @@ body { background:var(--report-paper); }
 .md-typeset .market-table th { color:var(--report-ink); font-weight:680; text-align:start; }
 .md-typeset .market-table thead th { background:var(--report-soft); }
 .md-typeset .market-table tbody tr:last-child > * { border-bottom:0; }
-.md-typeset .market-table tbody tr:nth-child(even) { background:#f9fbfc; }
+.md-typeset .market-table tbody tr:nth-child(even) { background:#faf8f2; }
 .md-typeset .market-table th[scope="row"] { min-width:4em; }
 .data-scroll[tabindex] .market-table { min-width:680px; }
 .md-typeset .scroll-hint { margin:.15rem 0; font-size:.69rem; color:var(--report-secondary); }
@@ -131,3 +131,47 @@ body { background:var(--report-paper); }
 }
 
 .md-typeset .page-trail + h1 time { display:block; margin-bottom:.21rem; color:var(--report-accent); font-size:.48em; font-weight:680; letter-spacing:.012em; }
+
+.phase-chip {
+  display:inline-flex; align-items:center; padding:.1em .39em; border-radius:5px;
+  background:#e8edf0; color:#344d5e; font-size:.85em; font-weight:720; white-space:nowrap;
+}
+.phase-chip.phase-hot { background:#fae8c6; color:#744814; }
+.phase-chip.phase-transition { background:#e8edf0; color:#344d5e; }
+.phase-chip.phase-recovery { background:#dceee5; color:#285c47; }
+.phase-chip.phase-early { background:#e4e9f5; color:#394975; }
+.phase-chip.phase-base { background:#efe4ee; color:#65405f; }
+.phase-brief { margin:1.08rem 0; }
+.md-typeset .phase-brief h2 { margin-bottom:.32rem; }
+.md-typeset .phase-meta { font-size:.7rem; color:var(--report-secondary); margin:.25rem 0 .55rem; }
+.md-typeset .phase-empty {
+  font-size:.79rem; padding:.53rem .64rem; border:1px solid var(--report-rule);
+  border-radius:8px; margin:.2rem 0; background:var(--report-surface);
+}
+.md-typeset ul.phase-changes { list-style:none; margin:0; padding:0; }
+.md-typeset ul.phase-changes > li { margin:0 0 .38rem; padding:0; }
+.md-typeset .phase-changes details {
+  border:1px solid var(--report-rule); border-radius:10px; box-shadow:none; overflow:hidden;
+  padding:0; margin:0; background:var(--report-surface);
+}
+.md-typeset .phase-changes summary {
+  display:grid; grid-template-columns:minmax(3.6rem,1fr) auto minmax(3.2rem,1fr); gap:.33rem;
+  align-items:center; min-height:48px; margin:0; padding:.24rem .62rem; color:var(--report-ink); background:var(--report-surface);
+}
+.md-typeset .phase-changes summary:hover,.md-typeset .phase-changes details[open] summary { background:var(--report-soft); }
+.md-typeset .phase-changes summary:focus-visible { outline-offset:-3px; }
+.md-typeset .phase-changes summary::before,.md-typeset .phase-changes summary::after { content:none; }
+.phase-transition { display:inline-flex; align-items:center; gap:.18rem; white-space:nowrap; }
+.phase-show { justify-self:end; color:var(--report-accent); font-size:.67rem; white-space:nowrap; }
+.phase-show::after { content:" ＋"; }
+.phase-changes details[open] .phase-show::after { content:" －"; }
+.md-typeset .phase-evidence { padding:.36rem .65rem .48rem; border-top:1px solid var(--report-rule); font-size:.73rem; }
+.md-typeset .phase-evidence p { margin:.23rem 0; }
+.md-typeset .phase-evidence dl { display:grid; grid-template-columns:minmax(4.5rem,max-content) minmax(0,1fr); gap:.1rem .4rem; margin:.24rem 0; }
+.md-typeset .phase-evidence dt { color:var(--report-secondary); font-weight:650; }
+.md-typeset .phase-evidence dd { margin:0; overflow-wrap:anywhere; }
+.md-typeset .phase-evidence a { display:inline-flex; align-items:center; min-height:44px; margin-right:.48rem; }
+@media (max-width: 360px) {
+  .md-typeset .phase-changes summary { font-size:.72rem; padding-inline:.39rem; }
+  .md-typeset .phase-evidence dl { grid-template-columns:minmax(4.5rem,40%) minmax(0,1fr); }
+}

@@ -1,15 +1,15 @@
 
 .dca-tool {
-  --dca-ink:#162632;
-  --dca-muted:#506575;
-  --dca-surface:#fff;
-  --dca-soft:#f3f7fa;
-  --dca-border:#d6e1e8;
+  --dca-ink:var(--report-ink);
+  --dca-muted:var(--report-secondary);
+  --dca-surface:var(--report-surface);
+  --dca-soft:var(--report-soft);
+  --dca-border:var(--report-rule);
   --dca-control:#8297a5;
   --dca-a:#007474;
   --dca-b:#785086;
   --dca-base:#566c80;
-  --dca-action:#17384c;
+  --dca-action:var(--report-accent);
   --dca-positive:#086553;
   --dca-negative:#a52843;
   color:var(--dca-ink);
@@ -58,7 +58,7 @@
   justify-self:start; min-height:44px; padding:.35rem .8rem; border-radius:8px; background:var(--dca-action);
   color:white; font:inherit; font-size:.75rem; font-weight:650; cursor:pointer;
 }
-.dca-submit:hover { background:#205473; }
+.dca-submit:hover { background:#095553; }
 .dca-submit:disabled { opacity:.65; cursor:wait; }
 .dca-status:not([data-error="true"]):not([data-notice="true"]) {
   position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;
