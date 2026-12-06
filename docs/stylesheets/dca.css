@@ -1,5 +1,5 @@
 
-.dca-tool {
+.dca-tool, .dca-reference {
   --dca-ink:var(--report-ink);
   --dca-muted:var(--report-secondary);
   --dca-surface:var(--report-surface);
