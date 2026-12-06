@@ -1,0 +1,40 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {monthWindow, parseQuotes, simulate} from "../docs/assets/dca-core.js";
+const june = monthWindow("2026-06","2026-06","2026-07");
+const quotes=[["2026-06-01",100],["2026-06-08",80],["2026-06-15",100],["2026-06-22",100],["2026-06-29",100],["2026-06-30",100]];
+
+test("five Mondays and integer cents use exactly the same monthly budget",()=>{
+  const monthly=simulate(quotes,june,10001),weekly=simulate(quotes,june,10001,true);
+  assert.equal(monthly.paid,100.01);
+  assert.equal(weekly.paid,monthly.paid);
+  assert.equal(weekly.orders,5);
+  assert.ok(Math.abs(weekly.value-105.01) < 1e-8);
+  assert.ok(Math.abs(weekly.drawdown+0.2) < 1e-8);
+});
+test("moves a purchase to the next quote and retains an unmatched slot in cash",()=>{
+  const market=quotes.filter(([date])=>date<"2026-06-29").map(([d,p])=>[d==="2026-06-01"?"2026-06-02":d,p]).concat([["2026-06-26",100]]);
+  const weekly=simulate(market,june,10000,true);
+  assert.equal(weekly.orders,4);
+  assert.equal(weekly.cash,20);
+  assert.equal(weekly.paid,100);
+  assert.equal(weekly.quoteDate,"2026-06-26");
+});
+test("drops malformed values and compares adjusted rather than raw close",()=>{
+  assert.deepEqual(parseQuotes("Date,Close,Adj Close\n2026-06-02,10,5\n2026-06-01,5,4\n2026-06-03,6,\n"),[["2026-06-01",4],["2026-06-02",5]]);
+});
+test("rejects partial current months, unsupported range and missing history",()=>{
+  assert.throws(()=>monthWindow("2026-06","2026-07","2026-07"));
+  assert.throws(()=>monthWindow("2026-02","2026-01","2026-07"));
+  assert.throws(()=>simulate(quotes.slice(2),june,10000));
+});
+test("every week uses exactly the same cents as monthly across different month lengths",()=>{
+  const months=monthWindow("2026-05","2026-06","2026-07");
+  const flat=[];
+  for(let d=months[0].start;d<months.at(-1).after;d+=86400000)flat.push([new Date(d).toISOString().slice(0,10),50]);
+  const monthly=simulate(flat,months,10001);
+  const weekly=simulate(flat,months,10001,true);
+  assert.equal(monthly.paid,200.02);
+  assert.equal(weekly.paid,monthly.paid);
+  assert.ok(Math.abs(weekly.value-monthly.value)<1e-8);
+});
