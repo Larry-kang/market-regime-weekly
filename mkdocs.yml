@@ -7,6 +7,7 @@ edit_uri: edit/main/docs/
 nav:
   - 首頁: index.md
   - DCA 歷史試算: dca.md
+  - 市場觀察室: observatory.md
   - 日報歸檔: daily/index.md
   - 週報歸檔: weekly/index.md
   - 標的頁:
@@ -57,6 +58,7 @@ markdown_extensions:
 
 hooks:
   - scripts/report_layout.py
+  - scripts/observatory_layout.py
 
 plugins:
   - search

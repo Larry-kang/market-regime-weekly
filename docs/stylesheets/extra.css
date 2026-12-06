@@ -175,3 +175,20 @@ body { background:var(--report-paper); }
   .md-typeset .phase-changes summary { font-size:.72rem; padding-inline:.39rem; }
   .md-typeset .phase-evidence dl { grid-template-columns:minmax(4.5rem,40%) minmax(0,1fr); }
 }
+
+.observatory-entry { font-weight: 650; }
+.observatory-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr)); gap:1rem; align-items:start; }
+.observatory-card { min-width:0; background:var(--md-default-bg-color); border:1px solid var(--md-default-fg-color--lightest); border-radius:.75rem; padding:.85rem; overflow-wrap:anywhere; }
+.observatory-card header { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.2rem .5rem; align-items:baseline; }
+.observatory-card header h2 { margin:0; font-weight:700; }
+.md-typeset .observatory-card ul { list-style:none; padding:0; margin:.65rem 0; }
+.md-typeset .observatory-card li { display:grid; grid-template-columns:4ch 1fr; gap:.1rem .4rem; margin:0; padding:.45rem 0; border-top:1px solid var(--md-default-fg-color--lightest); }
+.observatory-card li small { grid-column:2; }
+.observatory-risk { font-size:.78rem; }
+.observatory-context { padding:.6rem; border-radius:.5rem; background:var(--md-code-bg-color); }
+.observatory-context h3,.observatory-context p { margin:0 0 .3rem; }
+.observatory-context small { display:inline-block; }
+.observatory-spark { width:100%; height:3rem; display:block; margin:.3rem 0; color:var(--md-typeset-a-color); }
+.observatory-spark polyline { fill:none; stroke:currentColor; stroke-width:2; }
+.observatory-spark circle { fill:currentColor; }
+.observatory-spark .observatory-mid { stroke:var(--md-default-fg-color--light); stroke-dasharray:3 4; stroke-width:.7; }
