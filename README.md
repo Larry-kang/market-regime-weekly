@@ -44,7 +44,7 @@ GitHub Pages 對應固定路徑：
 
 ### Data Universe
 
-目前共 36 個共享標的。這個清單刻意比公開報表大，但不等同 SAR 的完整 deep-dive universe。
+目前共 45 個共享標的。這個清單刻意比公開報表大，但不等同 SAR 的完整 deep-dive universe。
 
 | 類別 | 標的 |
 |---|---|

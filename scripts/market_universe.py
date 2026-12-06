@@ -49,6 +49,17 @@ DATA_ASSETS = [
     {"key": "spyi", "label": "SPYI", "symbol": "SPYI", "category": "income_etf", "required": False, "roles": ["sar", "income"]},
     {"key": "spcx", "label": "SPCX", "symbol": "SPCX", "category": "special_etf", "required": False, "roles": ["sar"]},
 
+    # Optional public DCA individual stocks
+    {'key': 'tw2330', 'label': '台積電', 'symbol': '2330.TW', 'category': 'tw_equity', 'required': False, 'roles': ['dca']},
+    {'key': 'tw2317', 'label': '鴻海', 'symbol': '2317.TW', 'category': 'tw_equity', 'required': False, 'roles': ['dca']},
+    {'key': 'tw2454', 'label': '聯發科', 'symbol': '2454.TW', 'category': 'tw_equity', 'required': False, 'roles': ['dca']},
+    {'key': 'tw2308', 'label': '台達電', 'symbol': '2308.TW', 'category': 'tw_equity', 'required': False, 'roles': ['dca']},
+    {'key': 'aapl', 'label': 'Apple', 'symbol': 'AAPL', 'category': 'equity', 'required': False, 'roles': ['dca']},
+    {'key': 'msft', 'label': 'Microsoft', 'symbol': 'MSFT', 'category': 'equity', 'required': False, 'roles': ['dca']},
+    {'key': 'googl', 'label': 'Alphabet A', 'symbol': 'GOOGL', 'category': 'equity', 'required': False, 'roles': ['dca']},
+    {'key': 'amzn', 'label': 'Amazon', 'symbol': 'AMZN', 'category': 'equity', 'required': False, 'roles': ['dca']},
+    {'key': 'meta', 'label': 'Meta', 'symbol': 'META', 'category': 'equity', 'required': False, 'roles': ['dca']},
+
     # Recurring technology / semiconductor context
     {"key": "nvda", "label": "NVDA", "symbol": "NVDA", "category": "equity", "required": False, "roles": ["sar", "technology"]},
     {"key": "tsm", "label": "TSMC ADR", "symbol": "TSM", "category": "equity", "required": False, "roles": ["sar", "technology"]},

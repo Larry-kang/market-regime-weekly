@@ -1,0 +1,72 @@
+"""Keep the DCA choices aligned with the published market-data manifest."""
+import json
+from html import escape
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+MANIFEST = ROOT / "docs" / "data" / "universe.json"
+HISTORY = ROOT / "data" / "market_history"
+GROUPS = ("加密資產", "台股個股", "台股 ETF", "美股個股", "美股 ETF／其他")
+REFERENCES = {"benchmark", "macro", "fx"}
+NAMES_ZH = {"NVDA":"輝達 NVIDIA", "TSLA":"特斯拉 Tesla", "TSM":"台積電 ADR", "MSTR":"Strategy",
+            "AAPL":"蘋果 Apple", "MSFT":"微軟 Microsoft", "GOOGL":"Alphabet A（Google）", "AMZN":"亞馬遜 Amazon"}
+
+
+def catalog(assets, cache=HISTORY):
+    result = []
+    for row in assets:
+        symbol, category = row["symbol"], row["category"]
+        if category in REFERENCES:
+            continue
+        basename = symbol.replace("^", "_").replace("=", "_")
+        if not (cache / f"{basename}.csv.gz").is_file():
+            continue
+        tw = symbol.endswith(".TW")
+        group = ("加密資產" if category == "crypto" else "台股個股" if category == "tw_equity"
+                 else "台股 ETF" if tw else "美股個股" if category == "equity" or symbol == "MSTR" else "美股 ETF／其他")
+        pretty = symbol[:-3] if tw else row["label"] if category == "crypto" else symbol
+        name = NAMES_ZH.get(symbol, row["label"])
+        title = pretty if pretty == name else f"{pretty} · {name}"
+        result.append((symbol, title, "TWD" if tw else "USD", group))
+    return result
+
+
+def options(rows, default):
+    body = []
+    for group in GROUPS:
+        items = []
+        for symbol, title, currency, kind in rows:
+            if kind == group:
+                attrs = " selected" if symbol == default else ""
+                items.append(f'<option value="{escape(symbol, quote=True)}" data-currency="{currency}"{attrs}>{escape(title)}</option>')
+        if items:
+            body.append(f'<optgroup label="{group}">{"".join(items)}</optgroup>')
+    return "".join(body)
+
+
+def on_page_content(html, page, config, files):
+    if page.file.src_uri != "dca.md":
+        return html
+    assets = json.loads(MANIFEST.read_text(encoding="utf-8"))["assets"]
+    rows = catalog(assets)
+    for key, default in (("A", "BTC-USD"), ("B", "QQQ")):
+        html = html.replace(f"{{{{ DCA_OPTIONS_{key} }}}}", options(rows, default))
+    return html.replace("{{ DCA_REFERENCE_OPTIONS }}", references(assets))
+
+
+def references(assets):
+    names = {"taiex":"台灣加權指數", "sp500":"S&P 500 指數", "nasdaq100":"Nasdaq-100 指數",
+             "gold":"黃金期貨", "silver":"白銀期貨", "us10y":"美國 10 年期殖利率",
+             "usd_twd":"美元／台幣", "dxy":"美元指數 DXY", "vix":"VIX 波動率"}
+    return "".join(f'<option value="{escape(row["symbol"], quote=True)}">{escape(names.get(row["key"], row["label"]))}</option>'
+                   for row in assets if row["category"] in REFERENCES)
+
+def on_files(files, config):
+    import re
+
+    from mkdocs.structure.files import File
+
+    for path in sorted(HISTORY.glob("*.csv.gz")):
+        if re.fullmatch(r"[A-Za-z0-9_.-]+\.csv\.gz", path.name):
+            files.append(File.generated(config, f"assets/dca-history/{path.name}", content=path.read_bytes()))
+    return files

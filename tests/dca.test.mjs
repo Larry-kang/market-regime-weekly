@@ -74,3 +74,20 @@ test("a missing middle month limits overlap; YTD is unavailable in January",()=>
   assert.equal(ranges.ytd,null);
   assert.equal(ranges["1y"],null);
 });
+
+
+test("historical FX is strictly earlier; same-day and future values are never used", async () => {
+  const {convertQuotes} = await import("../docs/assets/dca-core.js");
+  const prices = [["2026-01-02", 10], ["2026-01-05", 20]];
+  const rates = [["2026-01-01",30], ["2026-01-02",32], ["2026-01-05",99]];
+  assert.deepEqual(convertQuotes(prices,rates,"USD","TWD"), [["2026-01-02",300],["2026-01-05",640]]);
+  assert.deepEqual(convertQuotes([["2026-01-02",300]],rates,"TWD","USD"), [["2026-01-02",10]]);
+  assert.equal(convertQuotes(prices,[],"USD","USD"),prices);
+});
+
+test("a stale FX interval breaks coverage instead of stitching across a gap", async () => {
+  const {convertQuotes} = await import("../docs/assets/dca-core.js");
+  const rows = [["2026-01-02",10],["2026-01-31",12],["2026-02-02",20],["2026-02-28",23]];
+  const rates = [["2026-01-01",30],["2026-02-01",32],["2026-02-27",31]];
+  assert.deepEqual(convertQuotes(rows,rates,"USD","TWD"), [["2026-02-02",640],["2026-02-28",713]]);
+});

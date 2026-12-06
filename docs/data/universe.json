@@ -361,6 +361,96 @@
       ]
     },
     {
+      "key": "tw2330",
+      "label": "台積電",
+      "symbol": "2330.TW",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca"
+      ]
+    },
+    {
+      "key": "tw2317",
+      "label": "鴻海",
+      "symbol": "2317.TW",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca"
+      ]
+    },
+    {
+      "key": "tw2454",
+      "label": "聯發科",
+      "symbol": "2454.TW",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca"
+      ]
+    },
+    {
+      "key": "tw2308",
+      "label": "台達電",
+      "symbol": "2308.TW",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca"
+      ]
+    },
+    {
+      "key": "aapl",
+      "label": "Apple",
+      "symbol": "AAPL",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca"
+      ]
+    },
+    {
+      "key": "msft",
+      "label": "Microsoft",
+      "symbol": "MSFT",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca"
+      ]
+    },
+    {
+      "key": "googl",
+      "label": "Alphabet A",
+      "symbol": "GOOGL",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca"
+      ]
+    },
+    {
+      "key": "amzn",
+      "label": "Amazon",
+      "symbol": "AMZN",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca"
+      ]
+    },
+    {
+      "key": "meta",
+      "label": "Meta",
+      "symbol": "META",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca"
+      ]
+    },
+    {
       "key": "nvda",
       "label": "NVDA",
       "symbol": "NVDA",

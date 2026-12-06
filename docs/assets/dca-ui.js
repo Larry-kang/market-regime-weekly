@@ -1,10 +1,8 @@
-import {availableRanges, monthWindow, parseQuotes, simulate} from "./dca-core.js";
+import {availableRanges, convertQuotes, monthWindow, parseQuotes, simulate} from "./dca-core.js";
 
-const names = {"BTC-USD":"BTC", "ETH-USD":"ETH", QQQ:"QQQ", IBIT:"IBIT"};
 const colors = ["var(--dca-a)", "var(--dca-b)", "var(--dca-base)", "var(--dca-base)"];
 const dashes = ["", "8 4", "2 5", "10 4 2 4"];
 const cache = new Map();
-const usd = new Intl.NumberFormat("zh-TW", {style:"currency", currency:"USD", maximumFractionDigits:2});
 const pct = new Intl.NumberFormat("zh-TW", {style:"percent", maximumFractionDigits:2});
 const SVG = "http://www.w3.org/2000/svg";
 
@@ -22,13 +20,16 @@ function svgElem(tag, attrs, text) {
 }
 
 async function quotesFor(ticker) {
-  if (!(ticker in names)) throw new Error("請選擇支援的標的。");
   if (cache.has(ticker)) return cache.get(ticker);
   if (typeof DecompressionStream !== "function") throw new Error("此瀏覽器不支援歷史資料解壓縮，請改用新版 Chrome、Safari 或 Firefox。");
-  const url = "https://raw.githubusercontent.com/Larry-kang/market-regime-weekly/main/data/market_history/" + ticker + ".csv.gz";
+  const filename = ticker.replace(/[^A-Z0-9_.-]/gi, "_") + ".csv.gz";
+  const url = new URL("./dca-history/" + filename, import.meta.url);
   const response = await fetch(url, {credentials:"omit", signal:AbortSignal.timeout(12000)});
-  if (!response.ok || !response.body) throw new Error("暫時無法下載 " + names[ticker] + " 資料，請稍後重試。");
-  const csv = await new Response(response.body.pipeThrough(new DecompressionStream("gzip"))).text();
+  if (!response.ok || !response.body) throw new Error("暫時無法下載 " + ticker + " 資料，請稍後重試。");
+  const bytes = new Uint8Array(await response.arrayBuffer());
+  const csv = bytes[0] === 31 && bytes[1] === 139
+    ? await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text()
+    : new TextDecoder().decode(bytes);
   const result = parseQuotes(csv);
   cache.set(ticker, result);
   return result;
@@ -81,6 +82,39 @@ function install(root) {
   const status = root.querySelector("[data-status]"), submit = form.querySelector("[type=submit]");
   const coverage = root.querySelector("#dca-coverage");
   const buttons = [...form.querySelectorAll("[data-range]")];
+  const sourceGroups = [...f.assetA.querySelectorAll("optgroup")].map(g => g.cloneNode(true));
+  const options = new Map(sourceGroups.flatMap(g => [...g.children].map(o=>[o.value,o])));
+  const names = Object.fromEntries([...options].map(([k,o])=>[k,o.textContent]));
+  const fmt = currency => new Intl.NumberFormat("zh-TW", {style:"currency", currency, maximumFractionDigits:2});
+  const savedBudget = {TWD:10000, USD:300};
+  let budgetCurrency = f.currency.value;
+  for (const field of root.querySelectorAll("[data-filter]")) {
+    const select = f[field.dataset.filter];
+    field.addEventListener("input", () => {
+      const term = field.value.trim().toLocaleLowerCase();
+      const selected = select.value;
+      const groups = sourceGroups.map(g => g.cloneNode(true));
+      for (const group of groups) for (const option of [...group.children]) {
+        if (option.value !== selected && ![option.value,option.textContent].some(v=>v.toLocaleLowerCase().includes(term))) option.remove();
+      }
+      select.replaceChildren(...groups.filter(g=>g.children.length));
+      select.value = selected;
+    });
+  }
+  for (const shortcut of root.querySelectorAll("[data-pair]")) {
+    const [a,b] = shortcut.dataset.pair.split(",");
+    shortcut.disabled = !options.has(a) || !options.has(b);
+    shortcut.addEventListener("click", () => {
+      for (const field of root.querySelectorAll("[data-filter]")) {
+        field.value = "";
+        field.dispatchEvent(new Event("input"));
+      }
+      f.mode.value = "assets";
+      f.assetA.value = a;
+      f.assetB.value = b;
+      void refresh();
+    });
+  }
   let active = "1y", ranges = {}, data = null, revision = 0;
   const currentMonth = () => new Date().toISOString().slice(0, 7);
   const setRange = range => { f.from.value = range.from; f.to.value = range.to; };
@@ -98,7 +132,8 @@ function install(root) {
   }
   function run() {
     if (!data || !form.reportValidity()) return;
-    const {a, b, histories, same} = data;
+    const {a, b, histories, same, currency} = data;
+    const money = fmt(currency);
     const from = f.from.value, to = f.to.value, budget = f.budget.valueAsNumber;
     try {
       const months = monthWindow(from, to);
@@ -110,18 +145,19 @@ function install(root) {
       const metrics = simulations.map((s, index) => {
         const card = node("section"); card.dataset.line = index;
         card.append(node("h3", s.label), node("small", "期末價值"));
-        const value = node("p", usd.format(s.value)); value.className = "dca-value";
-        const gain = node("p", (s.gain > 0 ? "+" : "") + pct.format(s.gain / s.paid) + " · " + usd.format(s.gain) + " 損益");
+        const value = node("p", money.format(s.value)); value.className = "dca-value";
+        const gain = node("p", (s.gain > 0 ? "+" : "") + pct.format(s.gain / s.paid) + " · " + money.format(s.gain) + " 損益");
         gain.className = "dca-gain"; gain.dataset.gain = s.gain >= 0 ? "positive" : "negative";
         card.append(value, gain);
         const dl = node("dl");
-        for (const [label,val] of [["累計投入", usd.format(s.paid)], ["標的最大回撤", pct.format(s.drawdown)], ["最後報價日", s.quoteDate], ["未投入現金", usd.format(s.cash)]]) {
+        for (const [label,val] of [["累計投入", money.format(s.paid)], ["標的最大回撤（"+currency+"）", pct.format(s.drawdown)], ["最後報價日", s.quoteDate], ["未投入現金", money.format(s.cash)]]) {
           dl.append(node("dt",label),node("dd",val));
         }
         card.append(dl);
         return card;
       });
-      root.querySelector("[data-period]").textContent = from + " → " + to + " · " + months.length + " 個月 · 每月 " + usd.format(budget);
+      root.querySelector("[data-currency-unit]").textContent = currency;
+      root.querySelector("[data-period]").textContent = from + " → " + to + " · " + months.length + " 個月 · 每月 " + money.format(budget);
       root.querySelector("[data-metrics]").replaceChildren(...metrics);
       results.hidden = false;
       drawChart(root.querySelector("[data-chart]"),root.querySelector("[data-legend]"),simulations,same);
@@ -146,11 +182,16 @@ function install(root) {
     setStatus("");
     try {
       if (!same && a === b) throw new Error("請選兩個不同標的，或改用每月 vs 每週。");
-      const histories = await Promise.all([...new Set([a,b])].map(quotesFor));
+      const currency = f.currency.value;
+      const tickers = [...new Set([a,b])];
+      if (tickers.some(ticker=>!options.has(ticker))) throw new Error("請選擇可試算的標的。");
+      const foreign = tickers.some(ticker=>options.get(ticker).dataset.currency !== currency);
+      const [raw, fx] = await Promise.all([Promise.all(tickers.map(quotesFor)), foreign ? quotesFor("TWD=X") : []]);
+      const histories = raw.map((hist,i)=>convertQuotes(hist, fx, options.get(tickers[i]).dataset.currency, currency));
       if (token !== revision) return;
       ranges = availableRanges(histories, currentMonth());
       if (!ranges.max) throw new Error("兩組設定沒有可比較的完整月份。");
-      data = {a, b, histories, same};
+      data = {a, b, histories, same, currency};
       const {from, to} = ranges.max;
       f.from.min = f.to.min = from;
       f.from.max = f.to.max = to;
@@ -159,7 +200,7 @@ function install(root) {
         setRange(ranges[active]);
       }
       syncButtons();
-      coverage.textContent = "可比較 " + from + " 至 " + to + "，只計完整月份。" +
+      coverage.textContent = "可比較 " + from + " 至 " + to + "，只計完整月份" + (foreign ? "及有效匯率資料。" : "。") +
         (buttons.some(button => button.disabled) ? " 灰色按鈕表示資料不足。" : "");
       run();
     } catch (error) {
@@ -177,6 +218,14 @@ function install(root) {
     run();
   });
   form.addEventListener("change", event => {
+    if (event.target.name === "currency") {
+      savedBudget[budgetCurrency] = f.budget.value;
+      budgetCurrency = f.currency.value;
+      f.budget.value = savedBudget[budgetCurrency];
+      root.querySelector("[data-budget-label]").textContent = "每月預算（" + budgetCurrency + "）";
+      void refresh();
+      return;
+    }
     if (["mode", "assetA", "assetB"].includes(event.target.name)) {
       void refresh();
       return;
@@ -199,6 +248,53 @@ function install(root) {
   void refresh();
 }
 
-function start(){install(document.querySelector("[data-dca]"));}
+
+function installReference(root) {
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = "true";
+  const picker = root.querySelector("[data-reference-picker]");
+  const range = root.querySelector("[data-reference-range]");
+  const output = root.querySelector("[data-reference-output]");
+  const graph = root.querySelector("[data-reference-chart]");
+  let revision = 0;
+  async function refresh() {
+    const token = ++revision;
+    graph.replaceChildren();
+    output.textContent = "載入歷史序列…";
+    try {
+      const all = await quotesFor(picker.value);
+      if (token !== revision) return;
+      const last = all.at(-1);
+      const end = Date.parse(last[0] + "T00:00:00Z");
+      const lower = end - Number(range.value) * 86400000;
+      const rows = all.filter(([d]) => Date.parse(d + "T00:00:00Z") >= lower);
+      if (rows.length < 2) throw new Error("這個期間沒有足夠的歷史資料。");
+      const first = rows[0], values = rows.map(row => row[1]);
+      const label = picker.selectedOptions[0].textContent;
+      const min = Math.min(...values), max = Math.max(...values), span = max-min || Math.max(1, max*.01);
+      const start = Date.parse(first[0] + "T00:00:00Z");
+      const y = p => 140 - (p - min) / span * 110;
+      const svg = svgElem("svg",{viewBox:"0 0 520 180",role:"img","aria-label":label+" 歷史走勢"});
+      const n = new Intl.NumberFormat("zh-TW",{maximumFractionDigits:2});
+      for (const v of [min, min+span/2, min+span]) {
+        svg.append(svgElem("line",{x1:72,x2:502,y1:y(v),y2:y(v),stroke:"var(--dca-border)"}),
+          svgElem("text",{x:65,y:y(v)+4,"text-anchor":"end",fill:"var(--dca-muted)","font-size":14},n.format(v)));
+      }
+      const points = rows.map(([d,p])=>[72+430*(Date.parse(d+"T00:00:00Z")-start)/(end-start),y(p)].map(v=>v.toFixed(1)).join(",")).join(" ");
+      svg.append(svgElem("polyline",{points,fill:"none",stroke:"var(--dca-a)","stroke-width":2,"vector-effect":"non-scaling-stroke"}),
+        svgElem("text",{x:72,y:166,fill:"var(--dca-muted)","font-size":14},first[0]),
+        svgElem("text",{x:502,y:166,"text-anchor":"end",fill:"var(--dca-muted)","font-size":14},last[0]));
+      graph.replaceChildren(svg);
+      output.textContent = first[0]+" 至 "+last[0]+" · "+n.format(first[1])+" → "+n.format(last[1])+"（原始序列單位）";
+    } catch (error) {
+      if (token === revision) output.textContent = "暫無可用參考資料：" + error.message;
+    }
+  }
+  picker.addEventListener("change",refresh);
+  range.addEventListener("change",refresh);
+  void refresh();
+}
+
+function start(){install(document.querySelector("[data-dca]"));installReference(document.querySelector("[data-dca-reference]"));}
 start();
 if (typeof document$ !== "undefined") document$.subscribe(start);
