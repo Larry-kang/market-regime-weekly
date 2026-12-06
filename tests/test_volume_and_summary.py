@@ -42,7 +42,8 @@ class VolumeAndSummaryTests(unittest.TestCase):
             snaps,
         )
         self.assertIn("本週週報結論", html)
-        self.assertIn("即時階段", html)
+        self.assertIn("最新階段", html)
+        self.assertIn("[首頁](../index.md)", html)
 
     def test_weekly_report_does_not_use_fixed_rate_boilerplate(self) -> None:
         snaps = {

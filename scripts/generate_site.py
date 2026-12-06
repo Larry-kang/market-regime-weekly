@@ -597,7 +597,7 @@ def render_asset_page(spec: dict, snap: dict, report_date: str) -> str:
     weekly_state = f"RSI {fmt_num(snap['weekly_rsi'], 1)}，{weekly_zone(snap['weekly_rsi'])}；{macd_text(snap['weekly_macd'], snap['weekly_signal'], snap['weekly_hist'], snap['weekly_hist_prev'])}"
     overlay = snap["daily_overlay"]
     advice = advice_for(spec, snap["stage"])
-    current_tag = f"**階段：{snap['stage']}**"
+    current_tag = f"<strong>階段：{snap['stage']}</strong>"
 
     summary_rows = [
         ["最新收盤", f"{fmt_num(snap['close'])}（{snap['close_date']}）", "最新可用收盤價"],
@@ -713,7 +713,7 @@ def render_homepage_intro(latest_date: str, latest_report: str, latest_daily: st
     )
     return f"""<nav class="report-entries" aria-label="最新報告">
   {daily}
-  <a class="report-entry" href="weekly/{latest_report}/"><strong>讀本週週報</strong><span>{latest_report} 台灣市場週報</span></a>
+  <a class="report-entry" href="weekly/{latest_report}/"><strong>讀最新週報</strong><span>{latest_report} 台灣市場週報</span></a>
 </nav>
 
 <p class="report-archives"><a href="daily/">日報歷史索引</a> <a href="weekly/">週報歷史索引</a></p>

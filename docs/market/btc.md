@@ -8,7 +8,7 @@ date: 2026-12-04
 <div class="thread-feed">
   <div class="thread-card thread-connector">
     <div class="thread-meta"><span class="thread-avatar"></span><span class="thread-badge">目前結論</span><span>BTC / 過渡</span></div>
-    <p>**階段：過渡**。維持 DCA，等待更明確的長均線確認。</p>
+    <p><strong>階段：過渡</strong>。維持 DCA，等待更明確的長均線確認。</p>
   </div>
 
   <div class="thread-card thread-connector">

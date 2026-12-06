@@ -8,7 +8,7 @@ date: 2026-12-04
 <div class="thread-feed">
   <div class="thread-card thread-connector">
     <div class="thread-meta"><span class="thread-avatar"></span><span class="thread-badge">目前結論</span><span>QQQ / 過熱</span></div>
-    <p>**階段：過熱**。避免追價。</p>
+    <p><strong>階段：過熱</strong>。避免追價。</p>
   </div>
 
   <div class="thread-card thread-connector">
