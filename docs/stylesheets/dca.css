@@ -79,11 +79,11 @@
 .dca-metrics dl { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.16rem .35rem; font-size:.65rem; border-top:1px solid var(--dca-border); padding-top:.46rem; margin:0; }
 .dca-metrics dt { color:var(--dca-muted); }
 .dca-metrics dd { margin:0; text-align:right; }
-.dca-tool .dca-figure { margin:.6rem 0; max-width:100%; text-align:left; padding:.62rem .7rem .22rem; }
+.dca-tool .dca-figure { margin:.6rem 0; width:100%; box-sizing:border-box; max-width:none; text-align:left; padding:.62rem .7rem .22rem; }
 .dca-tool .dca-figure figcaption { display:flex; max-width:none; justify-content:space-between; align-items:baseline; margin:0; padding:0; font-weight:700; font-style:normal; }
 .dca-figure figcaption small { color:var(--dca-muted); font-size:.6rem; }
 .dca-figure svg { width:100%; display:block; text-size-adjust:none; }
-.dca-tool .dca-legend { display:flex; gap:.15rem .7rem; flex-wrap:wrap; padding:0; margin:.25rem 0 0; list-style:none; color:var(--dca-muted); font-size:.65rem; }
+.dca-tool .dca-figure .dca-legend { display:flex; gap:.15rem .7rem; flex-wrap:wrap; width:100%; padding:0; margin:.25rem 0 0; list-style:none; color:var(--dca-muted); font-size:.65rem; }
 .dca-tool .dca-legend li { margin:0; }
 .dca-legend li::before { content:""; display:inline-block; width:.85rem; margin-right:.22rem; vertical-align:middle; border-top:3px solid var(--dca-a); }
 .dca-legend li[data-line="1"]::before { border-top:3px dashed var(--dca-b); }

@@ -40,11 +40,14 @@ function drawChart(target, legend, results, compareFrequency) {
     label:compareFrequency ? v.label + " 累計投入" : "兩組累計投入",
     values:v.series.map(p=>p.paid),
   }));
-  const max = lines.reduce((m, l) => l.values.reduce((peak, x) => Math.max(peak, x), m), 1);
+  const peak = lines.reduce((m, l) => l.values.reduce((high, x) => Math.max(high, x), m), 1);
+  const magnitude = 10 ** Math.floor(Math.log10(peak / 4));
+  const step = [1, 2, 2.5, 5, 10].find(n => n * magnitude >= peak / 4) * magnitude;
+  const max = step * 4;
   const compact = target.closest(".dca-tool").clientWidth < 480;
   const w = compact ? 420 : 720, h = 300, left = compact ? 62 : 86, right = w - 28, top = 20, bottom = 252;
   const svg = svgElem("svg", {viewBox:"0 0 "+w+" "+h,role:"img","aria-label":"資產價值及累計投入走勢。精確期末金額見上方比較結果。"});
-  const number = new Intl.NumberFormat("zh-TW", {notation:"compact",maximumFractionDigits:1});
+  const number = new Intl.NumberFormat("en", {notation:"compact",maximumFractionDigits:2});
   for (let i=0;i<=4;i++) {
     const y = bottom - (bottom-top)*i/4;
     svg.append(svgElem("line",{x1:left,x2:right,y1:y,y2:y,stroke:"var(--dca-border)"}),
