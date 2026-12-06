@@ -82,7 +82,7 @@ export function monthWindow(from, to, now = new Date().toISOString().slice(0, 7)
 
 export function simulate(quotes, months, monthlyCents, weekly = false) {
   if (!months.length || !Number.isSafeInteger(monthlyCents) || monthlyCents < 5) {
-    throw new Error("每月投入至少 US$0.05，且只能到小數第二位。");
+    throw new Error("每月投入至少 0.05，且只能到小數第二位。");
   }
   const first = iso(months[0].start), last = iso(months.at(-1).after - DAY);
   const selected = quotes.filter(([date]) => date >= first && date <= last);
@@ -143,4 +143,26 @@ export function simulate(quotes, months, monthlyCents, weekly = false) {
     series, paid: final.paid, value: final.value, gain: final.value - final.paid,
     drawdown, quoteDate: selected.at(-1)[0], cash: cash / 100, orders,
   };
+}
+
+
+// Each asset date uses only an already available FX close. A long gap
+// cuts coverage rather than silently substituting current or future rates.
+export function convertQuotes(quotes, fx, from, to, maxAgeDays = 7) {
+  if (!["TWD", "USD"].includes(from) || !["TWD", "USD"].includes(to)) {
+    throw new Error("不支援的試算幣別。");
+  }
+  if (from === to) return quotes;
+  let index = -1, output = [], lastSegment = [];
+  for (const [day, price] of quotes) {
+    while (index + 1 < fx.length && fx[index + 1][0] < day) index++;
+    const rate = fx[index];
+    if (!rate || utc(day) - utc(rate[0]) > maxAgeDays * DAY || !Number.isFinite(rate[1]) || rate[1] <= 0) {
+      if (output.length) lastSegment = output;
+      output = [];
+      continue;
+    }
+    output.push([day, from === "USD" ? price * rate[1] : price / rate[1]]);
+  }
+  return output.length ? output : lastSegment;
 }

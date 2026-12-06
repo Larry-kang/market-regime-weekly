@@ -60,6 +60,7 @@ hooks:
   - scripts/report_layout.py
   - scripts/observatory_layout.py
   - scripts/close_date_layout.py
+  - scripts/dca_universe_layout.py
 
 plugins:
   - search

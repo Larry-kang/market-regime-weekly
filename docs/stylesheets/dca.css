@@ -93,3 +93,10 @@
   .dca-metrics { grid-template-columns:1fr; }
   .dca-presets { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
+
+.dca-tool [data-filter] { margin-bottom: .25rem; }
+.md-typeset .dca-reference { margin:1rem 0; padding:.65rem .85rem; }
+.dca-reference [data-reference-chart] svg { width:100%; max-height:16rem; display:block; }
+.dca-reference [data-reference-output] { font-variant-numeric:tabular-nums; }
+
+.dca-asset-field { min-width:0; color:var(--dca-muted); font-size:.72rem; font-weight:650; }
