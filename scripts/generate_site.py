@@ -2,9 +2,11 @@ from __future__ import annotations
 
 import argparse
 import math
+import re
 import time
 from dataclasses import dataclass
 from datetime import datetime, timedelta
+from itertools import groupby
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -788,8 +790,30 @@ date: {report_date}
 """
 
 
+def render_archive_months(report_files: list[Path], label: str) -> str:
+    dates = sorted(
+        {path.stem for path in report_files if re.fullmatch(r"\d{4}-\d{2}-\d{2}", path.stem)},
+        reverse=True,
+    )
+    if not dates:
+        return "尚無報告。"
+    sections = []
+    for index, (month, reports) in enumerate(groupby(dates, key=lambda stamp: stamp[:7])):
+        entries = list(reports)
+        links = "".join(
+            f'<li><a href="{day}/"><time datetime="{day}">{day}</time> {label}</a></li>'
+            for day in entries
+        )
+        expanded = " open" if index == 0 else ""
+        sections.append(
+            f'<details class="archive-month"{expanded}><summary>{month} <span>{len(entries)} 則</span></summary>'
+            f'<ul>{links}</ul></details>'
+        )
+    return '<div class="report-archive">\n' + "\n".join(sections) + "\n</div>"
+
+
 def render_daily_index_page(report_files: list[Path], latest_report: str) -> str:
-    archives = "\n".join([f'<a href="{p.stem}/">{p.stem} 台灣市場日報</a><br>' for p in report_files]) if report_files else "- 尚無報告"
+    archives = render_archive_months(report_files, "台灣市場日報")
     return f"""# 最新日報
 
 ## 最新一則
@@ -894,7 +918,7 @@ date: {report_date}
 def render_weekly_index_page(report_files: list[Path], latest_report: str, snaps: dict[str, dict]) -> str:
     rows = [[spec["label"], snaps[spec["key"]]["stage"], advice_for(spec, snaps[spec["key"]]["stage"])] for spec in ASSETS]
     stage_summary = table(["標的", "階段", "判斷結果"], rows)
-    archives = "\n".join([f'<a href="{p.stem}/">{p.stem} 台灣市場週報</a><br>' for p in report_files]) if report_files else "- 尚無報告"
+    archives = render_archive_months(report_files, "台灣市場週報")
     return f"""# 最新週報
 
 ## 最新一則

@@ -49,9 +49,9 @@ class SiteNavigationTests(unittest.TestCase):
         ]
         html = render_weekly_index_page(report_files, self.report_date, self.snaps)
 
-        latest_position = html.index("2026-07-27 台灣市場週報")
-        previous_position = html.index("2026-07-20 台灣市場週報")
-        oldest_position = html.index("2026-07-13 台灣市場週報")
+        latest_position = html.index('href="2026-07-27/"')
+        previous_position = html.index('href="2026-07-20/"')
+        oldest_position = html.index('href="2026-07-13/"')
         self.assertLess(latest_position, previous_position)
         self.assertLess(previous_position, oldest_position)
 
@@ -69,7 +69,7 @@ class SiteNavigationTests(unittest.TestCase):
         html = render_daily_index_page(report_files, self.report_date)
         self.assertLess(
             html.index("2026-07-27 台灣市場日報"),
-            html.index("2026-07-26 台灣市場日報"),
+            html.index('href="2026-07-26/"'),
         )
 
     def test_checked_in_homepage_exposes_current_report(self) -> None:
