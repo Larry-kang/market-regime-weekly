@@ -1,9 +1,10 @@
-import {availableRanges, convertQuotes, monthWindow, parseQuotes, simulate} from "./dca-core.js";
+import {availableRanges, convertQuotes, monthWindow, parseQuotes, rollingLumpGap, simulate} from "./dca-core.js";
 
 const colors = ["var(--dca-a)", "var(--dca-b)", "var(--dca-base)", "var(--dca-base)"];
 const dashes = ["", "8 4", "2 5", "10 4 2 4"];
 const cache = new Map();
 const pct = new Intl.NumberFormat("zh-TW", {style:"percent", maximumFractionDigits:2});
+const pp = new Intl.NumberFormat("zh-TW", {signDisplay:"exceptZero", maximumFractionDigits:2});
 const SVG = "http://www.w3.org/2000/svg";
 
 function node(tag, text) {
@@ -42,10 +43,10 @@ async function fetchQuotes(ticker) {
     : new TextDecoder().decode(bytes);
 }
 
-function drawChart(target, legend, results, compareFrequency) {
+function drawChart(target, legend, results, differentCashflows) {
   const lines = results.map(v=>({label:v.label, values:v.series.map(p=>p.value)}));
-  results.slice(0, compareFrequency ? 2 : 1).forEach(v=>lines.push({
-    label:compareFrequency ? v.label + " 累計投入" : "兩組累計投入",
+  results.slice(0, differentCashflows ? 2 : 1).forEach(v=>lines.push({
+    label:differentCashflows ? v.label + " 累計投入" : "兩組累計投入",
     values:v.series.map(p=>p.paid),
   }));
   const peak = lines.reduce((m, l) => l.values.reduce((high, x) => Math.max(high, x), m), 1);
@@ -139,15 +140,16 @@ function install(root) {
   }
   function run() {
     if (!data || !form.reportValidity()) return;
-    const {a, b, histories, same, currency, includeDividends} = data;
+    const {a, b, histories, mode, same, currency, includeDividends} = data;
+    const lump = mode === "lump", weekly = mode === "frequency";
     const money = fmt(currency);
     const from = f.from.value, to = f.to.value, budget = f.budget.valueAsNumber;
     try {
       const months = monthWindow(from, to);
       const cents = Math.round(budget * 100);
       const simulations = [
-        {...simulate(histories[0], months, cents), label:names[a] + (same ? " 每月" : "")},
-        {...simulate(histories[same ? 0 : 1], months, cents, same), label:names[b] + (same ? " 每週" : "")},
+        {...simulate(histories[0], months, cents, lump ? "lump" : false), label:names[a] + (lump ? " 單筆" : weekly ? " 每月" : "")},
+        {...simulate(histories[same ? 0 : 1], months, cents, weekly), label:names[b] + (lump ? " 每月" : weekly ? " 每週" : "")},
       ];
       const metrics = simulations.map((s, index) => {
         const card = node("section"); card.dataset.line = index;
@@ -167,6 +169,22 @@ function install(root) {
       root.querySelector("[data-period]").textContent = from + " → " + to + " · " + months.length + " 個月 · 每月 " + money.format(budget)
         + " · " + (includeDividends ? "含息再投入（估算）" : "僅價格（不含息）");
       root.querySelector("[data-metrics]").replaceChildren(...metrics);
+      const assumption = root.querySelector("[data-lump-note]");
+      assumption.hidden = !lump;
+      if (lump) assumption.textContent = "兩組期末累計投入皆為 " + money.format(simulations[0].paid) +
+        "。單筆假設起始就有全額本金；定投曲線不含尚未到帳的預算，未投入現金不計息。";
+      const rolling = root.querySelector("[data-rolling]");
+      rolling.hidden = !lump;
+      if (lump) {
+        const stats = rollingLumpGap(histories[0], months.length, currentMonth());
+        rolling.querySelector("p").textContent = !stats || stats.count < 2
+          ? "同長度的可用歷史視窗不足兩組，暫不顯示統計。"
+          : "以目前 " + months.length + " 個月長度，在共同的連續歷史裡每月換一次起點（" +
+            stats.count + " 組）。單筆領先 " + pct.format(stats.wins / stats.count) + "，平手 " +
+            pct.format(stats.ties / stats.count) + "。單筆相對定投的報酬差中位數 " +
+            pp.format(stats.median * 100) + " 個百分點，最差 " + pp.format(stats.worst * 100) +
+            " 個百分點。視窗會重疊，不代表未來勝率。";
+      }
       results.hidden = false;
       drawChart(root.querySelector("[data-chart]"),root.querySelector("[data-legend]"),simulations,same);
       setStatus("已更新 " + from + " 至 " + to + " 的比較結果。");
@@ -177,7 +195,7 @@ function install(root) {
   }
   async function refresh() {
     const token = ++revision;
-    const same = f.mode.value === "frequency", a = f.assetA.value, b = same ? a : f.assetB.value;
+    const mode = f.mode.value, same = mode !== "assets", a = f.assetA.value, b = same ? a : f.assetB.value;
     root.querySelector("[data-second]").hidden = same;
     root.querySelector("[data-first-label]").textContent = same ? "標的" : "標的 A";
     f.assetB.disabled = same;
@@ -203,7 +221,7 @@ function install(root) {
       if (token !== revision) return;
       ranges = availableRanges(histories, currentMonth());
       if (!ranges.max) throw new Error("兩組設定沒有可比較的完整月份。");
-      data = {a, b, histories, same, currency, includeDividends};
+      data = {a, b, histories, mode, same, currency, includeDividends};
       const {from, to} = ranges.max;
       f.from.min = f.to.min = from;
       f.from.max = f.to.max = to;

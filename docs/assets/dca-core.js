@@ -85,7 +85,9 @@ export function monthWindow(from, to, now = new Date().toISOString().slice(0, 7)
   return months;
 }
 
-export function simulate(quotes, months, monthlyCents, weekly = false) {
+// false = monthly, true = weekly; the single-deposit method shares the same valuation logic.
+export function simulate(quotes, months, monthlyCents, mode = false) {
+  const lump = mode === "lump", weekly = mode === true;
   if (!months.length || !Number.isSafeInteger(monthlyCents) || monthlyCents < 5) {
     throw new Error("每月投入至少 0.05，且只能到小數第二位。");
   }
@@ -108,6 +110,15 @@ export function simulate(quotes, months, monthlyCents, weekly = false) {
   for (const {start, after} of months) {
     const dates = byMonth.get(iso(start).slice(0, 7)) ?? [];
     if (!dates.length) throw new Error(iso(start).slice(0, 7) + " 缺少整月報價，無法公平比較。");
+    if (lump) {
+      if (start === months[0].start) {
+        const amount = monthlyCents * months.length;
+        if (!Number.isSafeInteger(amount)) throw new Error("單筆本金超出試算範圍。");
+        contributions.set(dates[0][0], amount);
+        purchases.set(dates[0][0], amount);
+      }
+      continue;
+    }
     const slots = [];
     if (weekly) {
       for (let day = start; day < after; day += DAY) {
@@ -150,6 +161,38 @@ export function simulate(quotes, months, monthlyCents, weekly = false) {
   };
 }
 
+
+// Same duration, forward-only monthly starts. Contributions cancel out of the
+// lump-minus-monthly return difference; use a prefix sum of inverse buy prices.
+export function rollingLumpGap(quotes, length, now = new Date().toISOString().slice(0, 7)) {
+  if (!Number.isSafeInteger(length) || length < 1) return null;
+  const coverage = availableRanges([quotes], now).max;
+  if (!coverage) return null;
+  const all = monthWindow(coverage.from, coverage.to, now);
+  if (length > all.length) return null;
+  const buckets = new Map();
+  for (const row of quotes) {
+    const key = row[0].slice(0, 7);
+    if (!buckets.has(key)) buckets.set(key, {first:row,last:row});
+    else buckets.get(key).last = row;
+  }
+  const quotesByMonth = all.map(m => buckets.get(iso(m.start).slice(0, 7)));
+  const prefix = [0];
+  for (const {first} of quotesByMonth) prefix.push(prefix.at(-1) + 1 / first[1]);
+  const gaps = [];
+  for (let i = 0; i + length <= all.length; i++) {
+    const end = i + length - 1;
+    const first = quotesByMonth[i].first, last = quotesByMonth[end].last;
+    if (utc(first[0]) - all[i].start > 7 * DAY || all[end].after - DAY - utc(last[0]) > 7 * DAY) continue;
+    const gap = last[1] * (1 / first[1] - (prefix[end+1] - prefix[i]) / length);
+    gaps.push(Math.abs(gap) <= 1e-9 ? 0 : gap);
+  }
+  if (!gaps.length) return null;
+  gaps.sort((a,b) => a-b);
+  const mid = Math.floor(gaps.length / 2);
+  return {count:gaps.length, wins:gaps.filter(v => v > 0).length, ties:gaps.filter(v => v === 0).length,
+    median:gaps.length % 2 ? gaps[mid] : (gaps[mid-1]+gaps[mid])/2, worst:gaps[0]};
+}
 
 // Each asset date uses only an already available FX close. A long gap
 // cuts coverage rather than silently substituting current or future rates.
