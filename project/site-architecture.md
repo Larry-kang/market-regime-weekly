@@ -17,7 +17,7 @@
 
 公開入口為 `http://market.larrykang.com/`。GitHub Pages 設定自訂網域，舊 github.io 路徑轉到它；網站設定的 canonical 是 HTTPS，但核對時 Pages 憑證尚未就緒、未開 Enforce HTTPS。不要把 canonical 當成可連線的證據。
 
-Material for MkDocs 每個頁面共用主題與導覽。主題預設跟隨作業系統，頁首可切亮色、暗色並記住手動選擇；外觀不影響任何資料或試算。日報與週報歸入「報告歸檔」，原路徑保留。
+Material for MkDocs 每個頁面共用主題與導覽。主題預設跟隨作業系統，頁首可切亮色、暗色並記住手動選擇；外觀不影響任何資料或試算。日報與週報歸入「報告歸檔」，原路徑保留。首頁與全站導覽有 [Larry Lab 工具大全](https://lab.larrykang.com/tools/) 的站外入口；Larry Lab 的首頁與工具大全也提供回到市場週報的入口。
 
 ## 程式與資料責任
 
