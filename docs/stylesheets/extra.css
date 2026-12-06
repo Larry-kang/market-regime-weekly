@@ -210,3 +210,160 @@ body {
     font-size: 0.82rem;
   }
 }
+
+/* The light header needs its own foreground, independent of the theme accent. */
+.md-header,
+.md-tabs,
+.md-header__button,
+.md-header__title {
+  --md-primary-bg-color: #17223a;
+  color: #17223a;
+}
+
+.md-header .md-search__form {
+  background: #e8eef5;
+}
+
+.md-header .md-search__input,
+.md-header .md-search__input::placeholder,
+.md-header .md-search__icon {
+  color: #32455e;
+  opacity: 1;
+}
+
+.md-header :focus-visible,
+.md-typeset .report-entry:focus-visible,
+.md-typeset .daily-card summary:focus-visible {
+  outline: 2px solid #285783;
+  outline-offset: 2px;
+}
+
+.report-entries {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.md-typeset .report-entry {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #c2d2e2;
+  border-radius: 12px;
+  background: #eef4fa;
+  color: #172b45;
+  min-width: 0;
+}
+
+.md-typeset a.report-entry:hover {
+  background: #dce9f6;
+  border-color: #6c8fae;
+}
+
+.report-entry span,
+.report-date {
+  font-size: 0.85em;
+  color: #43566c;
+}
+
+.md-typeset .report-archives {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 0.65rem 0 1rem;
+}
+
+.md-typeset .report-archives a {
+  text-decoration: underline;
+}
+
+.md-typeset .report-summary p {
+  margin: 0 0 0.4rem;
+}
+
+.md-typeset .report-summary p:last-child {
+  margin-bottom: 0;
+}
+
+.md-typeset .report-freshness {
+  padding: 0.45rem 0.6rem;
+  background: #fff3db;
+  border-radius: 8px;
+  color: #614814;
+}
+
+.md-typeset ul.daily-cards {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .report-entries {
+    gap: 0.45rem;
+  }
+
+  .md-typeset .report-entry {
+    padding: 0.5rem 0.55rem;
+  }
+
+  .md-typeset .daily-table-desktop {
+    display: none;
+  }
+
+  .md-typeset ul.daily-cards {
+    display: grid;
+    gap: 0.65rem;
+    list-style: none;
+    margin: 0 0 1.25rem;
+    padding: 0;
+  }
+
+  .md-typeset .daily-card {
+    margin: 0;
+    padding: 0.75rem;
+    border: 1px solid var(--ui-border);
+    border-radius: 12px;
+    background: var(--ui-surface);
+    overflow-wrap: anywhere;
+  }
+
+  .md-typeset .daily-card h3,
+  .md-typeset .daily-card p,
+  .md-typeset .daily-card dl,
+  .md-typeset .daily-card details {
+    margin: 0 0 0.4rem;
+  }
+
+  .md-typeset .daily-card dl {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0.15rem 0.6rem;
+  }
+
+  .md-typeset .daily-card dd {
+    margin: 0;
+  }
+
+  .md-typeset .daily-card-state {
+    color: #43566c;
+  }
+
+  .md-typeset .daily-card details {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: none;
+  }
+
+  .md-typeset .daily-card summary {
+    min-height: 44px;
+    padding: 0.55rem 0;
+    background: none;
+    color: #254e77;
+    text-decoration: underline;
+  }
+
+  .md-typeset .daily-card summary::before,
+  .md-typeset .daily-card summary::after {
+    content: none;
+  }
+}

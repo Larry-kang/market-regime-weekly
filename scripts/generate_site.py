@@ -700,45 +700,55 @@ def overall_summary(snaps: dict[str, dict]) -> str:
     return "市場結構正在分化，核心資產可續投，但單筆追價的容錯率已經下降。"
 
 
-def render_homepage(latest_date: str, latest_report: str, snaps: dict[str, dict], latest_daily: str | None = None) -> str:
-    top_line = overall_summary(snaps)
-    daily_link = f'<p><a href="daily/{latest_daily}/">{latest_daily} 台灣市場日報</a></p>' if latest_daily else "<p>尚無日報</p>"
-    latest_cards = f"""<div class=\"card-grid\">
-  <div class="card">
-    <h3>最新更新</h3>
-    <p>{latest_date}</p>
-    <p>{top_line}</p>
-  </div>
-  <div class="card">
-    <h3>最新日報</h3>
-    {daily_link}
-    <p>每日交易日更新</p>
-  </div>
-  <div class="card">
-    <h3>最新週報</h3>
-    <p><a href="weekly/{latest_report}/">{latest_report} 台灣市場週報</a></p>
-    <p>更新日期：{latest_date}</p>
-  </div>
+def render_homepage_intro(latest_date: str, latest_report: str, latest_daily: str | None, summary: str, stale: list[str] | None = None) -> str:
+    daily = (
+        f'<a class="report-entry" href="daily/{latest_daily}/"><strong>讀最新日報</strong><span>{latest_daily} 台灣市場日報</span></a>'
+        if latest_daily else '<div class="report-entry"><strong>最新日報</strong><span>尚無日報</span></div>'
+    )
+    freshness = (
+        f'<p class="report-freshness"><strong>部分標的資料較早：</strong>{"、".join(stale)}</p>'
+        if stale else ""
+    )
+    return f"""<nav class="report-entries" aria-label="最新報告">
+  {daily}
+  <a class="report-entry" href="weekly/{latest_report}/"><strong>讀本週週報</strong><span>{latest_report} 台灣市場週報</span></a>
+</nav>
+
+<p class="report-archives"><a href="daily/">日報歷史索引</a> <a href="weekly/">週報歷史索引</a></p>
+
+<div class="note-card report-summary">
+  <p><strong>市場摘要</strong> <span class="report-date">更新：{latest_date}</span></p>
+  <p>{summary}</p>
+  {freshness}
 </div>"""
+
+
+def render_homepage(latest_date: str, latest_report: str, snaps: dict[str, dict], latest_daily: str | None = None) -> str:
+    return render_homepage_body(latest_date, latest_report, snaps, latest_daily, overall_summary(snaps))
+
+
+def render_homepage_body(
+    latest_date: str, latest_report: str, snaps: dict[str, dict],
+    latest_daily: str | None, summary: str, stale: list[str] | None = None,
+) -> str:
+    intro = render_homepage_intro(latest_date, latest_report, latest_daily, summary, stale)
     asset_cards = []
-    for key in ["btc", "taiex", "sp500", "qqq", "gold", "us10y", "dxy", "vix"]:
+    for spec in ASSETS:
+        key = spec["key"]
         snap = snaps[key]
         asset_cards.append(
-            f"""  <div class=\"thread-card thread-connector\">\n    <div class=\"thread-meta\"><span class=\"thread-avatar\"></span><span class=\"thread-badge\">{key.upper() if key != 'us10y' else 'US10Y'}</span><span>{snap['stage']}</span></div>\n    <p>{key.upper() if key != 'us10y' else '美國 10Y'}：{advice_for(next(a for a in ASSETS if a['key']==key), snap['stage'])}</p>\n  </div>"""
+            f"""  <div class="thread-card thread-connector">
+    <div class="thread-meta"><span class="thread-avatar"></span><span class="thread-badge">{key.upper()}</span><span>週期：{snap['stage']}</span></div>
+    <p><a href="market/{key}/">{spec['label']}</a>：{advice_for(spec, snap['stage'])}</p>
+  </div>"""
         )
-    asset_cards_text = "\n".join(asset_cards)
-
     return f"""# 台灣市場週報
 
-{latest_cards}
-
-## 快速入口
-- <a href="weekly/{latest_report}/">最新週報：{latest_report} 台灣市場週報</a>
-- <a href="weekly/">週報歷史索引</a>
+{intro}
 
 ## 最新標的狀態
 <div class="thread-feed">
-{asset_cards_text}
+{chr(10).join(asset_cards)}
 </div>
 """
 

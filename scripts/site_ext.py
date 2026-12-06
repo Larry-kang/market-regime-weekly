@@ -117,60 +117,10 @@ def _patched_build_snapshot(spec: dict, refresh_history: bool = True) -> dict:
 
 
 def render_homepage(latest_date: str, latest_report: str, snaps: dict[str, dict], latest_daily: str | None = None) -> str:
-    top_line = overall_summary(snaps, report_date=latest_date)
-    daily_link = (
-        f'<p><a href="daily/{latest_daily}/">{latest_daily} 台灣市場日報</a></p>'
-        if latest_daily
-        else "<p>尚無日報</p>"
+    return gs.render_homepage_body(
+        latest_date, latest_report, snaps, latest_daily,
+        overall_summary(snaps), stale_assets(snaps, latest_date),
     )
-    latest_cards = f"""<div class="card-grid">
-  <div class="card">
-    <h3>最新更新</h3>
-    <p>{latest_date}</p>
-    <p>{top_line}</p>
-  </div>
-  <div class="card">
-    <h3>最新日報</h3>
-    {daily_link}
-    <p>每日交易日更新</p>
-  </div>
-  <div class="card">
-    <h3>最新週報</h3>
-    <p><a href="weekly/{latest_report}/">{latest_report} 台灣市場週報</a></p>
-    <p>更新日期：{latest_date}</p>
-  </div>
-</div>"""
-    asset_cards = []
-    for spec in gs.ASSETS:
-        snap = snaps[spec["key"]]
-        badge = spec["key"].upper() if spec["key"] != "us10y" else "US10Y"
-        asset_cards.append(
-            "  <div class=\"thread-card thread-connector\">\n"
-            f"    <div class=\"thread-meta\"><span class=\"thread-avatar\"></span><span class=\"thread-badge\">{badge}</span><span>{snap['stage']}</span></div>\n"
-            f"    <p><a href=\"market/{spec['key']}/\">{spec['label']}</a>：{gs.advice_for(spec, snap['stage'])}</p>\n"
-            "  </div>"
-        )
-    daily_index_link = "- <a href=\"daily/\">日報歷史索引</a>"
-    daily_latest_link = (
-        f'- <a href="daily/{latest_daily}/">最新日報：{latest_daily} 台灣市場日報</a>'
-        if latest_daily
-        else "- 尚無日報"
-    )
-    return f"""# 台灣市場週報
-
-{latest_cards}
-
-## 快速入口
-- <a href="weekly/{latest_report}/">最新週報：{latest_report} 台灣市場週報</a>
-- <a href="weekly/">週報歷史索引</a>
-{daily_latest_link}
-{daily_index_link}
-
-## 最新標的狀態
-<div class="thread-feed">
-{chr(10).join(asset_cards)}
-</div>
-"""
 
 
 def render_weekly_index_page(report_files: list[Path], latest_report: str, snaps: dict[str, dict]) -> str:
