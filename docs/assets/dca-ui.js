@@ -19,20 +19,27 @@ function svgElem(tag, attrs, text) {
   return el;
 }
 
-async function quotesFor(ticker) {
-  if (cache.has(ticker)) return cache.get(ticker);
+async function quotesFor(ticker, options) {
+  if (!cache.has(ticker)) {
+    const pending = fetchQuotes(ticker).catch(error => {
+      if (cache.get(ticker) === pending) cache.delete(ticker);
+      throw error;
+    });
+    cache.set(ticker, pending);
+  }
+  return parseQuotes(await cache.get(ticker), options);
+}
+
+async function fetchQuotes(ticker) {
   if (typeof DecompressionStream !== "function") throw new Error("此瀏覽器不支援歷史資料解壓縮，請改用新版 Chrome、Safari 或 Firefox。");
   const filename = ticker.replace(/[^A-Z0-9_.-]/gi, "_") + ".csv.gz";
   const url = new URL("./dca-history/" + filename, import.meta.url);
   const response = await fetch(url, {credentials:"omit", signal:AbortSignal.timeout(12000)});
   if (!response.ok || !response.body) throw new Error("暫時無法下載 " + ticker + " 資料，請稍後重試。");
   const bytes = new Uint8Array(await response.arrayBuffer());
-  const csv = bytes[0] === 31 && bytes[1] === 139
+  return bytes[0] === 31 && bytes[1] === 139
     ? await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text()
     : new TextDecoder().decode(bytes);
-  const result = parseQuotes(csv);
-  cache.set(ticker, result);
-  return result;
 }
 
 function drawChart(target, legend, results, compareFrequency) {
@@ -132,7 +139,7 @@ function install(root) {
   }
   function run() {
     if (!data || !form.reportValidity()) return;
-    const {a, b, histories, same, currency} = data;
+    const {a, b, histories, same, currency, includeDividends} = data;
     const money = fmt(currency);
     const from = f.from.value, to = f.to.value, budget = f.budget.valueAsNumber;
     try {
@@ -157,7 +164,8 @@ function install(root) {
         return card;
       });
       root.querySelector("[data-currency-unit]").textContent = currency;
-      root.querySelector("[data-period]").textContent = from + " → " + to + " · " + months.length + " 個月 · 每月 " + money.format(budget);
+      root.querySelector("[data-period]").textContent = from + " → " + to + " · " + months.length + " 個月 · 每月 " + money.format(budget)
+        + " · " + (includeDividends ? "含息再投入（估算）" : "僅價格（不含息）");
       root.querySelector("[data-metrics]").replaceChildren(...metrics);
       results.hidden = false;
       drawChart(root.querySelector("[data-chart]"),root.querySelector("[data-legend]"),simulations,same);
@@ -186,12 +194,16 @@ function install(root) {
       const tickers = [...new Set([a,b])];
       if (tickers.some(ticker=>!options.has(ticker))) throw new Error("請選擇可試算的標的。");
       const foreign = tickers.some(ticker=>options.get(ticker).dataset.currency !== currency);
-      const [raw, fx] = await Promise.all([Promise.all(tickers.map(quotesFor)), foreign ? quotesFor("TWD=X") : []]);
+      const includeDividends = f.includeDividends.checked;
+      const [raw, fx] = await Promise.all([
+        Promise.all(tickers.map(ticker => quotesFor(ticker, {includeDividends, requireBoth:true}))),
+        foreign ? quotesFor("TWD=X") : [],
+      ]);
       const histories = raw.map((hist,i)=>convertQuotes(hist, fx, options.get(tickers[i]).dataset.currency, currency));
       if (token !== revision) return;
       ranges = availableRanges(histories, currentMonth());
       if (!ranges.max) throw new Error("兩組設定沒有可比較的完整月份。");
-      data = {a, b, histories, same, currency};
+      data = {a, b, histories, same, currency, includeDividends};
       const {from, to} = ranges.max;
       f.from.min = f.to.min = from;
       f.from.max = f.to.max = to;
@@ -226,7 +238,7 @@ function install(root) {
       void refresh();
       return;
     }
-    if (["mode", "assetA", "assetB"].includes(event.target.name)) {
+    if (["mode", "assetA", "assetB", "includeDividends"].includes(event.target.name)) {
       void refresh();
       return;
     }
