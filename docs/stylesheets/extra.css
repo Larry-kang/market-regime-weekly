@@ -239,3 +239,26 @@ body { background:var(--report-paper); }
 .md-typeset .rank-list summary { padding:.06rem .2rem; margin:0; color:var(--report-accent); background:none; }
 .md-typeset .rank-list summary::before,.md-typeset .rank-list summary::after { display:none; }
 .md-typeset .rank-list details p { margin:.25rem .2rem; }
+/* Compact ranking controls keep source details secondary on small screens. */
+.rank-board [hidden] { display:none !important; }
+.rank-filters { display:flex; flex-wrap:wrap; gap:.32rem; margin:.85rem 0 .38rem; }
+.rank-filters button { min-height:44px; padding:.3rem .58rem; border-radius:8px; border:1px solid var(--report-rule);
+  background:var(--report-surface); color:var(--report-accent); font-size:.72rem; font-weight:700; cursor:pointer; }
+.rank-filters button[aria-pressed="true"] { background:var(--report-action-fill); color:white; border-color:var(--report-action-fill); }
+.rank-ident { display:flex; align-items:center; gap:.4rem; min-width:0; overflow-wrap:anywhere; }
+.rank-icon { display:inline-grid; place-items:center; flex:0 0 2.1rem; width:2.1rem; height:2.1rem;
+  border-radius:.53rem; background:var(--report-soft); color:var(--report-accent);
+  font:750 .62rem/1 system-ui,sans-serif; letter-spacing:-.03em; }
+.rank-icon[data-kind="crypto"] { background:var(--report-warn-bg); color:var(--report-warn-fg); font-size:1rem; }
+.rank-icon[data-kind="metal"] { background:var(--report-warn-bg); color:var(--report-warn-fg); }
+.rank-icon[data-kind="etf"] { background:var(--report-surface); border:1px solid var(--report-rule); }
+.md-typeset .rank-list details summary::after { position:static; display:inline; content:" ＋"; background:none; mask:none; }
+.md-typeset .rank-list details[open] summary::after { content:" －"; }
+.md-typeset .rank-pending li { display:flex; gap:.45rem; align-items:center; margin:.3rem 0; }
+.rank-pending small { display:block; color:var(--report-secondary); }
+.md-typeset .rank-warning { color:var(--report-warn-fg); background:var(--report-warn-bg); padding:.35rem .6rem; border-radius:.4rem; }
+@media (max-width:420px) {
+  .md-typeset .rank-list li { grid-template-columns:1.5ch minmax(0,1fr) minmax(0,45%); gap:.16rem .3rem; padding:.45rem .4rem; }
+  .rank-icon { width:1.48rem; height:1.48rem; flex-basis:1.48rem; font-size:.52rem; }
+  .rank-value strong { font-size:.72rem; }
+}

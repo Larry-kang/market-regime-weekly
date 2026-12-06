@@ -1,7 +1,7 @@
 from datetime import date, datetime, timezone
 import unittest
 
-from scripts.asset_ranking_layout import calculate
+from scripts.asset_ranking_layout import calculate, fund_row, pending_rows
 
 
 class AssetRankingTests(unittest.TestCase):
@@ -25,3 +25,15 @@ class AssetRankingTests(unittest.TestCase):
         self.assertEqual(calculate(self.now.replace(day=20),self.shares,self.trades,self.crypto,self.fx),[])
         self.assertEqual(calculate(self.now,[{"公司代號":[]}],self.trades,{"data":[{"asset":[]}]},self.fx),[])
         self.assertEqual(calculate(self.now,self.shares*2,self.trades,None,self.fx),[])
+
+    def test_fund_scale_matches_issuer_metric_and_drops_stale_values(self):
+        ivv = '{"name":"Net Assets of Fund","value":"$123,000,000","unitText":"USD","valueReference":{"value":"Dec 04, 2026"}}'
+        spy = '{"label":"Assets Under Management","value":"$789.10 M","asOfDate":"as of Dec 03 2026","asOfDateSimple":"Dec 03 2026","originalValue":"789100000"}'
+        self.assertEqual(fund_row("ivv", ivv, self.now)["size_usd"], 123_000_000)
+        self.assertEqual(fund_row("spy", spy, self.now)["size_usd"], 789_100_000)
+        self.assertIsNone(fund_row("spy", spy, self.now.replace(day=15)))
+        self.assertIsNone(fund_row("ivv", ivv.replace("USD", "EUR"), self.now))
+        manifest = {r["symbol"]:r for r in pending_rows()}
+        self.assertEqual(manifest["IVV"]["kind"], "etf")
+        self.assertEqual(manifest["GC=F"]["kind"], "metal")
+        self.assertEqual(manifest["SPCX"]["kind"], "stock")

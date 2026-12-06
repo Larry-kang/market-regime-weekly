@@ -47,7 +47,7 @@ DATA_ASSETS = [
     {"key": "boxx", "label": "BOXX", "symbol": "BOXX", "category": "cash_etf", "required": False, "roles": ["finance", "liquidity"]},
     {"key": "qqqi", "label": "QQQI", "symbol": "QQQI", "category": "income_etf", "required": False, "roles": ["sar", "income"]},
     {"key": "spyi", "label": "SPYI", "symbol": "SPYI", "category": "income_etf", "required": False, "roles": ["sar", "income"]},
-    {"key": "spcx", "label": "SPCX", "symbol": "SPCX", "category": "special_etf", "required": False, "roles": ["sar"]},
+    {"key": "spcx", "label": "SpaceX", "symbol": "SPCX", "category": "equity", "required": False, "roles": ["sar"]},
 
     # Optional public DCA individual stocks
     {'key': 'tw2330', 'label': '台積電', 'symbol': '2330.TW', 'category': 'tw_equity', 'required': False, 'roles': ['dca']},
@@ -66,6 +66,54 @@ DATA_ASSETS = [
     {"key": "tsla", "label": "TSLA", "symbol": "TSLA", "category": "equity", "required": False, "roles": ["sar", "technology"]},
     {"key": "smh", "label": "SMH", "symbol": "SMH", "category": "sector_etf", "required": False, "roles": ["sar", "semiconductor"]},
 ]
+
+# Optional price-only coverage for the 2026-12-06 reference universe.
+_TOP50 = [
+    ('goog', 'Alphabet C', 'GOOG', 'equity'),
+    ('aramco', 'Saudi Aramco', '2222.SR', 'intl_equity'),
+    ('vti', 'Vanguard Total Stock Market ETF', 'VTI', 'broad_etf'),
+    ('avgo', 'Broadcom', 'AVGO', 'equity'),
+    ('voo', 'Vanguard S&P 500 ETF', 'VOO', 'broad_etf'),
+    ('lly', 'Eli Lilly', 'LLY', 'equity'),
+    ('brkb', 'Berkshire Hathaway B', 'BRK-B', 'equity'),
+    ('wmt', 'Walmart', 'WMT', 'equity'),
+    ('samsung', 'Samsung Electronics', '005930.KS', 'intl_equity'),
+    ('jpm', 'JPMorgan Chase', 'JPM', 'equity'),
+    ('mu', 'Micron Technology', 'MU', 'equity'),
+    ('visa', 'Visa', 'V', 'equity'),
+    ('amd', 'AMD', 'AMD', 'equity'),
+    ('skhynix', 'SK hynix', '000660.KS', 'intl_equity'),
+    ('xom', 'Exxon Mobil', 'XOM', 'equity'),
+    ('jnj', 'Johnson & Johnson', 'JNJ', 'equity'),
+    ('spy', 'SPDR S&P 500 ETF Trust', 'SPY', 'broad_etf'),
+    ('ma', 'Mastercard', 'MA', 'equity'),
+    ('ivv', 'iShares Core S&P 500 ETF', 'IVV', 'broad_etf'),
+    ('abbv', 'AbbVie', 'ABBV', 'equity'),
+    ('asml', 'ASML（阿姆斯特丹）', 'ASML.AS', 'intl_equity'),
+    ('ccb', '中國建設銀行 A 股', '601939.SS', 'intl_equity'),
+    ('cost', 'Costco', 'COST', 'equity'),
+    ('vxus', 'Vanguard Total International Stock ETF', 'VXUS', 'broad_etf'),
+    ('csco', 'Cisco', 'CSCO', 'equity'),
+    ('pltr', 'Palantir', 'PLTR', 'equity'),
+    ('cxmt', '長鑫科技', '688825.SS', 'intl_equity'),
+    ('cvx', 'Chevron', 'CVX', 'equity'),
+    ('ko', 'Coca-Cola', 'KO', 'equity'),
+    ('abc', '中國農業銀行 A 股', '601288.SS', 'intl_equity'),
+    ('pg', 'Procter & Gamble', 'PG', 'equity'),
+    ('roche', 'Roche', 'RO.SW', 'intl_equity'),
+    ('tencent', '騰訊', '0700.HK', 'intl_equity'),
+    ('panw', 'Palo Alto Networks', 'PANW', 'equity'),
+    ('orsted', 'Ørsted', 'ORSTED.CO', 'intl_equity'),
+    ('mrk', 'Merck', 'MRK', 'equity'),
+    ('hd', 'Home Depot', 'HD', 'equity'),
+    ('bnd', 'Vanguard Total Bond Market ETF', 'BND', 'broad_etf'),
+    ('icbc', '中國工商銀行 H 股', '1398.HK', 'intl_equity'),
+]
+DATA_ASSETS.extend(
+    {"key": key, "label": label, "symbol": symbol, "category": category,
+     "required": False, "roles": ["size_watchlist"]}
+    for key, label, symbol, category in _TOP50
+)
 
 # Generic relationships useful across reports. These are descriptive market
 # statistics only; strategy authorization remains in downstream projects.

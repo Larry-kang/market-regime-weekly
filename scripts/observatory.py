@@ -15,7 +15,7 @@ FNG_LABELS = {"Extreme Fear": "極度恐懼", "Fear": "恐懼", "Neutral": "中�
               "Greed": "貪婪", "Extreme Greed": "極度貪婪"}
 
 
-def prices(symbol, today, root=ROOT):
+def prices(symbol, today, root=ROOT, *, field="Adj Close"):
     try:
         with gzip.open(root / f"{symbol}.csv.gz", "rt", encoding="utf-8", newline="") as f:
             out = {}
@@ -23,7 +23,7 @@ def prices(symbol, today, root=ROOT):
                 day = date.fromisoformat(row["Date"])
                 if day >= today:
                     continue
-                p = float(row["Adj Close"])
+                p = float(row[field])
                 if p <= 0 or not isfinite(p) or day in out:
                     return []
                 out[day] = p
