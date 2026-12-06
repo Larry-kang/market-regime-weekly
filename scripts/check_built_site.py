@@ -13,9 +13,12 @@ class Page(HTMLParser):
         self.ids = set()
         self.links = set()
         self.duplicates = set()
+        self.home_links = []
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
+        if tag == "a" and "market-site-home" in attributes.get("class", "").split():
+            self.home_links.append(attributes.get("href"))
         identifier = attributes.get("id")
         if identifier:
             if identifier in self.ids:
@@ -35,6 +38,12 @@ def audit(root):
     errors = []
     for name, page in pages.items():
         route = ("/" + name).removesuffix("index.html")
+        if name != "404.html" and (
+            len(page.home_links) != 1
+            or not page.home_links[0]
+            or urljoin(SITE + route, page.home_links[0]) != SITE + "/"
+        ):
+            errors.append(f"{name}: missing or invalid site-title home link")
         for href in sorted(page.links):
             link = urlsplit(urljoin(SITE + route, href))
             if link.netloc != urlsplit(SITE).netloc or link.scheme not in {"https", "http"}:
