@@ -4,6 +4,8 @@ import re
 import unittest
 from pathlib import Path
 
+import yaml
+
 from scripts.generate_site import ASSETS, render_daily_index_page, render_homepage, render_weekly_index_page
 
 
@@ -39,7 +41,9 @@ class SiteNavigationTests(unittest.TestCase):
         mkdocs = (ROOT / "mkdocs.yml").read_text(encoding="utf-8")
 
         self.assertIsNone(re.search(r"weekly/\d{4}-\d{2}-\d{2}\.md", mkdocs))
-        self.assertIn("週報歸檔: weekly/index.md", mkdocs)
+        nav = yaml.safe_load(mkdocs)["nav"]
+        self.assertIn({"報告歸檔": [{"日報": "daily/index.md"}, {"週報": "weekly/index.md"}]}, nav)
+        self.assertIn({"資產規模排行": "asset-ranking.md"}, nav)
 
     def test_weekly_index_puts_latest_report_first(self) -> None:
         report_files = [

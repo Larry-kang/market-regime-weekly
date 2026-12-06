@@ -47,6 +47,7 @@ jobs:
       - name: Build site
         env:
           OBSERVATORY_FETCH_SENTIMENT: '1'
+          ASSET_RANKING_FETCH: '1'
         run: mkdocs build --strict
 
       - name: Upload artifact

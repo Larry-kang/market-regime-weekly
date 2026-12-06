@@ -8,8 +8,10 @@ nav:
   - 首頁: index.md
   - DCA 歷史試算: dca.md
   - 市場觀察室: observatory.md
-  - 日報歸檔: daily/index.md
-  - 週報歸檔: weekly/index.md
+  - 資產規模排行: asset-ranking.md
+  - 報告歸檔:
+      - 日報: daily/index.md
+      - 週報: weekly/index.md
   - 標的頁:
       - BTC: market/btc.md
       - TAIEX: market/taiex.md
@@ -76,6 +78,7 @@ hooks:
   - scripts/observatory_layout.py
   - scripts/live_market_layout.py
   - scripts/dca_universe_layout.py
+  - scripts/asset_ranking_layout.py
 
 plugins:
   - search
