@@ -159,8 +159,11 @@ function install(root) {
         gain.className = "dca-gain"; gain.dataset.gain = s.gain >= 0 ? "positive" : "negative";
         card.append(value, gain);
         const dl = node("dl");
-        for (const [label,val] of [["累計投入", money.format(s.paid)], ["標的最大回撤（"+currency+"）", pct.format(s.drawdown)], ["最後報價日", s.quoteDate], ["未投入現金", money.format(s.cash)]]) {
+        for (const [label,val] of [["累計投入", money.format(s.paid)], ["標的最大回撤（"+currency+"）", pct.format(s.drawdown)], ["最後報價日", s.quoteDate]]) {
           dl.append(node("dt",label),node("dd",val));
+        }
+        if (s.cash > 0) {
+          dl.append(node("dt", "期末待買入現金"), node("dd", money.format(s.cash)));
         }
         card.append(dl);
         return card;
@@ -172,7 +175,7 @@ function install(root) {
       const assumption = root.querySelector("[data-lump-note]");
       assumption.hidden = !lump;
       if (lump) assumption.textContent = "兩組期末累計投入皆為 " + money.format(simulations[0].paid) +
-        "。單筆假設起始就有全額本金；定投曲線不含尚未到帳的預算，未投入現金不計息。";
+        "。單筆假設起始就有全額本金；定投曲線不含尚未到帳的預算。";
       const rolling = root.querySelector("[data-rolling]");
       rolling.hidden = !lump;
       if (lump) {
