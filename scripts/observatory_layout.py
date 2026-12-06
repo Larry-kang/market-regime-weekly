@@ -8,6 +8,7 @@ from statistics import mean
 from mkdocs.utils import get_relative_url
 
 model = run_path(str(Path(__file__).with_name("observatory.py")))
+dates = run_path(str(Path(__file__).with_name("close_date_layout.py")))
 HORIZONS = (("short", "短期", "收盤距 20 日線", "5 日對 20 日線"),
             ("medium", "中期", "收盤距 50 日線", "50 日對 200 日線"),
             ("long", "長期", "收盤距 200 週線", None))
@@ -69,9 +70,10 @@ def on_page_content(html, page, config, files):
         return html.replace("</h1>", "</h1>" + link, 1)
     if src != "observatory.md":
         return html
-    today = datetime.now(timezone.utc).date()
+    now = datetime.now(timezone.utc)
+    today = now.date()
     fng = model["fetch_fng"](today) if os.environ.get("OBSERVATORY_FETCH_SENTIMENT") == "1" else []
-    vix = model["vix_context"](model["prices"]("_VIX", today), today)
+    vix = model["vix_context"](model["prices"]("_VIX", dates["cutoff"]("_VIX", now)), now.astimezone(dates["market_zone"]("_VIX")).date())
     vix_copy = (f'<p><strong>{vix[1]:.2f} · 歷史百分位 {vix[2]:.0f}</strong> <small>{vix[0]} · 來源：Yahoo Finance</small></p>'
                 if vix else '<p>暫無最新資料</p>')
     cards = []
@@ -80,7 +82,9 @@ def on_page_content(html, page, config, files):
         ("QQQ", "QQQ", 5, '<div class="observatory-context"><h3>VIX · 美股波動背景</h3>' +
          vix_copy + '<small>不是恐懼貪婪指數，也不代表 QQQ 的方向。</small></div>'),
     ):
-        data = model["describe"](model["prices"](ticker, today), today, max_age)
+        last_completed = dates["cutoff"](ticker, now)
+        market_day = now.astimezone(dates["market_zone"](ticker)).date()
+        data = model["describe"](model["prices"](ticker, last_completed), market_day, max_age)
         day = data["date"] if data else "資料不足或未更新"
         risk = ""
         if data:

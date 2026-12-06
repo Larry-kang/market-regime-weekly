@@ -146,7 +146,7 @@ def phase_brief(page, files):
         ((m[2], f) for f in files if (m := _DATE_PAGE.fullmatch(f.src_uri)) and m[1] == "weekly"),
         key=lambda item: item[0], reverse=True,
     )
-    title = '<section class="phase-brief" aria-labelledby="phase-brief-title"><h2 id="phase-brief-title">本期變化</h2>'
+    title = '<section class="phase-brief" aria-labelledby="phase-brief-title"><h2 id="phase-brief-title">週報快照比較</h2>'
     if len(archive) < 2:
         return title + '<p class="phase-empty">還沒有兩份週報，暫無法比較週期階段。</p></section>'
     (day, current), (older_day, previous) = archive[:2]
@@ -204,7 +204,7 @@ def on_page_content(html, page, config, files):
         cta = link(page, tool, "開啟 DCA 試算 →", ' class="report-tool-link"')
         html = html.replace('<p class="report-archives">', '<p class="report-archives">' + cta + " ", 1)
         html = re.sub(r"(<h1\b)", r'<p class="page-kicker">市場觀察 · 日報與週報</p>\1', html, count=1)
-        html = re.sub(r"(<h2[^>]*>最新標的狀態)", lambda m: phase_brief(page, files) + m[1], html, count=1)
+        html += phase_brief(page, files)
     if source == "index.md" or source.startswith("market/"):
         html = decorate_phases(html)
     if source in {"daily/index.md", "weekly/index.md"}:
