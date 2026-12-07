@@ -2,15 +2,17 @@ from __future__ import annotations
 
 import json
 import math
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import pandas as pd
 
 try:
+    from .crypto_close import UTC_DAILY_SYMBOLS, completed_crypto_history, utc_daily_date
     from .generate_site import HISTORY_DIR, TZ, load_cached_history, rsi
     from .market_universe import DATA_ASSETS, RELATIONSHIPS, asset_by_key
 except ImportError:  # pragma: no cover - direct script execution
+    from crypto_close import UTC_DAILY_SYMBOLS, completed_crypto_history, utc_daily_date
     from generate_site import HISTORY_DIR, TZ, load_cached_history, rsi
     from market_universe import DATA_ASSETS, RELATIONSHIPS, asset_by_key
 
@@ -41,8 +43,12 @@ def _pct_change(close: pd.Series, observations: int) -> float | None:
     return (current / base - 1.0) * 100.0
 
 
-def _asset_snapshot(spec: dict, cache_dir: Path) -> dict:
-    history = load_cached_history(spec["symbol"], cache_dir=cache_dir)
+def _completed_history(symbol: str, cache_dir: Path, as_of: datetime) -> pd.DataFrame:
+    return completed_crypto_history(symbol, load_cached_history(symbol, cache_dir=cache_dir), as_of)
+
+
+def _asset_snapshot(spec: dict, cache_dir: Path, as_of: datetime) -> dict:
+    history = _completed_history(spec["symbol"], cache_dir, as_of)
     base = {
         "key": spec["key"],
         "label": spec["label"],
@@ -84,14 +90,18 @@ def _asset_snapshot(spec: dict, cache_dir: Path) -> dict:
             else None
         ),
     }
+    if spec["symbol"] in UTC_DAILY_SYMBOLS:
+        expected = utc_daily_date(as_of) - timedelta(days=1)
+        result["expected_latest_date"] = expected.isoformat()
+        result["missing_latest_close"] = history.index[-1].date() < expected
     return {key: _finite(value) if isinstance(value, float) else value for key, value in result.items()}
 
 
-def _relationship_snapshot(spec: dict, cache_dir: Path) -> dict:
+def _relationship_snapshot(spec: dict, cache_dir: Path, as_of: datetime) -> dict:
     left_spec = asset_by_key(spec["left"])
     right_spec = asset_by_key(spec["right"])
-    left = load_cached_history(left_spec["symbol"], cache_dir=cache_dir)
-    right = load_cached_history(right_spec["symbol"], cache_dir=cache_dir)
+    left = _completed_history(left_spec["symbol"], cache_dir, as_of)
+    right = _completed_history(right_spec["symbol"], cache_dir, as_of)
 
     base = {
         "key": spec["key"],
@@ -153,9 +163,10 @@ def build_market_snapshot(
     generated_at: str | None = None,
 ) -> dict:
     timestamp = generated_at or datetime.now(TZ).isoformat(timespec="seconds")
-    assets = {spec["key"]: _asset_snapshot(spec, cache_dir) for spec in DATA_ASSETS}
+    as_of = datetime.fromisoformat(timestamp)
+    assets = {spec["key"]: _asset_snapshot(spec, cache_dir, as_of) for spec in DATA_ASSETS}
     relationships = {
-        spec["key"]: _relationship_snapshot(spec, cache_dir)
+        spec["key"]: _relationship_snapshot(spec, cache_dir, as_of)
         for spec in RELATIONSHIPS
     }
     return {

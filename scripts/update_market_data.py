@@ -1,12 +1,13 @@
 from __future__ import annotations
 
 import argparse
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pandas as pd
 
 try:
+    from .crypto_close import UTC_DAILY_SYMBOLS, completed_crypto_history, utc_daily_date
     from .generate_site import (
         CACHE_LOOKBACK_DAYS,
         HISTORY_DIR,
@@ -20,6 +21,7 @@ try:
     from .market_snapshot import write_market_snapshot, write_universe_manifest
     from .market_universe import DATA_ASSETS
 except ImportError:  # pragma: no cover - direct script execution
+    from crypto_close import UTC_DAILY_SYMBOLS, completed_crypto_history, utc_daily_date
     from generate_site import (
         CACHE_LOOKBACK_DAYS,
         HISTORY_DIR,
@@ -49,6 +51,7 @@ def refresh_market_history(
     legacy 1,000-row history threshold even when their cache already contains
     their full listed history. Use --full-rebuild when a cache needs repair.
     """
+    as_of = datetime.now(timezone.utc)
     path = _cache_path(symbol, cache_dir=cache_dir)
     if full_rebuild and path.exists():
         path.unlink()
@@ -67,7 +70,16 @@ def refresh_market_history(
             end=end.isoformat(),
         )
 
-    combined = _normalize_history(pd.concat([cached, fresh]))
+    fresh = completed_crypto_history(symbol, fresh, as_of)
+    # The cache contains verified closes only. A provider gap must not replace
+    # the last confirmed close or block publishing other markets.
+    combined = completed_crypto_history(symbol, _normalize_history(pd.concat([cached, fresh])), as_of)
+    if combined.empty:
+        raise RuntimeError(f"{symbol}: no completed daily bars")
+    if symbol in UTC_DAILY_SYMBOLS:
+        expected = utc_daily_date(as_of) - timedelta(days=1)
+        if combined.index[-1].date() < expected:
+            print(f"[warning] {symbol}: missing UTC close for {expected}; retaining {combined.index[-1].date()}")
     save_cached_history(symbol, combined, cache_dir=cache_dir)
     return combined
 

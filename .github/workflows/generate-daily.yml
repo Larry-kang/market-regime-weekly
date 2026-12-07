@@ -2,7 +2,7 @@ name: generate-daily
 
 on:
   schedule:
-    # 14:10 Taiwan time on weekdays, after the 13:50 Taiwan-market refresh.
+    # 14:10 Taiwan time on weekdays, after the planned Taiwan-market refresh.
     - cron: '10 6 * * 1-5'
   workflow_dispatch:
 
