@@ -126,11 +126,11 @@ def render_homepage(latest_date: str, latest_report: str, snaps: dict[str, dict]
 def render_weekly_index_page(report_files: list[Path], latest_report: str, snaps: dict[str, dict]) -> str:
     rows = [[spec["label"], snaps[spec["key"]]["stage"], gs.advice_for(spec, snaps[spec["key"]]["stage"])] for spec in gs.ASSETS]
     stage_summary = gs.table(["標的", "階段", "判斷結果"], rows)
-    archives = gs.render_archive_months(report_files, "台灣市場週報")
+    archives = gs.render_archive_months(report_files, "市場週報")
     return f"""# 最新週報
 
 ## 最新一則
-<a href="{latest_report}/">{latest_report} 台灣市場週報</a>
+<a href="{latest_report}/">{latest_report} 市場週報</a>
 
 ## 本週週報結論（{latest_report} 產出）
 {stage_summary}
