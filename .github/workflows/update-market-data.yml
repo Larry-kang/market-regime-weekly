@@ -2,10 +2,12 @@ name: update-market-data
 
 on:
   schedule:
-    # 08:20 Taiwan time every day: after BTC UTC daily close and US market close.
-    - cron: '20 0 * * *'
-    # 13:50 Taiwan time on weekdays: refresh Taiwan market after local close.
-    - cron: '50 5 * * 1-5'
+    # Taiwan time: 08:27 daily and 13:53 weekdays, after UTC/Taiwan close.
+    - cron: '27 0 * * *'
+    - cron: '53 5 * * 1-5'
+    # A second chance if GitHub misses the first trigger or the source is late.
+    - cron: '43 0 * * *'
+    - cron: '07 6 * * 1-5'
   workflow_dispatch:
     inputs:
       full_rebuild:

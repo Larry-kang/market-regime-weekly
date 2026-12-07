@@ -37,7 +37,7 @@ Material for MkDocs 每個頁面共用主題與導覽。主題預設跟隨作業
 
 | 台灣時間 | Workflow | 更新 |
 | --- | --- | --- |
-| 每日 08:20、平日 13:50 | `update-market-data.yml` | 更新資料層；必要來源失敗時不發布新快照 |
+| 每日 08:27 / 08:43、平日 13:53 / 14:07 | `update-market-data.yml` | 更新資料層；BTC、ETH 只保存截至前一日 UTC 的收盤日線，必要來源失敗時不發布新快照 |
 | 平日 14:10 | `generate-daily.yml` | 用 cache 產生日報 |
 | 週一 09:05 | `generate-weekly.yml` | 用 cache 產生週報 |
 | main push、成功的上述工作之後或手動 | `deploy.yml` | checkout main → MkDocs strict build → Pages；不保證與排程同分鐘上線 |

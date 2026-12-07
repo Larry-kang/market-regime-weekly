@@ -8,11 +8,14 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from itertools import groupby
 from pathlib import Path
+from runpy import run_path
 from zoneinfo import ZoneInfo
 
 
 import pandas as pd
 import yfinance as yf
+
+completed_crypto_history = run_path(str(Path(__file__).with_name("crypto_close.py")))["completed_crypto_history"]
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
@@ -278,6 +281,7 @@ def fetch_market_history(
     cache_dir: Path = HISTORY_DIR,
     cache_lookback_days: int = CACHE_LOOKBACK_DAYS,
 ) -> pd.DataFrame:
+    as_of = datetime.now(TZ)
     cached = load_cached_history(symbol, cache_dir=cache_dir)
     if not cache_has_sufficient_history(cached):
         fresh = _download_market_history(symbol, period=period, retries=retries)
@@ -291,7 +295,10 @@ def fetch_market_history(
             start=start.date().isoformat(),
             end=end.isoformat(),
         )
-    combined = _normalize_history(pd.concat([cached, fresh]))
+    fresh = completed_crypto_history(symbol, fresh, as_of)
+    combined = completed_crypto_history(symbol, _normalize_history(pd.concat([cached, fresh])), as_of)
+    if combined.empty:
+        raise RuntimeError(f"{symbol}: no completed daily bars")
     save_cached_history(symbol, combined, cache_dir=cache_dir)
     return combined
 
@@ -529,7 +536,8 @@ def build_snapshot(spec: dict, refresh_history: bool = True) -> dict:
     if refresh_history:
         history = fetch_market_history(spec["symbol"])
     else:
-        history = load_cached_history(spec["symbol"])
+        symbol = spec["symbol"]
+        history = completed_crypto_history(symbol, load_cached_history(symbol))
         if not cache_has_sufficient_history(history):
             raise RuntimeError(
                 f"Insufficient cached history for {spec['symbol']}; "

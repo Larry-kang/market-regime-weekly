@@ -5,25 +5,27 @@ from runpy import run_path
 from zoneinfo import ZoneInfo
 
 model = run_path(str(Path(__file__).with_name("observatory.py")))
+crypto = run_path(str(Path(__file__).with_name("crypto_close.py")))
+UTC_DAILY_SYMBOLS = crypto["UTC_DAILY_SYMBOLS"]
 
 
 def market_zone(symbol):
-    if symbol == "BTC-USD":
+    if symbol in UTC_DAILY_SYMBOLS:
         return timezone.utc
     return ZoneInfo("Asia/Taipei" if symbol in {"^TWII", "_TWII"} else "America/New_York")
 
 
 def cutoff(symbol, now):
-    """Exclusive local bar date; never publish BTC's in-progress UTC candle."""
+    """Exclusive local bar date; never publish an in-progress UTC crypto candle."""
     local = now.astimezone(market_zone(symbol))
-    if symbol == "BTC-USD":
+    if symbol in UTC_DAILY_SYMBOLS:
         return local.date()
     after = time(13, 35) if symbol in {"^TWII", "_TWII"} else time(18)
     return local.date() + timedelta(days=local.time() >= after)
 
 
 def is_stale(symbol, now, day):
-    limit = 2 if symbol == "BTC-USD" else 5
+    limit = 2 if symbol in UTC_DAILY_SYMBOLS else 5
     return (now.astimezone(market_zone(symbol)).date() - day).days > limit
 
 
