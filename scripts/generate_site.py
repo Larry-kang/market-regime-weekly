@@ -716,7 +716,7 @@ def overall_summary(snaps: dict[str, dict]) -> str:
 
 def render_homepage_intro(latest_date: str, latest_report: str, latest_daily: str | None, summary: str, stale: list[str] | None = None) -> str:
     daily = (
-        f'<a class="report-entry" href="daily/{latest_daily}/"><strong>讀最新日報</strong><span>{latest_daily} 台灣市場日報</span></a>'
+        f'<a class="report-entry" href="daily/{latest_daily}/"><strong>讀最新日報</strong><span>{latest_daily} 市場日報</span></a>'
         if latest_daily else '<div class="report-entry"><strong>最新日報</strong><span>尚無日報</span></div>'
     )
     freshness = (
@@ -725,7 +725,7 @@ def render_homepage_intro(latest_date: str, latest_report: str, latest_daily: st
     )
     return f"""<nav class="report-entries" aria-label="最新報告">
   {daily}
-  <a class="report-entry" href="weekly/{latest_report}/"><strong>讀最新週報</strong><span>{latest_report} 台灣市場週報</span></a>
+  <a class="report-entry" href="weekly/{latest_report}/"><strong>讀最新週報</strong><span>{latest_report} 市場週報</span></a>
 </nav>
 
 <p class="report-archives"><a href="daily/">日報歷史索引</a> <a href="weekly/">週報歷史索引</a></p>
@@ -756,7 +756,9 @@ def render_homepage_body(
     <p><a href="market/{key}/">{spec['label']}</a>：{advice_for(spec, snap['stage'])}</p>
   </div>"""
         )
-    return f"""# 台灣市場週報
+    return f"""# Larry 市場觀測站
+
+台股、美股與加密市場的每日數據
 
 {intro}
 

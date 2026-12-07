@@ -1,4 +1,6 @@
-# market-regime-weekly
+# Larry 市場觀測站
+
+台股、美股與加密市場的每日數據。
 
 公開市場週報與共用 Market Data Hub。
 

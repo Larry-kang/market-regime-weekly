@@ -21,7 +21,7 @@ class SiteNavigationTests(unittest.TestCase):
         html = render_homepage(self.report_date, self.report_date, self.snaps, self.report_date)
 
         self.assertIn(self.report_date, html)
-        self.assertIn("2026-07-27 台灣市場週報", html)
+        self.assertIn("2026-07-27 市場週報", html)
         self.assertIn("weekly/2026-07-27/", html)
         self.assertIn("daily/2026-07-27/", html)
         self.assertLess(html.index("讀最新日報"), html.index("市場摘要"))
@@ -85,7 +85,9 @@ class SiteNavigationTests(unittest.TestCase):
         )
         latest_report = report_dates[-1]
 
-        self.assertIn(f"{latest_report} 台灣市場週報", homepage)
+        self.assertIn(f"{latest_report} 市場週報", homepage)
+        self.assertIn("# Larry 市場觀測站", homepage)
+        self.assertIn("台股、美股與加密市場的每日數據", homepage)
         self.assertIn(f'href="weekly/{latest_report}/"', homepage)
 
     def test_checked_in_docs_exclude_internal_disclosures_and_prompts(self) -> None:
