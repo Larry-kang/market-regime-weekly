@@ -72,7 +72,7 @@ class SiteNavigationTests(unittest.TestCase):
         ]
         html = render_daily_index_page(report_files, self.report_date)
         self.assertLess(
-            html.index("2026-07-27 台灣市場日報"),
+            html.index("2026-07-27 市場日報"),
             html.index('href="2026-07-26/"'),
         )
 

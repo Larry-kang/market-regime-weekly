@@ -676,7 +676,7 @@ def render_weekly_index(report_files: list[Path], latest_report: str, latest_sta
     archives = []
     for path in report_files:
         date = path.stem
-        archives.append(f"- [{date} 台灣市場週報]({date}/)")
+        archives.append(f"- [{date} 市場週報]({date}/)")
     archive_text = "\n".join(archives) if archives else "- 尚無報告"
 
     rows = latest_stage_rows
@@ -685,7 +685,7 @@ def render_weekly_index(report_files: list[Path], latest_report: str, latest_sta
     return f"""# 最新週報
 
 ## 最新一則
-- [{latest_report} 台灣市場週報]({latest_report}/)
+- [{latest_report} 市場週報]({latest_report}/)
 
 ## 階段摘要
 {summary_table}
@@ -788,11 +788,11 @@ def render_daily_report(snaps: dict[str, dict], report_date: str) -> str:
         )
     card_text = "\n".join(cards)
     return f"""---
-title: {report_date} 台灣市場日報
+title: {report_date} 市場日報
 date: {report_date}
 ---
 
-# {report_date} 台灣市場日報
+# {report_date} 市場日報
 
 ## 市場短線比較
 {table(["標的", "最新收盤", "日報狀態", "7 日報酬", "支撐 / 壓力", "信心"], rows)}
@@ -827,12 +827,12 @@ def render_archive_months(report_files: list[Path], label: str) -> str:
 
 
 def render_daily_index_page(report_files: list[Path], latest_report: str) -> str:
-    archives = render_archive_months(report_files, "台灣市場日報")
+    archives = render_archive_months(report_files, "市場日報")
     return f"""# 最新日報
 
 ## 最新一則
 
-<a href=\"{latest_report}/\">{latest_report} 台灣市場日報</a>
+<a href=\"{latest_report}/\">{latest_report} 市場日報</a>
 
 ## 歷史歸檔
 
@@ -886,11 +886,11 @@ def render_weekly_report(snaps: dict[str, dict], report_date: str) -> str:
     asset_cards_text = "\n".join(asset_cards)
 
     return f"""---
-title: {report_date} 台灣市場週報
+title: {report_date} 市場週報
 date: {report_date}
 ---
 
-# {report_date} 台灣市場週報
+# {report_date} 市場週報
 
 <div class="thread-feed">
   <div class="thread-card thread-connector">
@@ -932,11 +932,11 @@ date: {report_date}
 def render_weekly_index_page(report_files: list[Path], latest_report: str, snaps: dict[str, dict]) -> str:
     rows = [[spec["label"], snaps[spec["key"]]["stage"], advice_for(spec, snaps[spec["key"]]["stage"])] for spec in ASSETS]
     stage_summary = table(["標的", "階段", "判斷結果"], rows)
-    archives = render_archive_months(report_files, "台灣市場週報")
+    archives = render_archive_months(report_files, "市場週報")
     return f"""# 最新週報
 
 ## 最新一則
-<a href="{latest_report}/">{latest_report} 台灣市場週報</a>
+<a href="{latest_report}/">{latest_report} 市場週報</a>
 
 ## 階段摘要
 {stage_summary}
