@@ -1,6 +1,6 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {availableRanges, monthWindow, parseQuotes, rollingLumpGap, simulate} from "../docs/assets/dca-core.js";
+import {availableRanges, monthWindow, parseQuotes, rollingLumpGap, searchAssets, simulate} from "../docs/assets/dca-core.js";
 const june = monthWindow("2026-06","2026-06","2026-07");
 const quotes=[["2026-06-01",100],["2026-06-08",80],["2026-06-15",100],["2026-06-22",100],["2026-06-29",100],["2026-06-30",100]];
 
@@ -130,3 +130,26 @@ test("rolling lump compares same-length completed windows without counting ties 
   assert.equal(rollingLumpGap(history,4,"2026-07"),null);
 });
 import "./updown.test.mjs";
+
+const assets=[
+  {value:"BTC-USD",label:"比特幣 BTC-USD"},
+  {value:"0050.TW",label:"元大台灣50 0050.TW"},
+  {value:"QQQ",label:"Invesco QQQ"},
+  {value:"QQQI",label:"NEOS Nasdaq-100 High Income QQQI"},
+];
+test("typing in the asset search moves the selection to the first match so the change is visible",()=>{
+  const found=searchAssets(assets,"QQQ","BTC-USD");
+  assert.deepEqual(found.matches,["QQQ","QQQI"]);
+  assert.equal(found.selected,"QQQ");
+  assert.equal(searchAssets(assets," 0050 ","BTC-USD").selected,"0050.TW");
+  assert.equal(searchAssets(assets,"nasdaq","BTC-USD").selected,"QQQI");
+});
+test("asset search keeps a selection that already matches, an unmatched term, and an empty term",()=>{
+  assert.equal(searchAssets(assets,"QQQ","QQQI").selected,"QQQI");
+  const none=searchAssets(assets,"zzz","BTC-USD");
+  assert.deepEqual(none.matches,[]);
+  assert.equal(none.selected,"BTC-USD");
+  const all=searchAssets(assets,"","BTC-USD");
+  assert.equal(all.matches.length,4);
+  assert.equal(all.selected,"BTC-USD");
+});

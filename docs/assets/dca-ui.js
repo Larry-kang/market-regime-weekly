@@ -1,4 +1,4 @@
-import {availableRanges, convertQuotes, monthWindow, parseQuotes, rollingLumpGap, simulate} from "./dca-core.js";
+import {availableRanges, convertQuotes, monthWindow, parseQuotes, rollingLumpGap, searchAssets, simulate} from "./dca-core.js";
 
 const colors = ["var(--dca-a)", "var(--dca-b)", "var(--dca-base)", "var(--dca-base)"];
 const dashes = ["", "8 4", "2 5", "10 4 2 4"];
@@ -96,17 +96,25 @@ function install(root) {
   const fmt = currency => new Intl.NumberFormat("zh-TW", {style:"currency", currency, maximumFractionDigits:2});
   const savedBudget = {TWD:10000, USD:300};
   let budgetCurrency = f.currency.value;
+  const entries = [...options].map(([value, option]) => ({value, label: option.textContent}));
   for (const field of root.querySelectorAll("[data-filter]")) {
-    const select = f[field.dataset.filter];
+    const select = f[field.dataset.filter], hint = field.closest(".dca-asset-field").querySelector("[data-hint]");
+    let pending = 0, moved = false;
     field.addEventListener("input", () => {
-      const term = field.value.trim().toLocaleLowerCase();
-      const selected = select.value;
+      const before = select.value;
+      const {matches, selected} = searchAssets(entries, field.value, before);
+      const keep = new Set(matches).add(selected);
       const groups = sourceGroups.map(g => g.cloneNode(true));
-      for (const group of groups) for (const option of [...group.children]) {
-        if (option.value !== selected && ![option.value,option.textContent].some(v=>v.toLocaleLowerCase().includes(term))) option.remove();
-      }
+      for (const group of groups) for (const option of [...group.children]) if (!keep.has(option.value)) option.remove();
       select.replaceChildren(...groups.filter(g=>g.children.length));
       select.value = selected;
+      const term = field.value.trim();
+      hint.textContent = !term ? "" : matches.length ? matches.length + " 筆符合" : "找不到符合的標的";
+      // One refresh after typing settles, exactly like picking the option by hand.
+      if (selected !== before) moved = true;
+      if (!moved) return;
+      clearTimeout(pending);
+      pending = setTimeout(() => { moved = false; select.dispatchEvent(new Event("change", {bubbles:true})); }, 300);
     });
   }
   for (const shortcut of root.querySelectorAll("[data-pair]")) {
@@ -252,6 +260,7 @@ function install(root) {
     run();
   });
   form.addEventListener("change", event => {
+    if (event.target.matches("[data-filter]")) return; // the search box only narrows the list; its select does the real change
     if (event.target.name === "currency") {
       savedBudget[budgetCurrency] = f.budget.value;
       budgetCurrency = f.currency.value;

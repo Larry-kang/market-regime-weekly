@@ -214,3 +214,14 @@ export function convertQuotes(quotes, fx, from, to, maxAgeDays = 7) {
   }
   return output.length ? output : lastSegment;
 }
+
+// Asset search box: entries are {value, label}. Returns the matching values and the value the <select> should show.
+// A term that matches moves the selection to the first match so typing visibly changes the page;
+// an already-matching selection, an empty term or a term with no match leaves it alone.
+export function searchAssets(entries, term, selected) {
+  const needle = String(term).trim().toLocaleLowerCase();
+  const matches = entries
+    .filter(({value, label}) => !needle || [value, label].some(text => String(text).toLocaleLowerCase().includes(needle)))
+    .map(({value}) => value);
+  return {matches, selected: !matches.length || matches.includes(selected) ? selected : matches[0]};
+}
