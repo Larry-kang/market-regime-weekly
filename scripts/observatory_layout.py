@@ -133,7 +133,7 @@ def fng_chart(series, today):
     rows = "".join(f"<tr><td>{d:%m-%d}</td><td>{v}</td><td>{l}</td></tr>" for d, v, l in reversed(series))
     return ('<p class="obs-sub">BTC 恐懼貪婪指數</p>'
             f'<p class="obs-big"><strong class="obs-v">{score}</strong>／100 <span class="obs-label">{label}</span></p>'
-            f'<figure class="obs-fig"><svg class="obs-chart" viewBox="0 0 {width} {height}" role="img" aria-labelledby="fng-t fng-d">'
+            f'<figure class="obs-fig"><svg class="obs-chart" viewBox="0 0 {width} {height}" preserveAspectRatio="xMinYMid meet" role="img" aria-labelledby="fng-t fng-d">'
             f'<title id="fng-t">BTC 恐懼貪婪指數，近 30 天</title><desc id="fng-d">{desc}</desc>'
             f'{grid}{ticks}{words}{line}{dots}{end}{axis}</svg>'
             f'<figcaption>{last} UTC；近 {len(series)} 筆，最近 7 天均值 {mean(weekly):.0f}。來源：{source}。</figcaption></figure>'
