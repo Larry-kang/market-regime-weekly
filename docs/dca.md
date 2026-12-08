@@ -38,8 +38,8 @@ hide:
     <p class="dca-coverage" id="dca-coverage">正在確認所選標的有資料的月份。</p>
   </fieldset>
   <div class="dca-fields">
-    <div class="dca-asset-field"><span data-first-label>標的 A</span><input type="search" data-filter="assetA" aria-label="搜尋標的 A" placeholder="搜尋代號或名稱"><select name="assetA" aria-label="標的 A">{{ DCA_OPTIONS_A }}</select></div>
-    <div class="dca-asset-field" data-second><span>標的 B</span><input type="search" data-filter="assetB" aria-label="搜尋標的 B" placeholder="搜尋代號或名稱"><select name="assetB" aria-label="標的 B">{{ DCA_OPTIONS_B }}</select></div>
+    <div class="dca-asset-field"><span data-first-label>標的 A</span><input type="search" data-filter="assetA" aria-label="搜尋標的 A" placeholder="搜尋代號或名稱"><select name="assetA" aria-label="標的 A">{{ DCA_OPTIONS_A }}</select><small class="dca-search-hint" data-hint role="status" aria-live="polite"></small></div>
+    <div class="dca-asset-field" data-second><span>標的 B</span><input type="search" data-filter="assetB" aria-label="搜尋標的 B" placeholder="搜尋代號或名稱"><select name="assetB" aria-label="標的 B">{{ DCA_OPTIONS_B }}</select><small class="dca-search-hint" data-hint role="status" aria-live="polite"></small></div>
     <label>比較幣別<select name="currency"><option value="TWD">新台幣（TWD）</option><option value="USD">美元（USD）</option></select></label>
     <label><span data-budget-label>每月預算（TWD）</span><input name="budget" type="number" inputmode="decimal" min="0.05" max="1000000" step="0.01" value="10000" required></label>
   </div>

@@ -115,4 +115,5 @@
 .dca-reference [data-reference-output] { font-variant-numeric:tabular-nums; }
 
 .dca-asset-field { min-width:0; color:var(--dca-muted); font-size:.72rem; font-weight:650; }
+.dca-search-hint { display:block; min-height:1rem; margin-top:.14rem; color:var(--dca-muted); font-size:.68rem; font-weight:500; }
 .dca-tool [data-rolling] p { margin:.24rem .3rem .5rem; color:var(--dca-muted); font-size:.72rem; }
