@@ -11,8 +11,8 @@
 
 <div class="note-card report-summary">
   <p><strong>市場摘要</strong> <span class="report-date">更新：2026-12-08</span></p>
-  <p>市場仍偏多，但TAIEX、S&P 500、QQQ已進入過熱或接近過熱，回檔後再布局會比追高舒服。</p>
-  <p class="report-freshness"><strong>部分標的資料較早：</strong>BTC（2026-12-05）、TAIEX（2026-12-07）、S&P 500（2026-12-04）、QQQ（2026-12-04）、黃金（2026-12-07）、美國 10Y（2026-12-04）、DXY（2026-12-07）、VIX（2026-12-04）</p>
+  <p>市場結構正在分化，核心資產可續投，但單筆追價的容錯率已經下降。</p>
+  
 </div>
 
 ## 最新標的狀態
@@ -26,8 +26,8 @@
     <p><a href="market/taiex/">TAIEX</a>：先等回檔，不追高</p>
   </div>
   <div class="thread-card thread-connector">
-    <div class="thread-meta"><span class="thread-avatar"></span><span class="thread-badge">SP500</span><span>週期：過熱</span></div>
-    <p><a href="market/sp500/">S&P 500</a>：續投但節奏放慢</p>
+    <div class="thread-meta"><span class="thread-avatar"></span><span class="thread-badge">SP500</span><span>週期：復甦</span></div>
+    <p><a href="market/sp500/">S&P 500</a>：核心可續投</p>
   </div>
   <div class="thread-card thread-connector">
     <div class="thread-meta"><span class="thread-avatar"></span><span class="thread-badge">QQQ</span><span>週期：過熱</span></div>
