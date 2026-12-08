@@ -21,6 +21,25 @@ _ASSETS = {
 }
 
 
+_MARKET_LABELS = {
+    "taiex": "tw", "加權": "tw", "加權指數": "tw", "台股": "tw", "臺股": "tw",
+    "btc": "crypto", "eth": "crypto",
+    "黃金": "global", "gold": "global", "美國 10y": "global", "us 10y": "global", "dxy": "global", "vix": "global",
+}
+_TW_CODE = re.compile(r"\d{4,6}[A-Za-z]?(?:\.TW)?")
+_TW_NAMES = ("台積電", "鴻海", "聯發科", "台達電")
+
+
+def market_of(label):
+    """Market class used only for the up/down colour convention: tw, us, crypto or global."""
+    key = unescape(label).strip()
+    if key.lower() in _MARKET_LABELS:
+        return _MARKET_LABELS[key.lower()]
+    if _TW_CODE.fullmatch(key) or key in _TW_NAMES:
+        return "tw"
+    return "us"
+
+
 def link(page, file, label, attrs=""):
     href = get_relative_url(file.url, page.url)
     return f'<a href="{escape(href, quote=True)}"{attrs}>{escape(label)}</a>'
@@ -244,14 +263,19 @@ def add_mobile_cards(html: str, report_date: str) -> str:
                 + "</dl>"
             )
             cards.append(
-                '<li class="daily-card">'
+                f'<li class="daily-card" data-market="{market_of(asset)}">'
                 f'<h3>{escape(asset)}</h3><p class="daily-card-state">{escape(state)}</p>'
                 f'<dl><dt>7 日報酬</dt><dd>{escape(change)}</dd>'
                 f'<dt>資料日期</dt><dd>{escape(date)}</dd></dl>'
                 f'<details><summary>查看 {escape(asset)} 細節</summary>{details}</details></li>'
             )
+        marked = re.sub(
+            r"<tr>(\s*<td>(.*?)</td>)",
+            lambda row: f'<tr data-market="{market_of(re.sub(r"<[^>]*>", "", row[2]))}">{row[1]}',
+            table[0], flags=re.S,
+        )
         return (
-            html[:table.start()] + '<div class="daily-table-desktop" role="region" tabindex="0" aria-label="可橫向捲動的日報比較表">' + table[0] + "</div>"
+            html[:table.start()] + '<div class="daily-table-desktop" role="region" tabindex="0" aria-label="可橫向捲動的日報比較表">' + marked + "</div>"
             + '<ul class="daily-cards">' + "".join(cards) + "</ul>" + html[table.end():]
         )
     return html

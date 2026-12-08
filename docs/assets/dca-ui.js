@@ -157,6 +157,7 @@ function install(root) {
         const value = node("p", money.format(s.value)); value.className = "dca-value";
         const gain = node("p", (s.gain > 0 ? "+" : "") + pct.format(s.gain / s.paid) + " · " + money.format(s.gain) + " 損益");
         gain.className = "dca-gain"; gain.dataset.gain = s.gain >= 0 ? "positive" : "negative";
+        gain.dataset.market = options.get(index === 0 || same ? a : b).dataset.currency === "TWD" ? "tw" : "us";
         card.append(value, gain);
         const dl = node("dl");
         for (const [label,val] of [["累計投入", money.format(s.paid)], ["標的最大回撤（"+currency+"）", pct.format(s.drawdown)], ["最後報價日", s.quoteDate]]) {

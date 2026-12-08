@@ -54,8 +54,11 @@ theme:
 extra_css:
   - stylesheets/extra.css
   - stylesheets/dca.css
+  - stylesheets/pixel.css
 
 extra_javascript:
+  - path: assets/updown.js
+    type: module
   - path: assets/dca-ui.js
     type: module
   - path: assets/asset-ranking.js
