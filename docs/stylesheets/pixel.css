@@ -1,5 +1,5 @@
 /* Pixel theme（選用）: Cubic 11 subset heading font, square cards with hard 2px borders and stepped shadows.
-   All rules are scoped to html[data-theme="pixel"] in Task 3.
+   All rules are scoped to html[data-theme="pixel"].
    Font: "MRW Pixel Heading" = subset of Cubic 11 (SIL OFL 1.1), see assets/fonts/OFL.txt. */
 @font-face {
   font-family:"MRW Pixel Heading";
@@ -8,45 +8,52 @@
 }
 
 /* Headings and site name only; no anti-aliasing so the pixel grid stays crisp. */
-.md-typeset :is(h1,h2,h3), .md-header .market-site-home, .md-header__topic .md-ellipsis {
+html[data-theme="pixel"] .md-typeset :is(h1,h2,h3),
+html[data-theme="pixel"] .md-header .market-site-home,
+html[data-theme="pixel"] .md-header__topic .md-ellipsis {
   font-weight:400; letter-spacing:0;
   -webkit-font-smoothing:none; -moz-osx-font-smoothing:unset; font-smooth:never;
 }
-.md-typeset h1 { font-size:36px; line-height:48px; }
-.md-typeset :is(h2,h3) { font-size:24px; line-height:36px; }
-@media (max-width:600px) { .md-typeset h1 { font-size:24px; line-height:36px; } }
-.md-typeset :is(h1,h2,h3) .headerlink { font-family:var(--md-text-font-family); }
+html[data-theme="pixel"] .md-typeset h1 { font-size:36px; line-height:48px; }
+html[data-theme="pixel"] .md-typeset :is(h2,h3) { font-size:24px; line-height:36px; }
+@media (max-width:600px) {
+  html[data-theme="pixel"] .md-typeset h1 { font-size:24px; line-height:36px; }
+}
+html[data-theme="pixel"] .md-typeset :is(h1,h2,h3) .headerlink { font-family:var(--md-text-font-family); }
 /* Dates and other numbers inside headings stay in the readable font. */
-.md-typeset :is(h1,h2,h3) time {
+html[data-theme="pixel"] .md-typeset :is(h1,h2,h3) time {
   font-family:var(--md-text-font-family); -webkit-font-smoothing:auto; font-variant-numeric:tabular-nums;
 }
 
 /* Square corners everywhere the pixel style applies. */
-.md-typeset :is(.report-entry,.report-summary,.thread-card,.data-scroll,.daily-card,.phase-empty,.phase-changes details,
+html[data-theme="pixel"] .md-typeset :is(.report-entry,.report-summary,.thread-card,.data-scroll,.daily-card,.phase-empty,.phase-changes details,
   .close-date-panel,.rank-list li,.report-freshness,.thread-badge,.phase-chip,.rank-filters button),
-.md-typeset .report-tool-link, .md-typeset :is(.asset-switch,.page-trail,.report-pager) a, .md-header .md-search__form,
-.updown-toggle button,
-:is(.dca-controls,.dca-figure,.dca-metrics section,.dca-modes span,.dca-presets button,.dca-submit,.dca-custom,.dca-fields input,.dca-fields select) {
+html[data-theme="pixel"] .md-typeset .report-tool-link,
+html[data-theme="pixel"] .md-typeset :is(.asset-switch,.page-trail,.report-pager) a,
+html[data-theme="pixel"] .md-header .md-search__form,
+html[data-theme="pixel"] .updown-toggle button,
+html[data-theme="pixel"] :is(.dca-controls,.dca-figure,.dca-metrics section,.dca-modes span,.dca-presets button,.dca-submit,.dca-custom,.dca-fields input,.dca-fields select) {
   border-radius:0 !important;
 }
 
 /* Hard borders with a stepped two-layer offset shadow (no blur). Cards and tables never move on hover. */
-.md-typeset :is(.report-entry,.report-summary,.thread-card,.data-scroll,.close-date-panel,.daily-table-desktop table),
-.md-typeset ul.daily-cards > li.daily-card,
-:is(.dca-controls,.dca-figure,.dca-metrics section) {
-  border:var(--px) solid var(--px-line);
-  box-shadow:var(--px) var(--px) 0 0 var(--px-shadow), calc(var(--px)*2) calc(var(--px)*2) 0 0 var(--px-line);
+html[data-theme="pixel"] .md-typeset :is(.report-entry,.report-summary,.thread-card,.data-scroll,.close-date-panel,.daily-table-desktop table),
+html[data-theme="pixel"] .md-typeset ul.daily-cards > li.daily-card,
+html[data-theme="pixel"] :is(.dca-controls,.dca-figure,.dca-metrics section) {
+  border:var(--th-border-w) solid var(--th-line);
+  box-shadow:var(--th-shadow);
 }
-.md-typeset .data-scroll { margin-right:6px; }
-.md-typeset .daily-table-desktop { overflow:visible; padding:0 6px 6px 0; }
-.md-typeset .daily-table-desktop table { display:table; width:100%; }
-.md-typeset .daily-table-desktop :is(th,td) { border-bottom:var(--px) solid var(--report-rule); }
-.md-typeset .market-table :is(th,td) { border-bottom:var(--px) solid var(--report-rule); }
-.md-typeset h2 { border-top:0; padding-top:0; }
-.md-typeset h2::before {
+html[data-theme="pixel"] .md-typeset .data-scroll { margin-right:6px; }
+html[data-theme="pixel"] .md-typeset .daily-table-desktop { overflow:visible; padding:0 6px 6px 0; }
+html[data-theme="pixel"] .md-typeset .daily-table-desktop table { display:table; width:100%; }
+html[data-theme="pixel"] .md-typeset .daily-table-desktop :is(th,td) { border-bottom:var(--th-border-w) solid var(--report-rule); }
+html[data-theme="pixel"] .md-typeset .market-table :is(th,td) { border-bottom:var(--th-border-w) solid var(--report-rule); }
+html[data-theme="pixel"] .md-typeset h2 { border-top:0; padding-top:0; }
+html[data-theme="pixel"] .md-typeset h2::before {
   content:""; display:block; height:4px; margin-bottom:.4rem;
-  background:repeating-linear-gradient(90deg,var(--px-line) 0 8px,transparent 8px 12px);
+  background:repeating-linear-gradient(90deg,var(--th-line) 0 8px,transparent 8px 12px);
 }
-.md-header { border-bottom:4px solid #0a1a24; box-shadow:0 4px 0 0 var(--report-accent); }
+html[data-theme="pixel"] .md-header { border-bottom:4px solid #0a1a24; box-shadow:0 4px 0 0 var(--report-accent); }
 
-.md-typeset .report-tool-link:active, .dca-submit:active { transform:translate(var(--px),var(--px)); }
+html[data-theme="pixel"] .md-typeset .report-tool-link:active,
+html[data-theme="pixel"] .dca-submit:active { transform:translate(var(--th-press-shift),var(--th-press-shift)); }
