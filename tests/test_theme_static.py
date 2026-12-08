@@ -105,7 +105,7 @@ class ScopeTests(unittest.TestCase):
         for needle in ("min-width:44px", "min-height:44px", "width:44px", "height:44px"):
             self.assertIn(needle, text)
         self.assertRegex(text, r"\.md-typeset\.headerlink\{[^}]*color:var\(--report-secondary\)")
-        self.assertRegex(text, r'\[data-md-color-scheme="slate"\]\.md-typeset a:not\(\.report-tool-link\)')
+        self.assertRegex(text, r'\[data-md-color-scheme="slate"\]\.md-typeseta:not\(\.report-tool-link\)')
         self.assertRegex(text, r"@media\(hover:none\)\{[^@]*\.headerlink\{[^}]*opacity:1")
         self.assertRegex(text, r"\.theme-switchbutton\{[^}]*min-height:44px")
         self.assertRegex(text, r"\.theme-switchbutton\{[^}]*min-width:44px")

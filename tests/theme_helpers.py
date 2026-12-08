@@ -65,6 +65,20 @@ def strip_comments(css: str) -> str:
     return re.sub(r"/\*.*?\*/", "", css, flags=re.S)
 
 
+def split_selectors(head: str):
+    """Split a selector list on top-level commas only (commas inside :is(...) / [...] stay)."""
+    parts, depth, current = [], 0, ""
+    for ch in head:
+        depth += {"(": 1, "[": 1, ")": -1, "]": -1}.get(ch, 0)
+        if ch == "," and depth == 0:
+            parts.append(current.strip())
+            current = ""
+        else:
+            current += ch
+    parts.append(current.strip())
+    return [p for p in parts if p]
+
+
 def css_rules(css: str):
     """Yield (selector_list, body) for every style rule, descending into @media/@supports blocks. Skips @font-face."""
     css = strip_comments(css)
@@ -84,5 +98,5 @@ def css_rules(css: str):
         elif head.startswith("@"):
             yield from css_rules(body)
         else:
-            yield [s.strip() for s in head.split(",")], body
+            yield split_selectors(head), body
         pos = end

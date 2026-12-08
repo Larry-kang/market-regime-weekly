@@ -51,6 +51,9 @@ class ThemeE2E(unittest.TestCase):
         if keys:
             ctx.add_init_script(SEED % json.dumps(keys))
         ctx.set_default_timeout(8000)
+        # Material only does instant navigation for URLs listed in sitemap.xml, which names the production origin.
+        sitemap = (self.site / "sitemap.xml").read_text(encoding="utf-8").replace("https://market.larrykang.com", self.base)
+        ctx.route("**/sitemap.xml", lambda route: route.fulfill(status=200, content_type="application/xml", body=sitemap))
         self.addCleanup(ctx.close)
         return ctx
 
@@ -82,7 +85,7 @@ class ThemeE2E(unittest.TestCase):
         ctx = self.context(theme="pixel")
         ctx.add_init_script("""(() => { window.__first = null;
           const look = () => { if (window.__first === null && document.body) window.__first = document.documentElement.getAttribute('data-theme'); };
-          new MutationObserver(look).observe(document.documentElement, {childList: true, subtree: true}); look(); })();""")
+          new MutationObserver(look).observe(document, {childList: true, subtree: true}); look(); })();""")
         page = self.open(ctx, "/")
         self.assertEqual(page.evaluate("window.__first"), "pixel")
 
@@ -131,7 +134,8 @@ class ThemeE2E(unittest.TestCase):
                         page.click(f".updown-toggle button[data-mode='{nxt}']")
                         moved = snap()
                         self.assertEqual((moved["theme"], moved["attr"], moved["scheme"]), (other, other, before["scheme"]))
-                        page.click(".md-header__option label:not([hidden])")
+                        # Material palettes: 0 = follow system, 1 = light, 2 = dark. Pick the explicit opposite of the current one.
+                        page.evaluate("(n) => document.querySelector('#__palette_' + n).click()", 2 if before["scheme"] == "default" else 1)
                         flipped = snap()
                         self.assertNotEqual(flipped["scheme"], before["scheme"], "palette toggle should flip light/dark")
                         self.assertEqual((flipped["theme"], flipped["attr"], flipped["updown"]), (other, other, nxt))
