@@ -1,25 +1,15 @@
-/* Pixel style (option B): pixel-font headings, square cards with hard 2px borders and stepped shadows,
-   plus the up/down colour convention. Numbers stay in the readable text font (tabular numerals).
+/* Pixel theme（選用）: Cubic 11 subset heading font, square cards with hard 2px borders and stepped shadows.
+   All rules are scoped to html[data-theme="pixel"] in Task 3.
    Font: "MRW Pixel Heading" = subset of Cubic 11 (SIL OFL 1.1), see assets/fonts/OFL.txt. */
 @font-face {
   font-family:"MRW Pixel Heading";
   src:url("../assets/fonts/mrw-pixel-heading.woff2") format("woff2");
   font-display:swap;
 }
-:root {
-  --pixel-font:"MRW Pixel Heading", "Noto Sans TC", system-ui, sans-serif;
-  --px:2px; --px-line:var(--report-ink); --px-shadow:var(--report-accent);
-  --c-green:#0b6b3a; --c-red:#b0222c; --c-flat:var(--report-secondary);
-}
-[data-md-color-scheme="slate"] {
-  --px-line:#8fb3bf; --px-shadow:#0b5f5c;
-  --c-green:#7ee2a8; --c-red:#ff9b9b;
-  --c-flat:#afc2c9;
-}
 
 /* Headings and site name only; no anti-aliasing so the pixel grid stays crisp. */
 .md-typeset :is(h1,h2,h3), .md-header .market-site-home, .md-header__topic .md-ellipsis {
-  font-family:var(--pixel-font); font-weight:400; letter-spacing:0;
+  font-weight:400; letter-spacing:0;
   -webkit-font-smoothing:none; -moz-osx-font-smoothing:unset; font-smooth:never;
 }
 .md-typeset h1 { font-size:36px; line-height:48px; }
@@ -30,7 +20,6 @@
 .md-typeset :is(h1,h2,h3) time {
   font-family:var(--md-text-font-family); -webkit-font-smoothing:auto; font-variant-numeric:tabular-nums;
 }
-.md-typeset :is(td,dd,time,.chg,.dca-value,.dca-gain) { font-variant-numeric:tabular-nums; }
 
 /* Square corners everywhere the pixel style applies. */
 .md-typeset :is(.report-entry,.report-summary,.thread-card,.data-scroll,.daily-card,.phase-empty,.phase-changes details,
@@ -40,6 +29,7 @@
 :is(.dca-controls,.dca-figure,.dca-metrics section,.dca-modes span,.dca-presets button,.dca-submit,.dca-custom,.dca-fields input,.dca-fields select) {
   border-radius:0 !important;
 }
+
 /* Hard borders with a stepped two-layer offset shadow (no blur). Cards and tables never move on hover. */
 .md-typeset :is(.report-entry,.report-summary,.thread-card,.data-scroll,.close-date-panel,.daily-table-desktop table),
 .md-typeset ul.daily-cards > li.daily-card,
@@ -59,58 +49,4 @@
 }
 .md-header { border-bottom:4px solid #0a1a24; box-shadow:0 4px 0 0 var(--report-accent); }
 
-/* Up/down convention. data-tone is set by assets/updown.js from the saved mode and the row's data-market. */
-.chg, .dca-gain[data-tone] { font-weight:700; white-space:nowrap; }
-:is(.chg,.dca-gain)[data-tone="green"] { color:var(--c-green); }
-:is(.chg,.dca-gain)[data-tone="red"] { color:var(--c-red); }
-:is(.chg,.dca-gain)[data-tone="flat"] { color:var(--c-flat); }
-/* DCA gain/loss text is plain; add the arrow in CSS so colour is never the only signal. */
-.dca-gain[data-dir="up"]::before { content:"▲ "; }
-.dca-gain[data-dir="down"]::before { content:"▼ "; }
-.dca-gain[data-dir="flat"]::before { content:"＝ "; }
-.dca-metrics .dca-gain[data-tone="green"] { color:var(--c-green); }
-.dca-metrics .dca-gain[data-tone="red"] { color:var(--c-red); }
-
-/* Toggle: the only control with a press effect (buttons shift, content never does). */
-.updown-toggle { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem; margin:.2rem 0 .8rem; font-size:.7rem; color:var(--report-secondary); }
-.updown-toggle span { margin-inline-end:.2rem; font-weight:650; }
-.updown-toggle button {
-  min-height:44px; padding:.2rem .6rem; font:inherit; font-weight:650; color:var(--report-accent);
-  background:var(--report-surface); border:var(--px) solid var(--px-line); box-shadow:var(--px) var(--px) 0 0 var(--px-line); cursor:pointer;
-}
-.updown-toggle button[aria-pressed="true"] { color:#fff; background:var(--report-action-fill); transform:translate(var(--px),var(--px)); box-shadow:none; }
-.updown-toggle button:active { transform:translate(var(--px),var(--px)); box-shadow:none; }
-.updown-toggle button:focus-visible { outline:2px solid var(--report-accent); outline-offset:2px; }
 .md-typeset .report-tool-link:active, .dca-submit:active { transform:translate(var(--px),var(--px)); }
-
-[data-md-color-scheme="slate"] .md-typeset a:not(.report-tool-link):not(.headerlink):not([aria-current="page"]) { color:var(--report-accent); }
-
-.md-typeset .headerlink {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-width:44px;
-  min-height:44px;
-  margin:-.5rem 0 -.5rem .1rem;
-  vertical-align:middle;
-  color:var(--report-secondary);
-}
-@media (hover:none) {
-  .md-typeset :is(h1,h2,h3,h4) .headerlink { opacity:1; }
-}
-
-.md-header__button.md-icon {
-  box-sizing:border-box;
-  width:44px;
-  height:44px;
-  margin:0;
-  padding:10px;
-}
-.md-header__button.md-logo { padding:10px; }
-.md-content__button {
-  box-sizing:border-box;
-  width:44px;
-  height:44px;
-  margin:0 0 0 .2rem;
-  padding:10px;
-}
