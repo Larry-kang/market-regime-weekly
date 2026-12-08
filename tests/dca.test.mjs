@@ -129,3 +129,4 @@ test("rolling lump compares same-length completed windows without counting ties 
   assert.equal(rollingLumpGap(history,1,"2026-07").ties,3);
   assert.equal(rollingLumpGap(history,4,"2026-07"),null);
 });
+import "./updown.test.mjs";
