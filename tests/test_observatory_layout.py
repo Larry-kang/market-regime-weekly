@@ -149,7 +149,9 @@ class SentimentChartTests(unittest.TestCase):
     def test_chart_is_a_140px_figure_with_text_alternative(self):
         (fig,) = self.tree.root.find("figure")
         (svg,) = fig.find("svg")
-        self.assertEqual(svg.attrs["viewBox"].split()[3], "140")
+        # html.parser lowercases attribute names, so read it as "viewbox"; the raw markup must keep the SVG camelCase.
+        self.assertEqual(svg.attrs["viewbox"].split()[3], "140")
+        self.assertIn('viewBox="0 0 340 140"', self.html)
         self.assertEqual(svg.attrs["role"], "img")
         title, desc = svg.find("title")[0], svg.find("desc")[0]
         self.assertEqual(svg.attrs["aria-labelledby"], f'{title.attrs["id"]} {desc.attrs["id"]}')
