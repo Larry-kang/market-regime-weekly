@@ -9,7 +9,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 layout = run_path(str(ROOT / "scripts/observatory_layout.py"))
 CSS = {name: (ROOT / "docs/stylesheets" / name).read_text(encoding="utf-8")
-       for name in ("extra.css", "pixel.css", "observatory.css") if (ROOT / "docs/stylesheets" / name).exists()}
+       for name in ("extra.css", "themes.css", "common.css", "pixel.css", "observatory.css") if (ROOT / "docs/stylesheets" / name).exists()}
 VOID = {"br", "hr", "img", "input", "meta", "link", "path", "rect", "circle", "polyline"}
 
 
