@@ -1,3 +1,4 @@
+import re
 import unittest
 from types import SimpleNamespace
 
@@ -22,7 +23,8 @@ class DailyMobileTests(unittest.TestCase):
         table = comparison()
         result = add_mobile_cards(table, "2026-12-04")
         self.assertIn('class="daily-table-desktop" role="region" tabindex="0"', result)
-        self.assertIn(f'>{table}</div>', result)
+        # The only change to the original table is the data-market attribute on rows.
+        self.assertIn(f'>{table}</div>', re.sub(r' data-market="\w+"', "", result))
         self.assertIn("<h3>S&amp;P 500</h3>", result)
         self.assertIn("<dt>7 日報酬</dt><dd>+2.5%</dd>", result)
         self.assertIn("<dt>資料日期</dt><dd>2026-12-03</dd>", result)
