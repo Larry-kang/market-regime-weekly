@@ -20,8 +20,10 @@ def fmt_volume_ratio(value) -> str:
     return text
 
 
-def data_as_of_note(close_date: str | None, report_date: str) -> str:
-    if not close_date or close_date == report_date:
+def data_as_of_note(close_date: str | None, report_date: str, expected: str | None = None) -> str:
+    # Daily snapshots carry the close each market should have for the report day
+    # (BTC: prior UTC day, US: prior session); only an older close is stale.
+    if not close_date or close_date >= (expected or report_date):
         return ""
     return f"資料截至 {close_date}（市場休市或尚未更新）"
 
@@ -31,7 +33,7 @@ def stale_assets(snaps: dict[str, dict], report_date: str) -> list[str]:
     for spec in gs.ASSETS:
         snap = snaps.get(spec["key"], {})
         close_date = snap.get("close_date")
-        if close_date and close_date != report_date:
+        if data_as_of_note(close_date, report_date, snap.get("expected_close_date")):
             labels.append(f"{spec['label']}（{close_date}）")
     return labels
 
@@ -107,8 +109,8 @@ def parse_weekly_stages(path: Path) -> dict[str, str]:
     return stages
 
 
-def _patched_build_snapshot(spec: dict, refresh_history: bool = True) -> dict:
-    snapshot = _ORIG_BUILD(spec, refresh_history=refresh_history)
+def _patched_build_snapshot(spec: dict, refresh_history: bool = True, **kwargs) -> dict:
+    snapshot = _ORIG_BUILD(spec, refresh_history=refresh_history, **kwargs)
     ratio = snapshot.get("daily_volume_ratio")
     if ratio is not None and (not gs.is_number(ratio) or ratio <= 0):
         snapshot["daily_volume_ratio"] = None
@@ -149,7 +151,7 @@ def _wrap_asset_page(spec: dict, snap: dict, report_date: str) -> str:
         f"{gs.fmt_pct(snap['daily_return_7d_pct'])} / {fmt_volume_ratio(snap['daily_volume_ratio'])}",
     )
     text = text.replace("N/Ax", "N/A").replace("0.00x", "N/A")
-    note = data_as_of_note(snap.get("close_date"), report_date)
+    note = data_as_of_note(snap.get("close_date"), report_date, snap.get("expected_close_date"))
     if note:
         text = text.replace("| 最新可用收盤價 |", f"| {note} |", 1)
         text = text.replace("最新可用收盤價", note, 1)
@@ -172,7 +174,8 @@ def _wrap_daily_report(snaps: dict[str, dict], report_date: str) -> str:
                 spec = next((s for s in gs.ASSETS if s["label"] == spec_label), None)
                 note = "當日"
                 if spec:
-                    note = data_as_of_note(snaps[spec["key"]].get("close_date"), report_date) or "當日"
+                    snap = snaps[spec["key"]]
+                    note = data_as_of_note(snap.get("close_date"), report_date, snap.get("expected_close_date")) or "當日"
                 line = line.rstrip() + f" {note} |"
             lines.append(line)
         text = "\n".join(lines) + ("\n" if text.endswith("\n") else "")

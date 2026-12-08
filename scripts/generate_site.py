@@ -5,7 +5,7 @@ import math
 import re
 import time
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from itertools import groupby
 from pathlib import Path
 from runpy import run_path
@@ -16,6 +16,7 @@ import pandas as pd
 import yfinance as yf
 
 completed_crypto_history = run_path(str(Path(__file__).with_name("crypto_close.py")))["completed_crypto_history"]
+report_calendar = run_path(str(Path(__file__).with_name("report_calendar.py")))
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
@@ -532,7 +533,8 @@ def daily_overlay_from_snapshot(snapshot: dict) -> dict:
     }
 
 
-def build_snapshot(spec: dict, refresh_history: bool = True) -> dict:
+def build_snapshot(spec: dict, refresh_history: bool = True, report_day: date | None = None) -> dict:
+    """Snapshot from completed bars; with report_day, only bars complete at that report's cutoff."""
     if refresh_history:
         history = fetch_market_history(spec["symbol"])
     else:
@@ -543,7 +545,14 @@ def build_snapshot(spec: dict, refresh_history: bool = True) -> dict:
                 f"Insufficient cached history for {spec['symbol']}; "
                 "run update_market_data.py first"
             )
-    return snapshot_from_history(spec, history)
+    if report_day is not None:
+        history = report_calendar["cap_history"](spec["symbol"], history, report_day)
+        if history.empty:
+            raise RuntimeError(f"No completed {spec['symbol']} bars for report {report_day}")
+    snapshot = snapshot_from_history(spec, history)
+    if report_day is not None:
+        snapshot["expected_close_date"] = report_calendar["expected_close"](spec["symbol"], report_day).isoformat()
+    return snapshot
 
 
 def snapshot_from_history(spec: dict, history: pd.DataFrame) -> dict:
@@ -950,6 +959,11 @@ def write(path: Path, content: str) -> None:
     path.write_text(content, encoding="utf-8")
 
 
+def is_latest_report(report_day: date, existing_dates: list[str]) -> bool:
+    """A backfilled older report must not replace the homepage or current asset pages."""
+    return not existing_dates or report_day.isoformat() >= max(existing_dates)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate public market reports")
     parser.add_argument("--mode", choices=["daily", "weekly"], default="weekly")
@@ -958,30 +972,62 @@ def main() -> None:
         action="store_true",
         help="Read durable market history without downloading prices",
     )
+    parser.add_argument(
+        "--report-date",
+        default="",
+        help="Daily only: Taipei weekday the report covers (default: latest weekday past 14:00 Taipei)",
+    )
     args = parser.parse_args()
     ensure_dirs()
+
+    report_day = None
+    if args.mode == "daily":
+        report_day = (
+            report_calendar["parse_report_date"](args.report_date)
+            if args.report_date
+            else report_calendar["default_report_date"](datetime.now(TZ))
+        )
 
     snapshots: dict[str, dict] = {}
     for spec in ASSETS:
         print(f"[fetch] {spec['label']} ({spec['symbol']})")
-        snapshots[spec["key"]] = build_snapshot(spec, refresh_history=not args.cached_only)
+        snapshots[spec["key"]] = build_snapshot(spec, refresh_history=not args.cached_only, report_day=report_day)
         snapshots[spec["key"]]["report_label"] = spec["label"]
 
-    report_date = TODAY
+    if args.mode == "daily":
+        close_dates = {
+            spec["symbol"]: date.fromisoformat(snapshots[spec["key"]]["close_date"]) for spec in ASSETS
+        }
+        problems = report_calendar["freshness_problems"](close_dates, report_day)
+        if problems:
+            for problem in problems:
+                print(f"[freshness] ERROR {problem}")
+            raise SystemExit(f"Core market data is stale for daily report {report_day}; nothing written")
+        print(f"[freshness] ok for {report_day}")
 
-    for spec in ASSETS:
-        snap = snapshots[spec["key"]]
-        write(MARKET_DIR / f"{spec['key']}.md", render_asset_page(spec, snap, report_date))
-
+    report_date = report_day.isoformat() if report_day else TODAY
     daily_files = sorted([p for p in DAILY_DIR.glob("*.md") if p.name != "index.md"], reverse=True)
+    latest = True
+    if args.mode == "daily":
+        latest = is_latest_report(report_day, [p.stem for p in daily_files])
+
+    if latest:
+        for spec in ASSETS:
+            snap = snapshots[spec["key"]]
+            write(MARKET_DIR / f"{spec['key']}.md", render_asset_page(spec, snap, report_date))
+
     if args.mode == "daily":
         daily_report_path = DAILY_DIR / f"{report_date}.md"
         write(daily_report_path, render_daily_report(snapshots, report_date))
         daily_files = sorted([p for p in DAILY_DIR.glob("*.md") if p.name != "index.md"], reverse=True)
-        write(DAILY_DIR / "index.md", render_daily_index_page(daily_files, report_date))
-        weekly_files = sorted([p for p in WEEKLY_DIR.glob("*.md") if p.name != "index.md"], reverse=True)
-        latest_weekly = weekly_files[0].stem if weekly_files else report_date
-        write(DOCS / "index.md", render_homepage(report_date, latest_weekly, snapshots, report_date))
+        newest_daily = daily_files[0].stem
+        write(DAILY_DIR / "index.md", render_daily_index_page(daily_files, newest_daily))
+        if latest:
+            weekly_files = sorted([p for p in WEEKLY_DIR.glob("*.md") if p.name != "index.md"], reverse=True)
+            latest_weekly = weekly_files[0].stem if weekly_files else report_date
+            write(DOCS / "index.md", render_homepage(report_date, latest_weekly, snapshots, report_date))
+        else:
+            print(f"[backfill] {report_date} is older than {newest_daily}; homepage and asset pages unchanged")
         print(f"[done] generated {daily_report_path}")
         return
 
