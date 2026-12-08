@@ -40,8 +40,8 @@
 
 /* sentiment chart */
 .obs-fig { margin:.2rem 0; }
-.obs-chart { display:block; width:100%; height:140px; overflow:visible; }
-.obs-fig figcaption { margin-top:.2rem; font-size:13px; color:var(--report-secondary); }
+.md-typeset .obs-chart { display:block; width:100%; height:140px; overflow:visible; }
+.obs-fig figcaption { margin-top:.2rem; font-size:13px; font-style:normal; text-align:left; color:var(--report-secondary); }
 .obs-chart .g { stroke:var(--px-line); stroke-width:1; opacity:.55; }
 .obs-chart .g.mid { stroke-dasharray:2 3; opacity:.4; }
 .obs-chart .t { fill:var(--report-secondary); font:13px/1 var(--md-text-font-family, sans-serif); }

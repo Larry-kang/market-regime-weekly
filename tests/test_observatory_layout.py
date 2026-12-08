@@ -151,14 +151,16 @@ class SentimentChartTests(unittest.TestCase):
         (svg,) = fig.find("svg")
         # html.parser lowercases attribute names, so read it as "viewbox"; the raw markup must keep the SVG camelCase.
         self.assertEqual(svg.attrs["viewbox"].split()[3], "140")
-        self.assertIn('viewBox="0 0 340 140"', self.html)
+        # Width stays <= the narrowest rendered column (~276px at 1440) so 13px axis text is never scaled below 12px.
+        self.assertIn('viewBox="0 0 270 140"', self.html)
         self.assertEqual(svg.attrs["role"], "img")
         title, desc = svg.find("title")[0], svg.find("desc")[0]
         self.assertEqual(svg.attrs["aria-labelledby"], f'{title.attrs["id"]} {desc.attrs["id"]}')
         for needle in ("最新", "最低", "最高", "最近 7 天均值"):
             self.assertIn(needle, desc.inner())
         self.assertTrue(fig.find("figcaption")[0].inner().strip())
-        self.assertRegex(CSS.get("observatory.css", ""), r"\.obs-chart\s*\{[^}]*height:\s*140px")
+        # Material sets `.md-typeset svg {height:auto}` (0,1,1); the selector must out-rank it or the chart renders ~113px.
+        self.assertRegex(CSS.get("observatory.css", ""), r"\.md-typeset \.obs-chart\s*\{[^}]*height:\s*140px")
 
     def test_axes_have_ticks_and_date_labels(self):
         labels = [t.inner() for t in self.tree.root.find("svg")[0].find("text")]
@@ -254,6 +256,13 @@ class ContrastTests(unittest.TestCase):
         self.assertIn("color:var(--report-accent)", rule.group(1).replace(" ", ""))
         self.assert_ratio("slate", "--report-accent")
         self.assert_ratio("default", "--report-accent")
+
+    def test_dark_link_rule_leaves_filled_buttons_alone(self):
+        # Regression: the dark link colour must not recolour white-on-fill links (current market switch, tool links).
+        rule = re.search(r'(\[data-md-color-scheme="slate"\] \.md-typeset a:not[^{]*)\{', "".join(CSS.values())).group(1)
+        self.assertIn(':not([aria-current="page"])', rule)
+        for scheme in ("default", "slate"):
+            self.assertGreaterEqual(contrast("#ffffff", tokens(scheme)["--report-action-fill"]), 4.5)
 
     def test_secondary_text_and_heading_anchor_are_readable(self):
         for scheme in ("default", "slate"):

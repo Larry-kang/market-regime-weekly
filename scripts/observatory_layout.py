@@ -102,7 +102,7 @@ def fng_chart(series, today):
     if not series or (today - series[-1][0]).days > 2:
         return f'<p class="obs-sub">BTC 恐懼貪婪指數</p><p>暫無最新資料</p><p class="obs-src">來源：{source}</p>'
     last, score, label = series[-1]
-    width, height, x0, x1, y0, y1 = 340, 140, 34, 334, 10, 112
+    width, height, x0, x1, y0, y1 = 270, 140, 34, 264, 10, 112
     start = today.toordinal() - 29
     px = lambda d: x0 + (d.toordinal() - start) / 29 * (x1 - x0)
     py = lambda v: y1 - v / 100 * (y1 - y0)

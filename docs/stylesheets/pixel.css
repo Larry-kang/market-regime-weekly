@@ -83,7 +83,7 @@
 .updown-toggle button:focus-visible { outline:2px solid var(--report-accent); outline-offset:2px; }
 .md-typeset .report-tool-link:active, .dca-submit:active { transform:translate(var(--px),var(--px)); }
 
-[data-md-color-scheme="slate"] .md-typeset a:not(.report-tool-link):not(.headerlink) { color:var(--report-accent); }
+[data-md-color-scheme="slate"] .md-typeset a:not(.report-tool-link):not(.headerlink):not([aria-current="page"]) { color:var(--report-accent); }
 
 .md-typeset .headerlink {
   display:inline-flex;
