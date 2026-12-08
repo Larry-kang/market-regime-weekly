@@ -1,32 +1,40 @@
 name: generate-daily
 
 on:
+  # Primary: right after a successful shared-data refresh on main.
+  workflow_run:
+    workflows: ["update-market-data"]
+    types: [completed]
+    branches: [main]
   schedule:
-    # 14:10 Taiwan time on weekdays, after the planned Taiwan-market refresh.
+    # Fallback at 14:10 Taiwan time on weekdays if no refresh-triggered run happens.
     - cron: '10 6 * * 1-5'
   workflow_dispatch:
+    inputs:
+      report_date:
+        description: 'Taipei weekday to (re)generate, YYYY-MM-DD; empty = latest weekday past 14:00 Taipei'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: write
 
 concurrency:
   group: generate-public-reports
-  cancel-in-progress: true
+  # Queue instead of cancelling so a daily run never kills the weekly report.
+  cancel-in-progress: false
 
 jobs:
   generate:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
-
-      - name: Cache market history
-        uses: actions/cache@v4
-        with:
-          path: data/market_history
-          key: market-history-v2-${{ runner.os }}-${{ hashFiles('data/market_history/*.csv.gz') }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -45,20 +53,33 @@ jobs:
       - name: Run tests
         run: python -m unittest discover -s tests -p "test_*.py"
 
+      - name: Resolve report date
+        id: report
+        env:
+          REPORT_DATE_INPUT: ${{ inputs.report_date || '' }}
+        run: echo "date=$(python scripts/report_calendar.py --report-date "$REPORT_DATE_INPUT")" >> "$GITHUB_OUTPUT"
+
+      # Fails (and writes nothing) if BTC/TAIEX/S&P 500/QQQ lag more than one trading day.
       - name: Generate daily reports
-        run: python scripts/site_ext.py --mode daily --cached-only
+        run: python scripts/site_ext.py --mode daily --cached-only --report-date "${{ steps.report.outputs.date }}"
 
       - name: Validate generated site
-        run: python scripts/validate_generated_site.py "$(TZ=Asia/Taipei date +%F)" . daily
+        run: python scripts/validate_generated_site.py "${{ steps.report.outputs.date }}" . daily
 
       - name: Commit changes
+        env:
+          REPORT_DATE: ${{ steps.report.outputs.date }}
         run: |
-          if git diff --quiet; then
-            echo "No changes to commit"
+          git add docs
+          if git diff --cached --quiet; then
+            echo "Daily report $REPORT_DATE unchanged; nothing to commit"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/market_history docs README.md
-          git commit -m "chore: generate daily market reports"
-          git push
+          git commit -m "chore: generate daily market report $REPORT_DATE"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep $((attempt * 5))
+          done
+          exit 1

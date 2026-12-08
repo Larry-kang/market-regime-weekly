@@ -30,7 +30,9 @@ def validate_generated_site(root: Path, report_date: str, mode: str = "weekly") 
         homepage = homepage_path.read_text(encoding="utf-8")
         if f'href="{report_date}/"' not in index:
             fail("daily index does not link directly to the latest report")
-        if f"daily/{report_date}/" not in homepage:
+        # A backfilled report is archived only; the homepage keeps the newest daily report.
+        newest = max(p.stem for p in daily.glob("*.md") if p.name != "index.md")
+        if f"daily/{newest}/" not in homepage:
             fail("homepage does not contain direct daily report link")
         print(f"[validate] generated daily report {report_date}")
         return
