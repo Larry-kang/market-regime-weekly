@@ -1,5 +1,13 @@
 // Up/down colour convention helpers (pure functions; DOM glue lives in updown.js).
 export const STORAGE_KEY = "mrw-updown";
+
+// The toggle only makes sense where something can change colour: data-market cells (daily report, observatory) or the DCA tool.
+export const TOGGLE_TARGETS = "[data-market], .dca-tool";
+
+export function hasToggleTargets(root) {
+  return Boolean(root && root.querySelector(TOGGLE_TARGETS));
+}
+
 const MODES = ["market", "red-up", "green-up"];
 const CHANGE = /^([+\-−])(\d[\d,]*(?:\.\d+)?)%$/;
 
