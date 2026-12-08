@@ -33,14 +33,14 @@
 
 /* Square corners everywhere the pixel style applies. */
 .md-typeset :is(.report-entry,.report-summary,.thread-card,.data-scroll,.daily-card,.phase-empty,.phase-changes details,
-  .observatory-card,.close-date-panel,.rank-list li,.report-freshness,.thread-badge,.phase-chip,.rank-filters button),
+  .close-date-panel,.rank-list li,.report-freshness,.thread-badge,.phase-chip,.rank-filters button),
 .md-typeset .report-tool-link, .md-typeset :is(.asset-switch,.page-trail,.report-pager) a, .md-header .md-search__form,
 .updown-toggle button,
 :is(.dca-controls,.dca-figure,.dca-metrics section,.dca-modes span,.dca-presets button,.dca-submit,.dca-custom,.dca-fields input,.dca-fields select) {
   border-radius:0 !important;
 }
 /* Hard borders with a stepped two-layer offset shadow (no blur). Cards and tables never move on hover. */
-.md-typeset :is(.report-entry,.report-summary,.thread-card,.data-scroll,.observatory-card,.close-date-panel,.daily-table-desktop table),
+.md-typeset :is(.report-entry,.report-summary,.thread-card,.data-scroll,.close-date-panel,.daily-table-desktop table),
 .md-typeset ul.daily-cards > li.daily-card,
 :is(.dca-controls,.dca-figure,.dca-metrics section) {
   border:var(--px) solid var(--px-line);
