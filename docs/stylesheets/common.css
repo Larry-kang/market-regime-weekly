@@ -82,4 +82,8 @@
 .theme-switch button:last-child { border-radius:0 var(--th-radius-sm) var(--th-radius-sm) 0; margin-inline-start:calc(var(--th-border-w) * -1); }
 .theme-switch button[aria-pressed="true"] { color:var(--report-navy); background:#fff; border-color:#fff; }
 .theme-switch button:focus-visible { outline:2px solid #fff; outline-offset:2px; position:relative; z-index:1; }
-@media (max-width:600px) { .theme-switch { margin:0; } .theme-switch button { padding:0 .4rem; } }
+@media (max-width:600px) {
+  .theme-switch { margin:0; } .theme-switch button { padding:0 .4rem; }
+  /* Give the site name the room Material's title margins would take, so it still fits at 390px. */
+  .md-header .md-header__title { margin-inline:.4rem 0; }
+}

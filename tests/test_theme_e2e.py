@@ -201,6 +201,13 @@ class ThemeE2E(unittest.TestCase):
                 body = page.eval_on_selector(".md-typeset", "e => getComputedStyle(e).color")
                 self.assertEqual(card, body)
 
+    def test_site_title_is_not_truncated_beside_the_switch_at_390px(self):
+        for theme in THEMES:
+            with self.subTest(theme=theme):
+                page = self.open(self.context(theme=theme, device="mobile"), "/")
+                fits = page.eval_on_selector(".md-header .market-site-home", "e => e.scrollWidth <= e.clientWidth + 1")
+                self.assertTrue(fits, "header title is cut off by the theme switch")
+
     # ---- accessibility in both themes ----------------------------------------------------------------------------
     def test_contrast_touch_targets_and_overflow_in_both_themes(self):
         for theme in THEMES:
