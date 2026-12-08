@@ -504,7 +504,21 @@ def classify_daily_state(snapshot: dict) -> str:
 def _fmt_zone(low: float | None, high: float | None) -> str:
     if not is_number(low) or not is_number(high):
         return "N/A"
+    if f"{low:,.2f}" == f"{high:,.2f}":
+        return f"{low:,.2f}"
     return f"{low:,.2f}–{high:,.2f}"
+
+
+def _side_zone(levels: list, close, below: bool) -> tuple[float | None, float | None]:
+    """Zone from levels strictly on one side of the close, so zones never overlap.
+
+    Compared at display precision (2 decimals) so an edge never prints equal to the close.
+    """
+    if not is_number(close):
+        return None, None
+    shown = round(close, 2)
+    side = [v for v in levels if is_number(v) and (round(v, 2) < shown if below else round(v, 2) > shown)]
+    return (min(side), max(side)) if side else (None, None)
 
 
 def daily_overlay_from_snapshot(snapshot: dict) -> dict:
@@ -514,12 +528,9 @@ def daily_overlay_from_snapshot(snapshot: dict) -> dict:
     ma7 = snapshot.get("daily_ma7")
     recent_low = snapshot.get("recent_low")
     recent_high = snapshot.get("recent_high")
-    support_values = [v for v in [recent_low, ma7] if is_number(v)]
-    support_low = min(support_values) if support_values else None
-    support_high = max([v for v in [recent_low, ma5] if is_number(v)], default=None)
-    resistance_values = [v for v in [snapshot.get("close"), recent_high] if is_number(v)]
-    resistance_low = min(resistance_values) if resistance_values else None
-    resistance_high = max(resistance_values) if resistance_values else None
+    close = snapshot.get("close")
+    support_low, support_high = _side_zone([recent_low, ma5, ma7], close, below=True)
+    resistance_low, resistance_high = _side_zone([recent_high, ma5, ma7], close, below=False)
     limitations = ["RSI(6) 僅作短線提示，不等同標準 RSI(14)"]
     if not is_number(snapshot.get("daily_volume_ratio")):
         limitations.append("成交量資料不可用")
