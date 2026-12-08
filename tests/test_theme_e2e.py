@@ -191,6 +191,16 @@ class ThemeE2E(unittest.TestCase):
                 page.wait_for_function("document.querySelector(\"select[name='assetA']\").value === '2330.TW'")
                 self.assertIn("筆符合", page.inner_text(".dca-search-hint"))
 
+    def test_report_cards_keep_the_body_text_colour_in_dark_mode(self):
+        # Regression found by comparing classic with the pre-pixel build: the dark link-colour rule must not recolour
+        # the whole-card links on the home page (they use the body text colour, see project/site-architecture.md).
+        for theme in THEMES:
+            with self.subTest(theme=theme):
+                page = self.open(self.context(theme=theme, scheme="dark"), "/")
+                card = page.eval_on_selector(".report-entry", "e => getComputedStyle(e).color")
+                body = page.eval_on_selector(".md-typeset", "e => getComputedStyle(e).color")
+                self.assertEqual(card, body)
+
     # ---- accessibility in both themes ----------------------------------------------------------------------------
     def test_contrast_touch_targets_and_overflow_in_both_themes(self):
         for theme in THEMES:
