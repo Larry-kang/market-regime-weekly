@@ -1,5 +1,5 @@
 // Up/down colour toggle + ▲▼ markers. Markets come from data-market attributes emitted at build time.
-import {loadMode, parseChange, resolveColors, saveMode} from "./updown-core.js";
+import {loadMode, parseChange, resolveColors, saveMode, hasToggleTargets} from "./updown-core.js";
 
 const MODES = [["market", "依市場"], ["red-up", "紅漲綠跌"], ["green-up", "綠漲紅跌"]];
 let mode = loadMode(safeStorage());
@@ -39,7 +39,7 @@ function paint(root) {
 function mountToggle() {
   const article = document.querySelector(".md-content__inner");
   const h1 = article && article.querySelector("h1");
-  if (!h1 || article.querySelector(".updown-toggle")) return;
+  if (!h1 || !hasToggleTargets(article) || article.querySelector(".updown-toggle")) return;
   const box = document.createElement("div");
   box.className = "updown-toggle";
   box.setAttribute("role", "group");

@@ -14,6 +14,7 @@
 [data-md-color-scheme="slate"] {
   --px-line:#8fb3bf; --px-shadow:#0b5f5c;
   --c-green:#7ee2a8; --c-red:#ff9b9b;
+  --c-flat:#afc2c9;
 }
 
 /* Headings and site name only; no anti-aliasing so the pixel grid stays crisp. */
@@ -33,14 +34,14 @@
 
 /* Square corners everywhere the pixel style applies. */
 .md-typeset :is(.report-entry,.report-summary,.thread-card,.data-scroll,.daily-card,.phase-empty,.phase-changes details,
-  .observatory-card,.close-date-panel,.rank-list li,.report-freshness,.thread-badge,.phase-chip,.rank-filters button),
+  .close-date-panel,.rank-list li,.report-freshness,.thread-badge,.phase-chip,.rank-filters button),
 .md-typeset .report-tool-link, .md-typeset :is(.asset-switch,.page-trail,.report-pager) a, .md-header .md-search__form,
 .updown-toggle button,
 :is(.dca-controls,.dca-figure,.dca-metrics section,.dca-modes span,.dca-presets button,.dca-submit,.dca-custom,.dca-fields input,.dca-fields select) {
   border-radius:0 !important;
 }
 /* Hard borders with a stepped two-layer offset shadow (no blur). Cards and tables never move on hover. */
-.md-typeset :is(.report-entry,.report-summary,.thread-card,.data-scroll,.observatory-card,.close-date-panel,.daily-table-desktop table),
+.md-typeset :is(.report-entry,.report-summary,.thread-card,.data-scroll,.close-date-panel,.daily-table-desktop table),
 .md-typeset ul.daily-cards > li.daily-card,
 :is(.dca-controls,.dca-figure,.dca-metrics section) {
   border:var(--px) solid var(--px-line);
@@ -81,3 +82,35 @@
 .updown-toggle button:active { transform:translate(var(--px),var(--px)); box-shadow:none; }
 .updown-toggle button:focus-visible { outline:2px solid var(--report-accent); outline-offset:2px; }
 .md-typeset .report-tool-link:active, .dca-submit:active { transform:translate(var(--px),var(--px)); }
+
+[data-md-color-scheme="slate"] .md-typeset a:not(.report-tool-link):not(.headerlink):not([aria-current="page"]) { color:var(--report-accent); }
+
+.md-typeset .headerlink {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:44px;
+  min-height:44px;
+  margin:-.5rem 0 -.5rem .1rem;
+  vertical-align:middle;
+  color:var(--report-secondary);
+}
+@media (hover:none) {
+  .md-typeset :is(h1,h2,h3,h4) .headerlink { opacity:1; }
+}
+
+.md-header__button.md-icon {
+  box-sizing:border-box;
+  width:44px;
+  height:44px;
+  margin:0;
+  padding:10px;
+}
+.md-header__button.md-logo { padding:10px; }
+.md-content__button {
+  box-sizing:border-box;
+  width:44px;
+  height:44px;
+  margin:0 0 0 .2rem;
+  padding:10px;
+}

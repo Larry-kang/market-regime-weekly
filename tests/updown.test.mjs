@@ -1,6 +1,6 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {STORAGE_KEY, loadMode, normalizeMode, parseChange, resolveColors, saveMode} from "../docs/assets/updown-core.js";
+import {STORAGE_KEY, hasToggleTargets, loadMode, normalizeMode, parseChange, resolveColors, saveMode} from "../docs/assets/updown-core.js";
 
 test("parseChange adds an arrow, a true minus sign and an aria label", () => {
   assert.deepEqual(parseChange("+1.59%"), {dir: "up", text: "▲ +1.59%", label: "上漲 1.59%"});
@@ -53,4 +53,13 @@ test("storage that throws never breaks the page", () => {
   assert.equal(loadMode(broken), "market");
   assert.equal(saveMode(broken, "red-up"), "red-up");
   assert.equal(loadMode(null), "market");
+});
+
+test("the toggle only mounts where something can change colour", () => {
+  const page = (...present) => ({querySelector: selector => selector.split(",").some(part => present.includes(part.trim())) ? {} : null});
+  assert.equal(hasToggleTargets(page("[data-market]")), true);
+  assert.equal(hasToggleTargets(page(".dca-tool")), true);
+  assert.equal(hasToggleTargets(page(".observatory-entry", "h1")), false);
+  assert.equal(hasToggleTargets(page()), false);
+  assert.equal(hasToggleTargets(null), false);
 });
