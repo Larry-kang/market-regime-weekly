@@ -1,16 +1,17 @@
-/* Shared rules (a11y, up/down) — moved here from pixel.css in Task 2. */
+/* Rules every theme shares: up/down colours, toggles, accessibility fixes. No theme selectors here;
+   shape and colour come from the --th-* tokens in themes.css. */
 
-/* 8.1 :root / slate variables (up/down colours) */
+/* Up/down colours */
 :root { --c-green:#0b6b3a; --c-red:#b0222c; --c-flat:var(--report-secondary); }
 [data-md-color-scheme="slate"] { --c-green:#7ee2a8; --c-red:#ff9b9b; --c-flat:#afc2c9; }
 
-/* 8.2 Heading font uses theme variables (replaces pixel.css lines 20-24) */
+/* Heading font and smoothing come from the theme tokens. */
 .md-typeset :is(h1,h2,h3), .md-header .market-site-home, .md-header__topic .md-ellipsis {
   font-family:var(--th-heading-font); -webkit-font-smoothing:var(--th-heading-smoothing);
 }
 .md-typeset :is(h1,h2,h3) .headerlink { font-family:var(--md-text-font-family); }
 
-/* 8.3 Tabular nums and up/down color rules */
+/* Numbers */
 .md-typeset :is(td,dd,time,.chg,.dca-value,.dca-gain) { font-variant-numeric:tabular-nums; }
 
 /* Up/down convention. data-tone is set by assets/updown.js from the saved mode and the row's data-market. */
@@ -25,7 +26,7 @@
 .dca-metrics .dca-gain[data-tone="green"] { color:var(--c-green); }
 .dca-metrics .dca-gain[data-tone="red"] { color:var(--c-red); }
 
-/* 8.4 Up/down toggle button styles using theme tokens */
+/* Up/down toggle: flat in classic, hard shadow and press shift in pixel (via tokens). */
 .updown-toggle { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem; margin:.2rem 0 .8rem; font-size:.7rem; color:var(--report-secondary); }
 .updown-toggle span { margin-inline-end:.2rem; font-weight:650; }
 .updown-toggle button {
@@ -37,7 +38,7 @@
 .updown-toggle button:active { transform:translate(var(--th-press-shift),var(--th-press-shift)); box-shadow:none; }
 .updown-toggle button:focus-visible { outline:2px solid var(--report-accent); outline-offset:2px; }
 
-/* 8.5 a11y rules */
+/* Accessibility: dark-mode link colour, 44px targets for heading anchors, header and edit buttons. */
 [data-md-color-scheme="slate"] .md-typeset a:not(.report-tool-link):not(.headerlink):not([aria-current="page"]) { color:var(--report-accent); }
 
 .md-typeset .headerlink {
@@ -70,7 +71,7 @@
   padding:10px;
 }
 
-/* 8.6 Header theme switch button styles */
+/* Header theme switch (mounted by assets/theme.js). */
 .theme-switch { display:flex; align-items:center; flex:none; margin:0 .2rem; }
 .theme-switch button {
   box-sizing:border-box; min-width:44px; min-height:44px; padding:0 .55rem; margin:0;

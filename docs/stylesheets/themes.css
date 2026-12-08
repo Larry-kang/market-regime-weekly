@@ -24,8 +24,8 @@ html[data-theme="pixel"] body {
   --th-line: var(--report-ink);
   --th-control-line: var(--report-ink);
   --th-border-w: 2px;
-  --th-radius: 0;
-  --th-radius-sm: 0;
+  --th-radius: 0px;
+  --th-radius-sm: 0px;
   --th-shadow: 2px 2px 0 0 var(--report-accent), 4px 4px 0 0 var(--report-ink);
   --th-heading-font: "MRW Pixel Heading", "Noto Sans TC", system-ui, sans-serif;
   --th-heading-smoothing: none;

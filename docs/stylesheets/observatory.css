@@ -1,6 +1,6 @@
-/* 市場觀察室：both themes; shape/colour from --th-* tokens in themes.css. */
+/* 市場觀察室：A 案對照表。兩個主題共用；形狀與顏色來自 themes.css 的 --th-* 變數，方向色來自 common.css 的 .chg[data-tone]。 */
 
- /* ---- shared ------------------------------------------------------------------------ */
+/* ---- shared ------------------------------------------------------------------------ */
 .obs-sr { position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; }
 .obs { --obs-bar:12px; margin:1.1rem 0 .6rem; font-variant-numeric:tabular-nums; }
 .obs :is(small,time) { font-size:13px; color:var(--report-secondary); font-weight:400; }

@@ -19,7 +19,6 @@ html[data-theme="pixel"] .md-typeset :is(h2,h3) { font-size:24px; line-height:36
 @media (max-width:600px) {
   html[data-theme="pixel"] .md-typeset h1 { font-size:24px; line-height:36px; }
 }
-html[data-theme="pixel"] .md-typeset :is(h1,h2,h3) .headerlink { font-family:var(--md-text-font-family); }
 /* Dates and other numbers inside headings stay in the readable font. */
 html[data-theme="pixel"] .md-typeset :is(h1,h2,h3) time {
   font-family:var(--md-text-font-family); -webkit-font-smoothing:auto; font-variant-numeric:tabular-nums;
@@ -31,7 +30,6 @@ html[data-theme="pixel"] .md-typeset :is(.report-entry,.report-summary,.thread-c
 html[data-theme="pixel"] .md-typeset .report-tool-link,
 html[data-theme="pixel"] .md-typeset :is(.asset-switch,.page-trail,.report-pager) a,
 html[data-theme="pixel"] .md-header .md-search__form,
-html[data-theme="pixel"] .updown-toggle button,
 html[data-theme="pixel"] :is(.dca-controls,.dca-figure,.dca-metrics section,.dca-modes span,.dca-presets button,.dca-submit,.dca-custom,.dca-fields input,.dca-fields select) {
   border-radius:0 !important;
 }
