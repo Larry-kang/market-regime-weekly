@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{# site_meta precedes Material's stylesheet links, so this runs before any stylesheet is parsed:
+   it applies the saved theme (default: classic) so there is no flash, and publishes the registry
+   from mkdocs.yml (extra.theme_switch) for assets/theme.js. Without JS the page stays classic. #}
+{% block site_meta %}
+{{ super() }}
+{% set ts = config.extra.theme_switch %}
+<script>
+(function () {
+  var registry = {{ {"key": ts.storage_key, "default": ts.default, "themes": ts.themes} | tojson }};
+  window.MRW_THEME = registry; /* storage key: mrw-theme */
+  var saved = null;
+  try { saved = window.localStorage.getItem(registry.key); } catch (error) {}
+  var ids = registry.themes.map(function (theme) { return theme.id; });
+  document.documentElement.setAttribute("data-theme", ids.indexOf(saved) >= 0 ? saved : registry.default);
+})();
+</script>
+{% endblock %}
