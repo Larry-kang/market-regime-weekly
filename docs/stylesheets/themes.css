@@ -1,0 +1,39 @@
+/* Theme variables — the ONLY place theme values live.
+   A theme = one `html[data-theme="<id>"] body { … }` block here + one entry in mkdocs.yml extra.theme_switch.themes.
+   Variables sit on <body> because Material's light/dark variables (--report-*, via data-md-color-scheme) live there too.
+   The bare `body` selector is the classic set, so a page without JavaScript (no data-theme) is classic.
+   Shared CSS (common.css, observatory.css, the toggles) reads these tokens; theme-only decoration goes in <id>.css. */
+
+/* classic = the look before the pixel style (PR #30) */
+body,
+html[data-theme="classic"] body {
+  --th-line: var(--md-default-fg-color--lightest);   /* decorative card/table borders */
+  --th-control-line: var(--report-secondary);        /* borders of buttons: needs 3:1 */
+  --th-border-w: 1px;
+  --th-radius: .7rem;
+  --th-radius-sm: .4rem;
+  --th-shadow: none;
+  --th-heading-font: var(--md-text-font-family);
+  --th-heading-smoothing: antialiased;               /* same as Material's html rule */
+  --th-bar-fill: currentColor;
+  --th-press-shift: 0px;
+}
+
+/* pixel (style B): Cubic 11 subset heading font, square corners, hard borders, stepped shadows */
+html[data-theme="pixel"] body {
+  --th-line: var(--report-ink);
+  --th-control-line: var(--report-ink);
+  --th-border-w: 2px;
+  --th-radius: 0px;
+  --th-radius-sm: 0px;
+  --th-shadow: 2px 2px 0 0 var(--report-accent), 4px 4px 0 0 var(--report-ink);
+  --th-heading-font: "MRW Pixel Heading", "Noto Sans TC", system-ui, sans-serif;
+  --th-heading-smoothing: none;
+  --th-bar-fill: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 8px);
+  --th-press-shift: 2px;
+}
+html[data-theme="pixel"] body[data-md-color-scheme="slate"] {
+  --th-line: #8fb3bf;
+  --th-control-line: #8fb3bf;
+  --th-shadow: 2px 2px 0 0 #0b5f5c, 4px 4px 0 0 #8fb3bf;
+}

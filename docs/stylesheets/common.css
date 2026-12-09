@@ -1,0 +1,89 @@
+/* Rules every theme shares: up/down colours, toggles, accessibility fixes. No theme selectors here;
+   shape and colour come from the --th-* tokens in themes.css. */
+
+/* Up/down colours */
+:root { --c-green:#0b6b3a; --c-red:#b0222c; --c-flat:var(--report-secondary); }
+[data-md-color-scheme="slate"] { --c-green:#7ee2a8; --c-red:#ff9b9b; --c-flat:#afc2c9; }
+
+/* Heading font and smoothing come from the theme tokens. */
+.md-typeset :is(h1,h2,h3), .md-header .market-site-home, .md-header__topic .md-ellipsis {
+  font-family:var(--th-heading-font); -webkit-font-smoothing:var(--th-heading-smoothing);
+}
+.md-typeset :is(h1,h2,h3) .headerlink { font-family:var(--md-text-font-family); }
+
+/* Numbers */
+.md-typeset :is(td,dd,time,.chg,.dca-value,.dca-gain) { font-variant-numeric:tabular-nums; }
+
+/* Up/down convention. data-tone is set by assets/updown.js from the saved mode and the row's data-market. */
+.chg, .dca-gain[data-tone] { font-weight:700; white-space:nowrap; }
+:is(.chg,.dca-gain)[data-tone="green"] { color:var(--c-green); }
+:is(.chg,.dca-gain)[data-tone="red"] { color:var(--c-red); }
+:is(.chg,.dca-gain)[data-tone="flat"] { color:var(--c-flat); }
+/* DCA gain/loss text is plain; add the arrow in CSS so colour is never the only signal. */
+.dca-gain[data-dir="up"]::before { content:"▲ "; }
+.dca-gain[data-dir="down"]::before { content:"▼ "; }
+.dca-gain[data-dir="flat"]::before { content:"＝ "; }
+.dca-metrics .dca-gain[data-tone="green"] { color:var(--c-green); }
+.dca-metrics .dca-gain[data-tone="red"] { color:var(--c-red); }
+
+/* Up/down toggle: flat in classic, hard shadow and press shift in pixel (via tokens). */
+.updown-toggle { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem; margin:.2rem 0 .8rem; font-size:.7rem; color:var(--report-secondary); }
+.updown-toggle span { margin-inline-end:.2rem; font-weight:650; }
+.updown-toggle button {
+  min-height:44px; padding:.2rem .6rem; font:inherit; font-weight:650; color:var(--report-accent);
+  background:var(--report-surface); border:var(--th-border-w) solid var(--th-control-line); border-radius:var(--th-radius-sm);
+  box-shadow:var(--th-press-shift) var(--th-press-shift) 0 0 var(--th-control-line); cursor:pointer;
+}
+.updown-toggle button[aria-pressed="true"] { color:#fff; background:var(--report-action-fill); transform:translate(var(--th-press-shift),var(--th-press-shift)); box-shadow:none; }
+.updown-toggle button:active { transform:translate(var(--th-press-shift),var(--th-press-shift)); box-shadow:none; }
+.updown-toggle button:focus-visible { outline:2px solid var(--report-accent); outline-offset:2px; }
+
+/* Accessibility: dark-mode link colour, 44px targets for heading anchors, header and edit buttons. */
+[data-md-color-scheme="slate"] .md-typeset a:not(.report-tool-link):not(.report-entry):not(.headerlink):not([aria-current="page"]) { color:var(--report-accent); }
+
+.md-typeset .headerlink {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:44px;
+  min-height:44px;
+  margin:-.5rem 0 -.5rem .1rem;
+  vertical-align:middle;
+  color:var(--report-secondary);
+}
+@media (hover:none) {
+  .md-typeset :is(h1,h2,h3,h4) .headerlink { opacity:1; }
+}
+
+.md-header__button.md-icon {
+  box-sizing:border-box;
+  width:44px;
+  height:44px;
+  margin:0;
+  padding:10px;
+}
+.md-header__button.md-logo { padding:10px; }
+.md-content__button {
+  box-sizing:border-box;
+  width:44px;
+  height:44px;
+  margin:0 0 0 .2rem;
+  padding:10px;
+}
+
+/* Header theme switch (mounted by assets/theme.js). */
+.theme-switch { display:flex; align-items:center; flex:none; margin:0 .2rem; }
+.theme-switch button {
+  box-sizing:border-box; min-width:44px; min-height:44px; padding:0 .55rem; margin:0;
+  font:inherit; font-size:.75rem; font-weight:650; line-height:1; white-space:nowrap; cursor:pointer;
+  color:#fff; background:transparent; border:var(--th-border-w) solid rgba(255,255,255,.6); border-radius:0;
+}
+.theme-switch button:first-child { border-radius:var(--th-radius-sm) 0 0 var(--th-radius-sm); }
+.theme-switch button:last-child { border-radius:0 var(--th-radius-sm) var(--th-radius-sm) 0; margin-inline-start:calc(var(--th-border-w) * -1); }
+.theme-switch button[aria-pressed="true"] { color:var(--report-navy); background:#fff; border-color:#fff; }
+.theme-switch button:focus-visible { outline:2px solid #fff; outline-offset:2px; position:relative; z-index:1; }
+@media (max-width:600px) {
+  .theme-switch { margin:0; } .theme-switch button { padding:0 .4rem; }
+  /* Give the site name the room Material's title margins would take, so it still fits at 390px. */
+  .md-header .md-header__title { margin-inline:.4rem 0; }
+}

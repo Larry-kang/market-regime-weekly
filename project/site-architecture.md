@@ -58,3 +58,12 @@ Material for MkDocs 每個頁面共用主題與導覽。主題預設跟隨作業
 - 將所有頁首的「Larry 市場觀測站」站名提供為普通首頁連結，保留相對網址與 Material 即時導覽；手機不必先開選單，鍵盤可用 Tab 與 Enter，捲動後入口仍可見。
 - 首頁最新日報／週報卡片使用隨主題切換的正文顏色，不複用深色頁首背景變數。亮色與暗色均驗證文字與卡片背景至少 4.5:1，並確認日報及週報連結正常。
 - 不改頁面結構、行情、排行搜尋、報表、試算、網址或部署設定。
+
+## 主題切換
+
+- `html[data-theme="classic|pixel"]` 控制主題，預設經典（無 JS 時無 `data-theme`，fallback 為經典）。
+- 使用者選擇存於 `localStorage.mrw-theme`，跨分頁同步。
+- `themes.css` 是**唯一**放置主題變數（`--th-*`）的檔案；每個主題對應一個 `html[data-theme="<id>"] body` 區塊，裸 `body` 即經典預設。
+- 新增主題三步驟：① `themes.css` 加區塊 ② `mkdocs.yml` 的 `extra.theme_switch.themes` 註冊 ③ 若需裝飾另加 `<id>.css` 並**全部**限定在 `html[data-theme="<id>"]`。
+- 像素字型 `@font-face` 只在 `pixel.css` 宣告，字體變數只在像素主題區塊使用 → 經典不會請求 woff2。
+- a11y 規則（44px 觸控目標、焦點環、暗色連結對比、¶ 錨點等）集中在 `common.css`，兩主題共用。
