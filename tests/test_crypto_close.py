@@ -48,11 +48,15 @@ class CompletedCryptoTests(unittest.TestCase):
                     self.assertTrue(snapshot["assets"]["eth"]["missing_latest_close"])
 
     def test_snapshot_uses_utc_boundary_not_taipei_midnight(self):
-        for symbol in ("BTC-USD", "ETH-USD", "QQQ"):
+        for symbol in ("BTC-USD", "ETH-USD"):
             save_cached_history(symbol, self.bars, cache_dir=self.cache)
+        equity = self.bars.copy()
+        equity.index = pd.to_datetime(["2026-12-04", "2026-12-07", "2026-12-08"])
+        save_cached_history("QQQ", equity, cache_dir=self.cache)
         before = build_market_snapshot(self.cache, "2026-12-07T07:59:59+08:00")
         after = build_market_snapshot(self.cache, "2026-12-07T08:00:00+08:00")
         for key in ("btc", "eth"):
             self.assertEqual(before["assets"][key]["latest_date"], "2026-12-05")
             self.assertEqual(after["assets"][key]["latest_date"], "2026-12-06")
-        self.assertEqual(before["assets"]["qqq"]["latest_date"], "2026-12-07")
+        self.assertEqual(before["assets"]["qqq"]["latest_date"], "2026-12-04")
+        self.assertEqual(after["assets"]["qqq"]["latest_date"], "2026-12-04")

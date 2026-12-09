@@ -8,11 +8,13 @@ from pathlib import Path
 import pandas as pd
 
 try:
-    from .crypto_close import UTC_DAILY_SYMBOLS, completed_crypto_history, utc_daily_date
+    from .crypto_close import UTC_DAILY_SYMBOLS, utc_daily_date
+    from .equity_close import completed_daily_history
     from .generate_site import HISTORY_DIR, TZ, load_cached_history, rsi
     from .market_universe import DATA_ASSETS, RELATIONSHIPS, asset_by_key
 except ImportError:  # pragma: no cover - direct script execution
-    from crypto_close import UTC_DAILY_SYMBOLS, completed_crypto_history, utc_daily_date
+    from crypto_close import UTC_DAILY_SYMBOLS, utc_daily_date
+    from equity_close import completed_daily_history
     from generate_site import HISTORY_DIR, TZ, load_cached_history, rsi
     from market_universe import DATA_ASSETS, RELATIONSHIPS, asset_by_key
 
@@ -44,7 +46,7 @@ def _pct_change(close: pd.Series, observations: int) -> float | None:
 
 
 def _completed_history(symbol: str, cache_dir: Path, as_of: datetime) -> pd.DataFrame:
-    return completed_crypto_history(symbol, load_cached_history(symbol, cache_dir=cache_dir), as_of)
+    return completed_daily_history(symbol, load_cached_history(symbol, cache_dir=cache_dir), as_of)
 
 
 def _asset_snapshot(spec: dict, cache_dir: Path, as_of: datetime) -> dict:

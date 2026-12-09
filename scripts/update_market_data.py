@@ -7,7 +7,8 @@ from pathlib import Path
 import pandas as pd
 
 try:
-    from .crypto_close import UTC_DAILY_SYMBOLS, completed_crypto_history, utc_daily_date
+    from .crypto_close import UTC_DAILY_SYMBOLS, utc_daily_date
+    from .equity_close import completed_daily_history
     from .generate_site import (
         CACHE_LOOKBACK_DAYS,
         HISTORY_DIR,
@@ -21,7 +22,8 @@ try:
     from .market_snapshot import write_market_snapshot, write_universe_manifest
     from .market_universe import DATA_ASSETS
 except ImportError:  # pragma: no cover - direct script execution
-    from crypto_close import UTC_DAILY_SYMBOLS, completed_crypto_history, utc_daily_date
+    from crypto_close import UTC_DAILY_SYMBOLS, utc_daily_date
+    from equity_close import completed_daily_history
     from generate_site import (
         CACHE_LOOKBACK_DAYS,
         HISTORY_DIR,
@@ -70,10 +72,10 @@ def refresh_market_history(
             end=end.isoformat(),
         )
 
-    fresh = completed_crypto_history(symbol, fresh, as_of)
+    fresh = completed_daily_history(symbol, fresh, as_of)
     # The cache contains verified closes only. A provider gap must not replace
     # the last confirmed close or block publishing other markets.
-    combined = completed_crypto_history(symbol, _normalize_history(pd.concat([cached, fresh])), as_of)
+    combined = completed_daily_history(symbol, _normalize_history(pd.concat([cached, fresh])), as_of)
     if combined.empty:
         raise RuntimeError(f"{symbol}: no completed daily bars")
     if symbol in UTC_DAILY_SYMBOLS:
