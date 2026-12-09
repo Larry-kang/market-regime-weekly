@@ -54,7 +54,7 @@ function readStored() {
 }
 
 function init() {
-  if (currentTheme === null) readStored();
+  if (currentTheme === null) readStored(); // first load of this document only
   applyTheme(document.documentElement, currentTheme, registry);
   mount();
   sync();
