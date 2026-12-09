@@ -1,0 +1,51 @@
+name: market-data-watch
+
+on:
+  schedule:
+    # Eight staggered freshness checks per day; never an unconditional update.
+    - cron: '19 20,23 9 12 *'
+    - cron: '19 2,5,8,11,14,17,20,23 10-15 12 *'
+    - cron: '19 2,5,8,11,14,17 16 12 *'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: market-data-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    # This pilot expires at 02:19 Taipei on December 17, regardless of last run.
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Check trial expiry without downloading dependencies
+        id: trial
+        run: echo "active=$(python -m scripts.market_watch --trial-active)" >> "$GITHUB_OUTPUT"
+      - name: Check whether a daily close is missing
+        if: steps.trial.outputs.active == 'true'
+        id: freshness
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pip install -r requirements.txt
+          gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/update-market-data.yml/runs?branch=main&per_page=30" > "$RUNNER_TEMP/market-runs.json"
+          python -m scripts.market_watch --runs "$RUNNER_TEMP/market-runs.json" --github-output "$GITHUB_OUTPUT"
+      - name: Dispatch incremental collector only when needed
+        if: steps.freshness.outputs.dispatch == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run update-market-data.yml --repo "$GITHUB_REPOSITORY" --ref main --field full_rebuild=false
