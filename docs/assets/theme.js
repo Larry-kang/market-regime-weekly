@@ -4,6 +4,10 @@ import {applyTheme, loadTheme, saveTheme, switchModel} from "./theme-core.js";
 
 const registry = window.MRW_THEME; // published by the inline <head> script in overrides/main.html
 
+// The theme in effect for this page view. Module state survives Material instant navigation, so a choice made while
+// storage is blocked or full is not lost when init() runs again.
+let currentTheme = null;
+
 function storage() {
   try { return window.localStorage; } catch { return null; }
 }
@@ -20,7 +24,8 @@ function sync() {
 }
 
 function choose(id) {
-  applyTheme(document.documentElement, saveTheme(storage(), id, registry), registry);
+  currentTheme = saveTheme(storage(), id, registry);
+  applyTheme(document.documentElement, currentTheme, registry);
   sync();
 }
 
@@ -44,15 +49,20 @@ function mount() {
   else inner.append(group);
 }
 
+function readStored() {
+  currentTheme = loadTheme(storage(), registry);
+}
+
 function init() {
-  applyTheme(document.documentElement, loadTheme(storage(), registry), registry);
+  if (currentTheme === null) readStored();
+  applyTheme(document.documentElement, currentTheme, registry);
   mount();
   sync();
 }
 
 if (registry) {
   // Another tab changed the theme.
-  window.addEventListener("storage", event => { if (event.key === registry.key) init(); });
+  window.addEventListener("storage", event => { if (event.key === registry.key) { readStored(); init(); } });
   if (window.document$ && window.document$.subscribe) window.document$.subscribe(init);
   else if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
