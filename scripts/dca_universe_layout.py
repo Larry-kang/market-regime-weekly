@@ -21,10 +21,10 @@ def catalog(assets, cache=HISTORY):
         basename = symbol.replace("^", "_").replace("=", "_")
         if not (cache / f"{basename}.csv.gz").is_file():
             continue
-        tw = symbol.endswith(".TW")
+        tw = symbol.endswith((".TW", ".TWO"))
         group = ("加密資產" if category == "crypto" else "台股個股" if category == "tw_equity"
                  else "台股 ETF" if tw else "美股個股" if category == "equity" or symbol == "MSTR" else "美股 ETF／其他")
-        pretty = symbol[:-3] if tw else row["label"] if category == "crypto" else symbol
+        pretty = symbol.rsplit(".", 1)[0] if tw else row["label"] if category == "crypto" else symbol
         name = NAMES_ZH.get(symbol, row["label"])
         title = pretty if pretty == name else f"{pretty} · {name}"
         result.append((symbol, title, "TWD" if tw else "USD", group))

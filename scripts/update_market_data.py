@@ -20,7 +20,7 @@ try:
         save_cached_history,
     )
     from .market_snapshot import write_market_snapshot, write_universe_manifest
-    from .market_universe import DATA_ASSETS
+    from .market_universe import COLLECTION_GROUPS, DATA_ASSETS, collection_group
 except ImportError:  # pragma: no cover - direct script execution
     from crypto_close import UTC_DAILY_SYMBOLS, utc_daily_date
     from equity_close import completed_daily_history
@@ -35,7 +35,7 @@ except ImportError:  # pragma: no cover - direct script execution
         save_cached_history,
     )
     from market_snapshot import write_market_snapshot, write_universe_manifest
-    from market_universe import DATA_ASSETS
+    from market_universe import COLLECTION_GROUPS, DATA_ASSETS, collection_group
 
 
 def refresh_market_history(
@@ -89,13 +89,18 @@ def refresh_market_history(
 def update_market_data(
     cache_dir: Path = HISTORY_DIR,
     full_rebuild: bool = False,
+    group: str = "all",
 ) -> list[tuple[str, int, str]]:
     """Refresh the shared data universe without generating public reports."""
     updated: list[tuple[str, int, str]] = []
     required_failures: list[str] = []
     cache_dir.mkdir(parents=True, exist_ok=True)
 
+    if group not in ("all", *COLLECTION_GROUPS):
+        raise ValueError(f"Unknown collection group: {group}")
     for spec in DATA_ASSETS:
+        if group != "all" and collection_group(spec) != group:
+            continue
         symbol = spec["symbol"]
         try:
             print(f"[update] {spec['label']} ({symbol})")
@@ -127,8 +132,9 @@ def main() -> None:
         action="store_true",
         help="Discard existing history and download full available history",
     )
+    parser.add_argument("--group", choices=("all", *COLLECTION_GROUPS), default="all")
     args = parser.parse_args()
-    update_market_data(full_rebuild=args.full_rebuild)
+    update_market_data(full_rebuild=args.full_rebuild, group=args.group)
     snapshot = write_market_snapshot()
     universe = write_universe_manifest()
     print(f"[publish] snapshot={snapshot}")

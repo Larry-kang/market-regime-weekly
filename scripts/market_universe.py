@@ -115,6 +115,91 @@ DATA_ASSETS.extend(
     for key, label, symbol, category in _TOP50
 )
 
+# Input: published, investable tickers only; no research parameters or holdings.
+_DCA_EXPANSION = [
+    ("tw2345", "智邦", "2345.TW", "tw_equity"),
+    ("tw2382", "廣達", "2382.TW", "tw_equity"),
+    ("tw2383", "台光電", "2383.TW", "tw_equity"),
+    ("tw2412", "中華電", "2412.TW", "tw_equity"),
+    ("tw2474", "可成", "2474.TW", "tw_equity"),
+    ("tw2881", "富邦金", "2881.TW", "tw_equity"),
+    ("tw2882", "國泰金", "2882.TW", "tw_equity"),
+    ("tw2891", "中信金", "2891.TW", "tw_equity"),
+    ("tw3711", "日月光投控", "3711.TW", "tw_equity"),
+    ("tw5871", "中租-KY", "5871.TW", "tw_equity"),
+    ("tw5876", "上海商銀", "5876.TW", "tw_equity"),
+    ("tw6285", "啟碁", "6285.TW", "tw_equity"),
+    ("tw006208", "富邦台50", "006208.TW", "tw_etf"),
+    ("tw00631l", "元大台灣50正2", "00631L.TW", "tw_etf"),
+    ("tw00646", "元大S&P500", "00646.TW", "tw_etf"),
+    ("tw00679b", "元大美債20年", "00679B.TWO", "tw_etf"),
+    ("tw00687b", "國泰20年美債", "00687B.TWO", "tw_etf"),
+    ("tw00757", "統一FANG+", "00757.TW", "tw_etf"),
+    ("tw00909", "國泰數位支付服務", "00909.TW", "tw_etf"),
+    ("tw00915", "凱基優選高股息30", "00915.TW", "tw_etf"),
+    ("tw00919", "群益台灣精選高息", "00919.TW", "tw_etf"),
+    ("tw00929", "復華台灣科技優息", "00929.TW", "tw_etf"),
+    ("tw00937b", "群益ESG投等債20+", "00937B.TWO", "tw_etf"),
+    ("tw00940", "元大台灣價值高息", "00940.TW", "tw_etf"),
+    ("tw00948b", "中信優息投資級債", "00948B.TWO", "tw_etf"),
+    ("ada", "ADA", "ADA-USD", "crypto"),
+    ("adbe", "ADBE", "ADBE", "equity"),
+    ("amat", "AMAT", "AMAT", "equity"),
+    ("anet", "ANET", "ANET", "equity"),
+    ("arm", "ARM", "ARM", "equity"),
+    ("asml_us", "ASML（美國掛牌）", "ASML", "equity"),
+    ("bch", "BCH", "BCH-USD", "crypto"),
+    ("bnb", "BNB", "BNB-USD", "crypto"),
+    ("crm", "CRM", "CRM", "equity"),
+    ("crwd", "CRWD", "CRWD", "equity"),
+    ("doge", "DOGE", "DOGE-USD", "crypto"),
+    ("gld", "SPDR 黃金信託", "GLD", "commodity_etf"),
+    ("ispy", "ISPY", "ISPY", "us_etf"),
+    ("jepi", "JEPI", "JEPI", "us_etf"),
+    ("jepq", "JEPQ", "JEPQ", "us_etf"),
+    ("klac", "KLAC", "KLAC", "equity"),
+    ("link", "LINK", "LINK-USD", "crypto"),
+    ("lrcx", "LRCX", "LRCX", "equity"),
+    ("mags", "MAGS", "MAGS", "us_etf"),
+    ("moat", "MOAT", "MOAT", "us_etf"),
+    ("mrvl", "MRVL", "MRVL", "equity"),
+    ("nflx", "NFLX", "NFLX", "equity"),
+    ("now", "NOW", "NOW", "equity"),
+    ("ntsd", "NTSD", "NTSD", "us_etf"),
+    ("orcl", "ORCL", "ORCL", "equity"),
+    ("pff", "PFF", "PFF", "us_etf"),
+    ("qld", "QLD", "QLD", "us_etf"),
+    ("qyld", "QYLD", "QYLD", "us_etf"),
+    ("schd", "SCHD", "SCHD", "us_etf"),
+    ("shop", "SHOP", "SHOP", "equity"),
+    ("slv", "iShares 白銀信託", "SLV", "commodity_etf"),
+    ("smci", "SMCI", "SMCI", "equity"),
+    ("snow", "SNOW", "SNOW", "equity"),
+    ("sol", "SOL", "SOL-USD", "crypto"),
+    ("tqqq", "TQQQ", "TQQQ", "us_etf"),
+    ("trx", "TRX", "TRX-USD", "crypto"),
+    ("xrp", "XRP", "XRP-USD", "crypto"),
+    ("ymag", "YMAG", "YMAG", "us_etf"),
+]
+DATA_ASSETS.extend(
+    {"key": key, "label": label, "symbol": symbol, "category": category,
+     "required": False, "roles": ["dca", "dca_expansion"]}
+    for key, label, symbol, category in _DCA_EXPANSION
+)
+
+COLLECTION_GROUPS = ("us", "tw", "crypto")
+
+
+def collection_group(spec):
+    """One scheduled refresh per market; US slot also refreshes context series."""
+    symbol = spec["symbol"]
+    if spec.get("category") == "crypto":
+        return "crypto"
+    if symbol == "^TWII" or symbol.endswith((".TW", ".TWO")):
+        return "tw"
+    return "us"
+
+
 # Generic relationships useful across reports. These are descriptive market
 # statistics only; strategy authorization remains in downstream projects.
 RELATIONSHIPS = [
