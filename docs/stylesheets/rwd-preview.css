@@ -2,7 +2,7 @@
 .md-main__inner:has(.rwd-preview) {
   width:100%; max-width:68rem; box-sizing:border-box; padding-inline:clamp(.68rem, 2.8vw, 2rem);
 }
-.md-main__inner:has(.rwd-preview) .md-content { min-width:0; }
+.md-main__inner:has(.rwd-preview) .md-content { min-width:0; max-width:none; width:100%; }
 .md-main__inner:has(.rwd-preview) .md-content__inner { margin-inline:0; }
 .rwd-preview { min-width:0; margin-inline:auto; }
 .md-typeset .rwd-preview-nav {
