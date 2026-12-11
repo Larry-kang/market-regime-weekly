@@ -9,7 +9,7 @@
   display:grid; grid-template-columns:minmax(0,1fr) minmax(0,min(100%,43rem)) minmax(0,1fr);
 }
 .rwd-preview--reading > * { grid-column:2; min-width:0; }
-.rwd-preview--reading > :is(.data-scroll,.daily-table-desktop,.daily-cards,.md-typeset__scrollwrap,.scroll-hint) {
+.rwd-preview--reading > :is(.data-scroll[tabindex],.daily-table-desktop,.daily-cards,.md-typeset__scrollwrap,.scroll-hint) {
   grid-column:1/-1; min-width:0; max-width:100%;
 }
 /* Material applies negative gutters to its nested daily-report table wrapper.
@@ -20,6 +20,15 @@
 .md-typeset .rwd-preview-outline { margin:.55rem 0 1rem; }
 .md-typeset .rwd-preview-outline summary { min-height:44px; align-content:center; }
 .md-typeset .rwd-preview-outline ul { margin-block:.5rem; }
+/* Material floats the edit link, which narrows the entire reading grid
+   beside it. Keep it in the same corner without taking a column from the grid. */
+@media (width > 768px) {
+  .md-content__inner:has(> .rwd-preview--reading) { position:relative; }
+  .md-content__inner:has(> .rwd-preview--reading) > .md-content__button {
+    float:none; position:absolute; inset-block-start:0; inset-inline-end:0; z-index:1;
+  }
+  .rwd-preview--reading > :is(h1,.page-trail):first-child { padding-inline-end:3rem; }
+}
 @media (max-width:768px) {
   .rwd-preview--reading { display:block; }
 }
