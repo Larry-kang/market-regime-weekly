@@ -1,6 +1,7 @@
 """Independent, non-blocking presentation layer for the market observatory."""
 from datetime import datetime, timedelta, timezone
 import os
+import re
 from pathlib import Path
 from runpy import run_path
 from statistics import mean
@@ -176,12 +177,12 @@ def render_table(cols):
 def on_page_content(html, page, config, files):
     src = page.file.src_uri
     target = files.get_file_from_path("observatory.md")
-    if src in {"index.md", "market/btc.md", "market/qqq.md"}:
+    if src in {"market/btc.md", "market/qqq.md"}:
         url = get_relative_url(target.url, page.url)
         link = f'<p class="observatory-entry"><a href="{url}">市場觀察室：比較 BTC／QQQ 的趨勢與情緒 →</a></p>'
-        if src == "index.md":
-            return html.replace('<p class="report-archives">', link + '<p class="report-archives">', 1)
-        return html.replace("</h1>", "</h1>" + link, 1)
+        # Keep the live close date directly below the asset title.
+        return re.sub(r'(<div class="note-card market-basis">.*?</div>)',
+                      lambda match: match[0] + link, html, count=1, flags=re.S)
     if src != "observatory.md":
         return html
     now = datetime.now(timezone.utc)

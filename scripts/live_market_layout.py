@@ -65,17 +65,19 @@ def home(markdown, states):
     prefix, count = re.subn(r'<div class="note-card report-summary">.*\Z', "", markdown, count=1, flags=re.S)
     if not count:
         prefix = markdown.split("## 最新標的狀態", 1)[0]
+    reports = re.search(r'<nav class="report-entries"[^>]*>.*?</nav>.*?<p class="report-archives">.*?</p>', prefix, re.S)
+    archive = reports[0] if reports else ""
+    intro = (prefix[:reports.start()] + prefix[reports.end():]) if reports else prefix
     cards = []
     for key, spec in ASSETS.items():
         snap, day, reason = states[key]
         label = escape(spec["label"])
         stage = f"週期：{escape(snap['stage'])}" if snap is not None else escape(reason)
         detail = f" · 短線：{escape(snap['daily_overlay']['state'])}" if snap is not None else " · 暫不判斷"
-        cards.append(f'''<div class="thread-card thread-connector">
-  <div class="thread-meta"><span class="thread-avatar"></span><span class="thread-badge">{key.upper()}</span><span>{stage}</span></div>
-  <p><a href="market/{key}/">{label}</a>：{basis(day)}{detail}</p>
-</div>''')
-    return prefix.rstrip() + f'''
+        cards.append(f'''<li class="market-status-row">
+  <a href="market/{key}/">{label}</a><span>{stage}{detail}</span><small>{basis(day)}{" UTC" if day and key == "btc" else ""}</small>
+</li>''')
+    return intro.rstrip() + f'''
 
 <div class="note-card report-summary">
   <p><strong>市場摘要</strong> <span class="report-date">依最新完成收盤</span></p>
@@ -85,9 +87,22 @@ def home(markdown, states):
 
 ## 最新標的狀態
 
-<div class="thread-feed">
+<ul class="market-status-list">
 {chr(10).join(cards)}
-</div>
+</ul>
+
+## 市場工具
+
+<nav class="market-tools" aria-label="市場工具">
+  <a href="observatory/">市場觀察室</a>
+  <a href="asset-ranking/">資產規模排行</a>
+  <a href="dca/">DCA 歷史試算</a>
+  <a href="https://lab.larrykang.com/tools/">Larry Lab 工具 ↗</a>
+</nav>
+
+## 市場報告
+
+{archive}
 '''
 
 
@@ -95,10 +110,10 @@ def asset_page(spec, state, fallback):
     snap, day, reason = state
     if snap is None:
         title = next((line for line in fallback.splitlines() if line.startswith("# ")), f"# {spec['label']}")
-        return (f'{title}\n\n<div class="note-card"><p><strong>{escape(reason)}，暫不顯示市場判斷。</strong></p>'
-                f'<p>{basis(day)}。</p></div>\n')
+        return (f'{title}\n\n<div class="note-card market-basis"><p><strong>{basis(day)}。</strong></p>'
+                f'<p>{escape(reason)}，暫不顯示市場判斷。</p></div>\n')
     body = model["render_asset_page"](spec, snap, day.isoformat()).split("---", 2)[2].lstrip()
-    note = (f'<div class="note-card"><p><strong>{basis(day)}</strong>'
+    note = (f'<div class="note-card market-basis"><p><strong>{basis(day)}</strong>'
             f'{" UTC" if spec["key"] == "btc" else ""} · Yahoo Finance 已完成日線。</p>'
             '<p>週期、短線與技術指標均使用截至上方日期的已收盤日線重算；規則判讀不等於買賣指令。</p></div>')
     title, rest = body.split("\n", 1)

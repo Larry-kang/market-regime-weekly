@@ -223,5 +223,5 @@ export function searchAssets(entries, term, selected) {
   const matches = entries
     .filter(({value, label}) => !needle || [value, label].some(text => String(text).toLocaleLowerCase().includes(needle)))
     .map(({value}) => value);
-  return {matches, selected: !matches.length || matches.includes(selected) ? selected : matches[0]};
+  return {matches, selected};
 }

@@ -1,4 +1,5 @@
 """Presentation-only navigation and responsive tables for market reports."""
+from datetime import date
 from html import escape, unescape
 import re
 
@@ -206,27 +207,80 @@ def decorate_phases(html):
     return re.sub(rf"<strong>階段：({_PHASE_NAMES})</strong>", lambda m: "<strong>階段："+phase_chip(m[1])+"</strong>", html)
 
 
+def daily_close_range(html):
+    """Use dated price cells in the saved daily snapshot, not today's cache."""
+    for table in _TABLE.finditer(html):
+        rows = [_cells(row) for row in _ROW.findall(table[0])]
+        if not rows or tuple(rows[0]) not in (_CORE, (*_CORE, "資料日")):
+            continue
+        if len(rows) < 2 or any(len(row) != len(rows[0]) for row in rows[1:]):
+            return None
+        found = [_DATE.search(row[1]) for row in rows[1:]]
+        if not all(found) or not all(iso_day(match[0]) for match in found):
+            return None
+        days = sorted(match[0] for match in found)
+        return days[0], days[-1]
+    return None
+
+
+def iso_day(value):
+    try:
+        raw = str(value)
+        return raw if date.fromisoformat(raw).isoformat() == raw else None
+    except ValueError:
+        return None
+
+
+def report_dateline(group, published, html, metadata=None):
+    def time(day):
+        return f'<time datetime="{day}">{day}</time>'
+    publication = f'<strong>發布日</strong> {time(published)}'
+    if group == "daily":
+        span = daily_close_range(html)
+        unknown = "原日報未完整記錄各標的收盤日"
+    else:
+        metadata = metadata or {}
+        low, high = iso_day(metadata.get("close_from")), iso_day(metadata.get("close_to"))
+        span = (low, high) if low and high and low <= high else None
+        unknown = "原週報未記錄各標的收盤日"
+    if span and span[1] <= published:
+        start, end = span
+        close = time(end) if start == end else f"{time(start)} 至 {time(end)}"
+    else:
+        close = unknown
+    return f'<p class="market-report-dateline"><span>{publication}</span><span><strong>行情截至</strong> {close}</span></p>'
+
+
+def asset_table_captions(html):
+    labels = {"現況摘要": "現況摘要：日線與週線指標", "階段判讀": "市場週期階段對照",
+              "日線觀察": "日線觀察", "週線觀察": "週線觀察"}
+    parts = re.split(r'(<h2\b[^>]*>.*?</h2>)', html, flags=re.S)
+    for idx in range(1, len(parts)-1, 2):
+        heading = unescape(re.sub(r"<[^>]*>", "", parts[idx])).strip(" ¶")
+        if heading in labels:
+            parts[idx+1] = re.sub(r'(<table\b[^>]*>)(?!\s*<caption)',
+                                  lambda match: f'{match[0]}<caption>{labels[heading]}</caption>',
+                                  parts[idx+1], count=1)
+    return "".join(parts)
+
+
 def on_page_content(html, page, config, files):
     source = page.file.src_uri
     dated = _DATE_PAGE.fullmatch(source)
     if dated:
         before, after = report_nav(page, files, *dated.groups())
+        dateline = report_dateline(*dated.groups(), html, getattr(page, "meta", {}))
         html = re.sub(
             r"(<h1\b[^>]*>)(\d{4}-\d{2}-\d{2} )?",
             lambda m: before + m[1] + (f'<time datetime="{date}">{date}</time> ' if m[2] and (date := m[2].strip()) else ""),
             html, count=1,
         ) + after
+        html = html.replace("</h1>", "</h1>" + dateline, 1)
     if source.startswith("market/"):
-        html = re.sub(r"(</h1>)", lambda m: m[1] + asset_nav(page, files), html, count=1)
+        html = re.sub(r'(<div class="note-card market-basis">.*?</div>)',
+                      lambda m: m[1] + asset_nav(page, files), html, count=1, flags=re.S)
+        html = asset_table_captions(html)
     if source == "index.md":
-        tool = files.get_file_from_path("dca.md")
-        cta = link(page, tool, "開啟 DCA 試算 →", ' class="report-tool-link"')
-        html = html.replace('<p class="report-archives">', '<p class="report-archives">' + cta + " ", 1)
-        html = re.sub(
-            r'(<p class="report-archives">.*?</p>)',
-            r'\1<p class="related-tools"><a href="https://lab.larrykang.com/tools/">Larry Lab：探索其他財金試算工具 →</a></p>',
-            html, count=1,
-        )
         html = re.sub(r"(<h1\b)", r'<p class="page-kicker">市場觀察 · 日報與週報</p>\1', html, count=1)
         html += phase_brief(page, files)
     if source == "index.md" or source.startswith("market/"):

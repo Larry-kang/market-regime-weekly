@@ -59,6 +59,7 @@ extra_css:
   - stylesheets/common.css
   - stylesheets/pixel.css
   - stylesheets/observatory.css
+  - stylesheets/market-ux.css
 
 extra_javascript:
   - path: assets/theme.js

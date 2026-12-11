@@ -38,8 +38,8 @@ hide:
     <p class="dca-coverage" id="dca-coverage">正在確認所選標的有資料的月份。</p>
   </fieldset>
   <div class="dca-fields">
-    <div class="dca-asset-field"><span data-first-label>標的 A</span><input type="search" data-filter="assetA" aria-label="搜尋標的 A" placeholder="搜尋代號或名稱"><select name="assetA" aria-label="標的 A">{{ DCA_OPTIONS_A }}</select><small class="dca-search-hint" data-hint role="status" aria-live="polite"></small></div>
-    <div class="dca-asset-field" data-second><span>標的 B</span><input type="search" data-filter="assetB" aria-label="搜尋標的 B" placeholder="搜尋代號或名稱"><select name="assetB" aria-label="標的 B">{{ DCA_OPTIONS_B }}</select><small class="dca-search-hint" data-hint role="status" aria-live="polite"></small></div>
+    <div class="dca-asset-field"><span data-first-label>標的 A</span><input type="search" data-filter="assetA" aria-label="搜尋標的 A" aria-describedby="assetA-search-hint" placeholder="搜尋代號或名稱"><button type="button" class="dca-clear-search" data-clear="assetA" aria-label="清除搜尋標的 A" hidden>清除搜尋</button><label for="dca-assetA" class="dca-selected-label">目前選定</label><select id="dca-assetA" name="assetA" aria-label="目前選定標的 A">{{ DCA_OPTIONS_A }}</select><small id="assetA-search-hint" class="dca-search-hint" data-hint role="status" aria-live="polite"></small></div>
+    <div class="dca-asset-field" data-second><span>標的 B</span><input type="search" data-filter="assetB" aria-label="搜尋標的 B" aria-describedby="assetB-search-hint" placeholder="搜尋代號或名稱"><button type="button" class="dca-clear-search" data-clear="assetB" aria-label="清除搜尋標的 B" hidden>清除搜尋</button><label for="dca-assetB" class="dca-selected-label">目前選定</label><select id="dca-assetB" name="assetB" aria-label="目前選定標的 B">{{ DCA_OPTIONS_B }}</select><small id="assetB-search-hint" class="dca-search-hint" data-hint role="status" aria-live="polite"></small></div>
     <label>比較幣別<select name="currency"><option value="TWD">新台幣（TWD）</option><option value="USD">美元（USD）</option></select></label>
     <label><span data-budget-label>每月預算（TWD）</span><input name="budget" type="number" inputmode="decimal" min="0.05" max="1000000" step="0.01" value="10000" required></label>
   </div>
@@ -60,7 +60,7 @@ hide:
 <noscript><p>試算在瀏覽器執行，請啟用 JavaScript。</p></noscript>
 <section data-results hidden aria-labelledby="dca-results">
   <header class="dca-results-head">
-    <h2 id="dca-results">比較結果</h2>
+    <h2 id="dca-results" tabindex="-1">比較結果</h2>
     <p data-period></p>
     <p data-lump-note hidden></p>
   </header>

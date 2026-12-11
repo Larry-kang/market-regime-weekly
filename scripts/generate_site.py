@@ -909,10 +909,14 @@ def render_weekly_report(snaps: dict[str, dict], report_date: str) -> str:
         )
     asset_cards_text = "\n".join(asset_cards)
 
+    close_days = sorted(str(snap["close_date"]) for snap in snaps.values() if snap.get("close_date"))
+    all_dates = len(close_days) == len(snaps) and bool(close_days)
+    close_meta = (f"close_from: {close_days[0]}\nclose_to: {close_days[-1]}\n" if all_dates else "")
+
     return f"""---
 title: {report_date} 市場週報
 date: {report_date}
----
+{close_meta}---
 
 # {report_date} 市場週報
 
