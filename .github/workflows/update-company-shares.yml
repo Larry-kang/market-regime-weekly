@@ -1,0 +1,38 @@
+name: update-company-shares
+
+on:
+  schedule:
+    # Sunday 10:41 Taipei, away from the market-history collection slots.
+    - cron: '41 2 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-data-update
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Read SEC disclosures
+        run: python scripts/company_shares.py
+      - name: Publish changed snapshot only
+        run: |
+          git add -- data/company-shares.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: refresh SEC company share counts"
+          git pull --rebase origin main
+          git push origin HEAD:main

@@ -21,7 +21,7 @@ function install() {
     empty.hidden = count !== 0;
     total.textContent = missing;
     extra.hidden = !missing;
-    extra.open = !count && !!missing;
+    extra.open = false;
   }
   for (const button of buttons) button.addEventListener("click", () => select(button.dataset.rankFilter));
   filters.hidden = false;

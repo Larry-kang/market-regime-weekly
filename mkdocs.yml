@@ -59,6 +59,8 @@ extra_css:
   - stylesheets/common.css
   - stylesheets/pixel.css
   - stylesheets/observatory.css
+  - stylesheets/market-ux.css
+  - stylesheets/rwd-preview.css
 
 extra_javascript:
   - path: assets/theme.js
@@ -68,6 +70,9 @@ extra_javascript:
   - path: assets/dca-ui.js
     type: module
   - path: assets/asset-ranking.js
+    type: module
+
+  - path: assets/market-header-nav.js
     type: module
 
 markdown_extensions:
@@ -92,6 +97,7 @@ hooks:
   - scripts/live_market_layout.py
   - scripts/dca_universe_layout.py
   - scripts/asset_ranking_layout.py
+  - scripts/rwd_preview_layout.py
 
 plugins:
   - search

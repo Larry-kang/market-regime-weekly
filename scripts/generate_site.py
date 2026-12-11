@@ -16,6 +16,7 @@ import pandas as pd
 import yfinance as yf
 
 completed_crypto_history = run_path(str(Path(__file__).with_name("crypto_close.py")))["completed_crypto_history"]
+company_rank_symbols = frozenset(run_path(str(Path(__file__).with_name("company_shares.py")))["ISSUERS"])
 report_calendar = run_path(str(Path(__file__).with_name("report_calendar.py")))
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -258,13 +259,16 @@ def _download_market_history(
     last_exc: Exception | None = None
     for attempt in range(1, retries + 1):
         try:
-            kwargs = {"interval": "1d", "auto_adjust": False, "actions": False}
+            rank_stock = symbol in company_rank_symbols
+            kwargs = {"interval": "1d", "auto_adjust": False, "actions": rank_stock}
             if start is None:
                 kwargs["period"] = period
             else:
                 kwargs["start"] = start
                 kwargs["end"] = end
             df = yf.Ticker(symbol).history(**kwargs)
+            if rank_stock:
+                df = df.drop(columns=["Dividends", "Capital Gains"], errors="ignore")
             df = _normalize_history(df)
             if df.empty:
                 raise RuntimeError("empty history")
@@ -905,10 +909,14 @@ def render_weekly_report(snaps: dict[str, dict], report_date: str) -> str:
         )
     asset_cards_text = "\n".join(asset_cards)
 
+    close_days = sorted(str(snap["close_date"]) for snap in snaps.values() if snap.get("close_date"))
+    all_dates = len(close_days) == len(snaps) and bool(close_days)
+    close_meta = (f"close_from: {close_days[0]}\nclose_to: {close_days[-1]}\n" if all_dates else "")
+
     return f"""---
 title: {report_date} 市場週報
 date: {report_date}
----
+{close_meta}---
 
 # {report_date} 市場週報
 

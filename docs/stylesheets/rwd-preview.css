@@ -1,0 +1,50 @@
+/* Content pages share the usable space; keep Material's native mobile drawer. */
+.md-main__inner:has(.rwd-preview) {
+  width:100%; max-width:68rem; box-sizing:border-box; padding-inline:clamp(.68rem, 2.8vw, 2rem);
+}
+.md-main__inner:has(.rwd-preview) .md-content { min-width:0; max-width:none; width:100%; }
+.md-main__inner:has(.rwd-preview) .md-content__inner { margin-inline:0; }
+.rwd-preview { min-width:0; margin-inline:auto; }
+.rwd-preview--reading {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,min(100%,43rem)) minmax(0,1fr);
+}
+.rwd-preview--reading > * { grid-column:2; min-width:0; }
+.rwd-preview--reading > :is(.data-scroll,.daily-table-desktop,.daily-cards,.md-typeset__scrollwrap,.scroll-hint) {
+  grid-column:1/-1; min-width:0; max-width:100%;
+}
+/* Material applies negative gutters to its nested daily-report table wrapper.
+   The layout already supplies page gutters, so resetting these avoids a spurious scrollbar. */
+.rwd-preview--reading .md-typeset__scrollwrap { margin-inline:0; }
+.rwd-preview--reading .md-typeset__scrollwrap > .md-typeset__table { padding-inline:0; }
+.md-typeset .rwd-preview--reading :is(h1,h2,h3,h4,h5,h6) { scroll-margin-top:4rem; }
+.md-typeset .rwd-preview-outline { margin:.55rem 0 1rem; }
+.md-typeset .rwd-preview-outline summary { min-height:44px; align-content:center; }
+.md-typeset .rwd-preview-outline ul { margin-block:.5rem; }
+@media (max-width:768px) {
+  .rwd-preview--reading { display:block; }
+}
+
+/* Same sticky row as the brand. Material hands navigation to its existing drawer below 1220px. */
+.market-header-nav { display:none; }
+@media (min-width:76.25em) {
+  .md-header__inner:has(.market-header-nav) { max-width:72rem; }
+  .md-header__inner:has(.market-header-nav) .md-header__title {
+    flex:0 0 auto; margin-inline:.25rem .75rem;
+  }
+  .md-header .md-header__inner:has(.market-header-nav) .md-header__topic:first-child {
+    position:static;
+  }
+  .market-header-nav {
+    display:flex; flex:1 0 auto; align-items:center; justify-content:center; gap:.1rem;
+    margin-inline-end:.35rem; color:inherit;
+  }
+  .market-header-nav a {
+    display:inline-flex; align-items:center; justify-content:center; min-height:44px;
+    color:inherit; padding-inline:.42rem; white-space:nowrap; font-size:.7rem;
+    font-weight:600; text-underline-offset:.27em;
+  }
+  .market-header-nav a:is(:hover,[aria-current]) { text-decoration:underline; }
+  .market-header-nav a[aria-current] {
+    background:rgba(255,255,255,.12); border-radius:var(--th-radius-sm); font-weight:750;
+  }
+}

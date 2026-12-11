@@ -137,12 +137,12 @@ const assets=[
   {value:"QQQ",label:"Invesco QQQ"},
   {value:"QQQI",label:"NEOS Nasdaq-100 High Income QQQI"},
 ];
-test("typing in the asset search moves the selection to the first match so the change is visible",()=>{
+test("typing filters assets without changing the current selection",()=>{
   const found=searchAssets(assets,"QQQ","BTC-USD");
   assert.deepEqual(found.matches,["QQQ","QQQI"]);
-  assert.equal(found.selected,"QQQ");
-  assert.equal(searchAssets(assets," 0050 ","BTC-USD").selected,"0050.TW");
-  assert.equal(searchAssets(assets,"nasdaq","BTC-USD").selected,"QQQI");
+  assert.equal(found.selected,"BTC-USD");
+  assert.equal(searchAssets(assets," 0050 ","BTC-USD").selected,"BTC-USD");
+  assert.equal(searchAssets(assets,"nasdaq","BTC-USD").selected,"BTC-USD");
 });
 test("asset search keeps a selection that already matches, an unmatched term, and an empty term",()=>{
   assert.equal(searchAssets(assets,"QQQ","QQQI").selected,"QQQI");

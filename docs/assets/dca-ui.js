@@ -97,25 +97,40 @@ function install(root) {
   const savedBudget = {TWD:10000, USD:300};
   let budgetCurrency = f.currency.value;
   const entries = [...options].map(([value, option]) => ({value, label: option.textContent}));
-  for (const field of root.querySelectorAll("[data-filter]")) {
-    const select = f[field.dataset.filter], hint = field.closest(".dca-asset-field").querySelector("[data-hint]");
-    let pending = 0, moved = false;
+  const searchFields = [...root.querySelectorAll("[data-filter]")];
+  for (const field of searchFields) {
+    const container = field.closest(".dca-asset-field");
+    const select = f[field.dataset.filter], hint = container.querySelector("[data-hint]");
+    const clear = container.querySelector("[data-clear]");
     field.addEventListener("input", () => {
-      const before = select.value;
-      const {matches, selected} = searchAssets(entries, field.value, before);
+      const {matches, selected} = searchAssets(entries, field.value, select.value);
       const keep = new Set(matches).add(selected);
       const groups = sourceGroups.map(g => g.cloneNode(true));
       for (const group of groups) for (const option of [...group.children]) if (!keep.has(option.value)) option.remove();
       select.replaceChildren(...groups.filter(g=>g.children.length));
       select.value = selected;
       const term = field.value.trim();
-      hint.textContent = !term ? "" : matches.length ? matches.length + " 筆符合" : "找不到符合的標的";
-      // One refresh after typing settles, exactly like picking the option by hand.
-      if (selected !== before) moved = true;
-      if (!moved) return;
-      clearTimeout(pending);
-      pending = setTimeout(() => { moved = false; select.dispatchEvent(new Event("change", {bubbles:true})); }, 300);
+      const unmatched = !!term && !matches.length;
+      if (unmatched) field.setAttribute("aria-invalid", "true");
+      else field.removeAttribute("aria-invalid");
+      clear.hidden = !term;
+      hint.textContent = !term ? "" : unmatched
+        ? "找不到符合的標的。原選擇未變更；請修改或清除搜尋。"
+        : matches.length + " 筆符合。請在下拉選單選擇；搜尋不會變更目前標的。";
     });
+    clear.addEventListener("click", () => {
+      field.value = "";
+      field.dispatchEvent(new Event("input"));
+      field.focus();
+    });
+  }
+  function checkSearch() {
+    const invalid = searchFields.find(field =>
+      field.getAttribute("aria-invalid") === "true" && !field.closest("[hidden]"));
+    if (!invalid) return true;
+    setStatus("搜尋沒有結果。請修改或清除搜尋，再更新比較。", true);
+    invalid.focus();
+    return false;
   }
   for (const shortcut of root.querySelectorAll("[data-pair]")) {
     const [a,b] = shortcut.dataset.pair.split(",");
@@ -128,7 +143,7 @@ function install(root) {
       f.mode.value = "assets";
       f.assetA.value = a;
       f.assetB.value = b;
-      void refresh();
+      void refresh(true);
     });
   }
   let active = "1y", ranges = {}, data = null, revision = 0;
@@ -146,8 +161,8 @@ function install(root) {
     status.dataset.error = String(isError);
     status.dataset.notice = "false";
   }
-  function run() {
-    if (!data || !form.reportValidity()) return;
+  function run(showResult = false) {
+    if (!data || (showResult && !checkSearch()) || !form.reportValidity()) return;
     const {a, b, histories, mode, same, currency, includeDividends} = data;
     const lump = mode === "lump", weekly = mode === "frequency";
     const money = fmt(currency);
@@ -200,12 +215,17 @@ function install(root) {
       results.hidden = false;
       drawChart(root.querySelector("[data-chart]"),root.querySelector("[data-legend]"),simulations,same);
       setStatus("已更新 " + from + " 至 " + to + " 的比較結果。");
+      if (showResult) {
+        const heading = root.querySelector("#dca-results");
+        heading.focus({preventScroll:true});
+        heading.scrollIntoView({block:"start"});
+      }
     } catch (error) {
       results.hidden = true;
       setStatus(error.message, true);
     }
   }
-  async function refresh() {
+  async function refresh(showResult = false) {
     const token = ++revision;
     const mode = f.mode.value, same = mode !== "assets", a = f.assetA.value, b = same ? a : f.assetB.value;
     root.querySelector("[data-second]").hidden = same;
@@ -244,7 +264,7 @@ function install(root) {
       syncButtons();
       coverage.textContent = "可比較 " + from + " 至 " + to + "，只計完整月份" + (foreign ? "及有效匯率資料。" : "。") +
         (buttons.some(button => button.disabled) ? " 灰色按鈕表示資料不足。" : "");
-      run();
+      run(showResult);
     } catch (error) {
       if (token !== revision) return;
       coverage.textContent = "暫無可用區間。";
@@ -281,10 +301,16 @@ function install(root) {
     setStatus("設定已變更，按「更新比較」重新試算。");
     status.dataset.notice = "true";
   });
+  for (const field of searchFields) field.addEventListener("keydown", event => {
+    if (event.key !== "Enter" || event.isComposing) return;
+    event.preventDefault();
+    if (checkSearch()) f[field.dataset.filter].focus();
+  });
   form.addEventListener("submit", event => {
     event.preventDefault();
-    if (data) run();
-    else void refresh();
+    if (!checkSearch()) return;
+    if (data) run(true);
+    else void refresh(true);
   });
   // Native validation is invoked by run(), including after preset clicks.
   form.noValidate = true;
@@ -300,7 +326,7 @@ function installReference(root) {
   const output = root.querySelector("[data-reference-output]");
   const graph = root.querySelector("[data-reference-chart]");
   let revision = 0;
-  async function refresh() {
+  async function refresh(showResult = false) {
     const token = ++revision;
     graph.replaceChildren();
     output.textContent = "載入歷史序列…";
