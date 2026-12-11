@@ -1,9 +1,9 @@
 /* Market-specific layouts; inherit the site's theme and up/down settings. */
-.md-typeset .market-status-list {
+.md-typeset ul.market-status-list:not([hidden]) {
   display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 235px),1fr));
   gap:.25rem .75rem; margin:.3rem 0 .85rem; padding:0; list-style:none;
 }
-.md-typeset .market-status-row {
+.md-typeset ul.market-status-list > li.market-status-row {
   min-width:0; margin:0; padding:.33rem .06rem;
   border-bottom:1px solid var(--report-rule); display:grid;
   grid-template-columns:minmax(0,auto) minmax(0,1fr);
