@@ -25,6 +25,9 @@
   .md-header__inner:has(.market-header-nav) .md-header__title {
     flex:0 0 auto; margin-inline:.25rem .75rem;
   }
+  .md-header .md-header__inner:has(.market-header-nav) .md-header__topic:first-child {
+    position:static;
+  }
   .market-header-nav {
     display:flex; flex:1 0 auto; align-items:center; justify-content:center; gap:.1rem;
     margin-inline-end:.35rem; color:inherit;
