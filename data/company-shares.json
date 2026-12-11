@@ -1,0 +1,134 @@
+{
+  "issuers": {
+    "AAPL": [
+      {
+        "accession": "0000320193-26-000026",
+        "as_of": "2026-10-23",
+        "filed": "2026-11-03",
+        "form": "10-K",
+        "shares": 14532182000,
+        "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.htm"
+      },
+      {
+        "accession": "0000320193-26-000020",
+        "as_of": "2026-07-17",
+        "filed": "2026-07-31",
+        "form": "10-Q",
+        "shares": 14594180000,
+        "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/0000320193-26-000020-index.htm"
+      },
+      {
+        "accession": "0000320193-26-000013",
+        "as_of": "2026-04-17",
+        "filed": "2026-05-01",
+        "form": "10-Q",
+        "shares": 14687356000,
+        "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000013/0000320193-26-000013-index.htm"
+      }
+    ],
+    "AMZN": [
+      {
+        "accession": "0001018724-26-000040",
+        "as_of": "2026-10-21",
+        "filed": "2026-10-30",
+        "form": "10-Q",
+        "shares": 10813138306,
+        "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/0001018724-26-000040-index.htm"
+      },
+      {
+        "accession": "0001018724-26-000026",
+        "as_of": "2026-07-22",
+        "filed": "2026-07-31",
+        "form": "10-Q",
+        "shares": 10786313572,
+        "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000026/0001018724-26-000026-index.htm"
+      },
+      {
+        "accession": "0001018724-26-000014",
+        "as_of": "2026-04-22",
+        "filed": "2026-04-30",
+        "form": "10-Q",
+        "shares": 10757109436,
+        "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000014/0001018724-26-000014-index.htm"
+      }
+    ],
+    "AVGO": [
+      {
+        "accession": "0001730168-26-000080",
+        "as_of": "2026-08-28",
+        "filed": "2026-09-10",
+        "form": "10-Q",
+        "shares": 4773629865,
+        "source": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/0001730168-26-000080-index.htm"
+      },
+      {
+        "accession": "0001730168-26-000054",
+        "as_of": "2026-05-29",
+        "filed": "2026-06-09",
+        "form": "10-Q",
+        "shares": 4757580198,
+        "source": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000054/0001730168-26-000054-index.htm"
+      }
+    ],
+    "MSFT": [
+      {
+        "accession": "0001193125-26-436133",
+        "as_of": "2026-10-22",
+        "filed": "2026-10-28",
+        "form": "10-Q",
+        "shares": 7426194552,
+        "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/0001193125-26-436133-index.htm"
+      },
+      {
+        "accession": "0001193125-26-323660",
+        "as_of": "2026-07-23",
+        "filed": "2026-07-29",
+        "form": "10-K",
+        "shares": 7425545491,
+        "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.htm"
+      },
+      {
+        "accession": "0001193125-26-191507",
+        "as_of": "2026-04-23",
+        "filed": "2026-04-29",
+        "form": "10-Q",
+        "shares": 7428434704,
+        "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312526191507/0001193125-26-191507-index.htm"
+      }
+    ],
+    "NVDA": [
+      {
+        "accession": "0001045810-26-000101",
+        "as_of": "2026-12-07",
+        "filed": "2026-12-09",
+        "form": "10-Q",
+        "shares": 24000000000,
+        "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.htm"
+      },
+      {
+        "accession": "0001045810-26-000075",
+        "as_of": "2026-08-21",
+        "filed": "2026-08-26",
+        "form": "10-Q",
+        "shares": 24100000000,
+        "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/0001045810-26-000075-index.htm"
+      },
+      {
+        "accession": "0001045810-26-000052",
+        "as_of": "2026-05-15",
+        "filed": "2026-05-20",
+        "form": "10-Q",
+        "shares": 24200000000,
+        "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/0001045810-26-000052-index.htm"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "split_verified_through": {
+    "AAPL": "2026-12-10",
+    "AMZN": "2026-12-10",
+    "AVGO": "2026-12-10",
+    "MSFT": "2026-12-10",
+    "NVDA": "2026-12-10"
+  }
+}

@@ -5,7 +5,7 @@ on:
     branches: [main]
   workflow_dispatch:
   workflow_run:
-    workflows: ["generate-weekly", "generate-daily", "update-market-data"]
+    workflows: ["generate-weekly", "generate-daily", "update-market-data", "update-company-shares"]
     types: [completed]
 
 permissions:
