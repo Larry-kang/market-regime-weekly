@@ -72,6 +72,9 @@ extra_javascript:
   - path: assets/asset-ranking.js
     type: module
 
+  - path: assets/market-header-nav.js
+    type: module
+
 markdown_extensions:
   - admonition
   - attr_list

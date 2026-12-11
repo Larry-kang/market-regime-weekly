@@ -1,4 +1,4 @@
-"""Two-page layout pilot; data, reports and other pages are untouched."""
+"""Shared header preview and two sample content layouts; no data changes."""
 from html import escape, unescape
 import re
 
@@ -15,20 +15,27 @@ MAIN_LINKS = (
 
 
 def on_page_markdown(markdown, page, config, files):
+    if hasattr(files, "get_file_from_path"):
+        page.market_header_links = header_links(page, files)
     if page.file.src_uri in PILOT:
         page.meta["hide"] = list(dict.fromkeys([*page.meta.get("hide", []), "navigation", "toc"]))
     return markdown
 
 
-def quick_links(page, files):
+def header_links(page, files):
     links = []
     for source, label in MAIN_LINKS:
         target = files.get_file_from_path(source)
         if target:
             url = escape(get_relative_url(target.url, page.url), quote=True)
-            current = ' aria-current="page"' if source == page.file.src_uri else ""
-            links.append(f'<a href="{url}"{current}>{label}</a>')
-    return '<nav class="rwd-preview-nav" aria-label="市場觀測站快速導覽">' + "".join(links) + "</nav>"
+            is_weekly = source == "weekly/index.md"
+            active = source == page.file.src_uri or (is_weekly and page.file.src_uri.startswith("weekly/"))
+            current = ' aria-current="location"' if active and is_weekly and source != page.file.src_uri else (
+                ' aria-current="page"' if active else ""
+            )
+            section = ' data-nav-section="weekly"' if is_weekly else ""
+            links.append(f'<a href="{url}"{current}{section}>{label}</a>')
+    return '<div class="market-header-nav" role="group" aria-label="主要導覽">' + "".join(links) + "</div>"
 
 
 def section_outline(page):
@@ -56,7 +63,7 @@ def section_outline(page):
             f'<nav aria-label="本頁目錄"><ul>{links}</ul></nav></details>')
 
 
-def apply_layout(html, page, nav):
+def apply_layout(html, page):
     variant = PILOT.get(page.file.src_uri)
     if not variant:
         return html
@@ -67,10 +74,17 @@ def apply_layout(html, page, nav):
             html = date_line.sub(lambda m: m[0] + outline, html, count=1)
         else:
             html = html.replace("</h1>", "</h1>" + outline, 1)
-    return f'<div class="rwd-preview rwd-preview--{variant}">{nav}{html}</div>'
+    return f'<div class="rwd-preview rwd-preview--{variant}">{html}</div>'
 
 
 def on_page_content(html, page, config, files):
     if page.file.src_uri not in PILOT:
         return html
-    return apply_layout(html, page, quick_links(page, files))
+    return apply_layout(html, page)
+
+
+def on_page_context(context, page, config, nav):
+    # The MkDocs template exposes the build's files via the page-markdown hook.
+    if hasattr(page, "market_header_links"):
+        context["market_header_links"] = page.market_header_links
+    return context

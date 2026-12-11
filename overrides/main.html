@@ -17,3 +17,14 @@
 })();
 </script>
 {% endblock %}
+
+{% block header %}
+  {# Preserve Material's drawer, palette and search in their existing order. #}
+  {% set native_header %}{{ super() }}{% endset %}
+  {% set palette = '<form class="md-header__option" data-md-component="palette">' %}
+  {% if market_header_links %}
+    {{ native_header | replace(palette, market_header_links ~ palette, 1) }}
+  {% else %}
+    {{ native_header }}
+  {% endif %}
+{% endblock %}
