@@ -12,6 +12,7 @@ MAIN_LINKS = (
     ("asset-ranking.md", "資產規模排行"),
     ("weekly/index.md", "市場週報"),
 )
+MAIN_ENTRY_PAGES = frozenset(source for source, _ in MAIN_LINKS)
 
 
 def on_page_markdown(markdown, page, config, files):
@@ -63,8 +64,10 @@ def section_outline(page, html):
 
 
 def apply_layout(html, page):
-    variant = "reading" if page.file.src_uri.startswith(READING_SECTIONS) else "wide"
-    if variant == "reading":
+    source = page.file.src_uri
+    has_report_outline = source.startswith(READING_SECTIONS)
+    variant = "reading" if has_report_outline and source not in MAIN_ENTRY_PAGES else "wide"
+    if has_report_outline:
         outline = section_outline(page, html)
         date_line = re.compile(r'(<p class="market-report-dateline">.*?</p>)', re.S)
         if date_line.search(html):

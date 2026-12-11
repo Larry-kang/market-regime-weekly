@@ -16,7 +16,10 @@
    The layout already supplies page gutters, so resetting these avoids a spurious scrollbar. */
 .rwd-preview--reading .md-typeset__scrollwrap { margin-inline:0; }
 .rwd-preview--reading .md-typeset__scrollwrap > .md-typeset__table { padding-inline:0; }
-.md-typeset .rwd-preview--reading :is(h1,h2,h3,h4,h5,h6) { scroll-margin-top:4rem; }
+.md-typeset .rwd-preview--reading :is(h1,h2,h3,h4,h5,h6),
+.md-typeset .rwd-preview--wide:has(> .rwd-preview-outline) > :is(h1,h2,h3,h4,h5,h6) {
+  scroll-margin-top:4rem;
+}
 .md-typeset .rwd-preview-outline { margin:.55rem 0 1rem; }
 .md-typeset .rwd-preview-outline summary { min-height:44px; align-content:center; }
 .md-typeset .rwd-preview-outline ul { margin-block:.5rem; }

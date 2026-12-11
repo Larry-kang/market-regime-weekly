@@ -17,7 +17,7 @@ class PreviewLayoutTests(unittest.TestCase):
         layouts = {
             "index.md": "wide", "dca.md": "wide", "observatory.md": "wide",
             "asset-ranking.md": "wide", "daily/index.md": "reading",
-            "weekly/index.md": "reading", "daily/2028-01-04.md": "reading",
+            "weekly/index.md": "wide", "daily/2028-01-04.md": "reading",
             "weekly/2028-01-03.md": "reading", "market/btc.md": "reading",
         }
         for path, variant in layouts.items():
@@ -26,6 +26,13 @@ class PreviewLayoutTests(unittest.TestCase):
                 self.assertEqual(on_page_markdown("body", obj, {}, []), "body")
                 self.assertEqual(set(obj.meta["hide"]), {"navigation", "toc", "footer"})
                 self.assertIn(f"rwd-preview--{variant}", apply_layout("<h1>內容</h1>", obj))
+
+    def test_weekly_index_keeps_an_outline_in_the_wide_layout(self):
+        obj = page("weekly/index.md", ("最新一則", "本週結論", "歷史歸檔"))
+        html = apply_layout("<h1>最新週報</h1><table></table>", obj)
+        self.assertIn('rwd-preview--wide', html)
+        self.assertLess(html.index("本頁目錄"), html.index("<table>"))
+        self.assertIn('href="#part-2"', html)
 
     def test_reading_outline_preserves_nested_anchors_without_self_link(self):
         obj = page("market/btc.md")
