@@ -1,10 +1,10 @@
-"""Shared header preview and two sample content layouts; no data changes."""
+"""Shared responsive layout for all market site content; no data changes."""
 from html import escape, unescape
 import re
 
 from mkdocs.utils import get_relative_url
 
-PILOT = {"asset-ranking.md": "wide", "weekly/2026-12-07.md": "reading"}
+READING_SECTIONS = ("daily/", "weekly/", "market/")
 MAIN_LINKS = (
     ("index.md", "首頁"),
     ("dca.md", "DCA 歷史試算"),
@@ -17,8 +17,7 @@ MAIN_LINKS = (
 def on_page_markdown(markdown, page, config, files):
     if hasattr(files, "get_file_from_path"):
         page.market_header_links = header_links(page, files)
-    if page.file.src_uri in PILOT:
-        page.meta["hide"] = list(dict.fromkeys([*page.meta.get("hide", []), "navigation", "toc"]))
+    page.meta["hide"] = list(dict.fromkeys([*page.meta.get("hide", []), "navigation", "toc"]))
     return markdown
 
 
@@ -38,37 +37,35 @@ def header_links(page, files):
     return '<div class="market-header-nav" role="group" aria-label="主要導覽">' + "".join(links) + "</div>"
 
 
-def section_outline(page):
-    anchors = []
-    def visit(item):
-        if item.children:
-            for child in item.children:
-                visit(child)
-        elif item.url.startswith("#"):
-            anchors.append(item)
-    for item in page.toc.items:
-        # MkDocs often nests article sections under the H1; retain each immediate
-        # subsection (including those that have subheadings of their own).
-        if item.children:
-            anchors.extend(child for child in item.children if child.url.startswith("#"))
-        else:
-            visit(item)
-    if not anchors:
+def section_outline(page, html):
+    heading = re.search(r'<h1\b[^>]*\bid="([^"]+)"', html)
+    title_href = "#" + unescape(heading[1]) if heading else None
+
+    def section_links(items):
+        links = []
+        for item in items:
+            children = section_links(item.children)
+            # Promote children of the page title; never drop nested subheadings
+            # or create a second copy of the original heading anchor.
+            if item.url == title_href or not item.url.startswith("#"):
+                links.append(children)
+                continue
+            href, title = escape(item.url, quote=True), escape(unescape(item.title))
+            nested = f"<ul>{children}</ul>" if children else ""
+            links.append(f'<li><a href="{href}">{title}</a>{nested}</li>')
+        return "".join(links)
+
+    links = section_links(page.toc.items)
+    if not links:
         return ""
-    links = "".join(
-        f'<li><a href="{escape(item.url, quote=True)}">{escape(unescape(item.title))}</a></li>'
-        for item in anchors
-    )
     return ('<details class="rwd-preview-outline"><summary>本頁目錄</summary>'
             f'<nav aria-label="本頁目錄"><ul>{links}</ul></nav></details>')
 
 
 def apply_layout(html, page):
-    variant = PILOT.get(page.file.src_uri)
-    if not variant:
-        return html
+    variant = "reading" if page.file.src_uri.startswith(READING_SECTIONS) else "wide"
     if variant == "reading":
-        outline = section_outline(page)
+        outline = section_outline(page, html)
         date_line = re.compile(r'(<p class="market-report-dateline">.*?</p>)', re.S)
         if date_line.search(html):
             html = date_line.sub(lambda m: m[0] + outline, html, count=1)
@@ -78,8 +75,6 @@ def apply_layout(html, page):
 
 
 def on_page_content(html, page, config, files):
-    if page.file.src_uri not in PILOT:
-        return html
     return apply_layout(html, page)
 
 
