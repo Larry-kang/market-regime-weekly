@@ -60,6 +60,7 @@ extra_css:
   - stylesheets/pixel.css
   - stylesheets/observatory.css
   - stylesheets/market-ux.css
+  - stylesheets/rwd-preview.css
 
 extra_javascript:
   - path: assets/theme.js
@@ -93,6 +94,7 @@ hooks:
   - scripts/live_market_layout.py
   - scripts/dca_universe_layout.py
   - scripts/asset_ranking_layout.py
+  - scripts/rwd_preview_layout.py
 
 plugins:
   - search
