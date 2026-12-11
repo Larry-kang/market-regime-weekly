@@ -54,5 +54,20 @@ class MarketDataUpdaterTests(unittest.TestCase):
                 update_market_data(cache_dir=Path(temp_dir))
 
 
+    @patch("scripts.update_market_data.DATA_ASSETS", [
+        {"label": "TW", "symbol": "00679B.TWO", "category": "tw_etf", "required": True},
+        {"label": "US", "symbol": "GLD", "category": "commodity_etf", "required": False},
+        {"label": "Coin", "symbol": "SOL-USD", "category": "crypto", "required": False},
+    ])
+    @patch("scripts.update_market_data.refresh_market_history")
+    def test_scoped_collection_never_requests_other_markets(self, refresh_history):
+        refresh_history.return_value = pd.DataFrame({"Close": [1.0]}, index=pd.to_datetime(["2025-01-03"]))
+        with tempfile.TemporaryDirectory() as temp_dir:
+            cache_dir = Path(temp_dir)
+            summary = update_market_data(cache_dir=cache_dir, group="tw")
+        self.assertEqual(summary, [("00679B.TWO", 1, "2025-01-03")])
+        refresh_history.assert_called_once_with("00679B.TWO", cache_dir=cache_dir, full_rebuild=False)
+
+
 if __name__ == "__main__":
     unittest.main()

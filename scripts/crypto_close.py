@@ -1,7 +1,15 @@
-"""Yahoo BTC/ETH daily bars use UTC dates; never treat today's bar as a close."""
+"""Yahoo crypto daily bars use UTC dates; never treat today's bar as a close."""
 from datetime import datetime, timezone
 
-UTC_DAILY_SYMBOLS = frozenset({"BTC-USD", "ETH-USD"})
+try:
+    from .market_universe import DATA_ASSETS
+except ImportError:  # standalone script and MkDocs hook
+    from pathlib import Path
+    from runpy import run_path
+
+    DATA_ASSETS = run_path(str(Path(__file__).with_name("market_universe.py")))["DATA_ASSETS"]
+
+UTC_DAILY_SYMBOLS = frozenset(row["symbol"] for row in DATA_ASSETS if row["category"] == "crypto")
 
 
 def utc_daily_date(as_of):

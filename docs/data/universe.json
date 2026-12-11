@@ -883,6 +883,699 @@
       "roles": [
         "size_watchlist"
       ]
+    },
+    {
+      "key": "tw2345",
+      "label": "智邦",
+      "symbol": "2345.TW",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "tw2382",
+      "label": "廣達",
+      "symbol": "2382.TW",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "tw2383",
+      "label": "台光電",
+      "symbol": "2383.TW",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "tw2412",
+      "label": "中華電",
+      "symbol": "2412.TW",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "tw2474",
+      "label": "可成",
+      "symbol": "2474.TW",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "tw2881",
+      "label": "富邦金",
+      "symbol": "2881.TW",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "tw2882",
+      "label": "國泰金",
+      "symbol": "2882.TW",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "tw2891",
+      "label": "中信金",
+      "symbol": "2891.TW",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "tw3711",
+      "label": "日月光投控",
+      "symbol": "3711.TW",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "tw5871",
+      "label": "中租-KY",
+      "symbol": "5871.TW",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "tw5876",
+      "label": "上海商銀",
+      "symbol": "5876.TW",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "tw6285",
+      "label": "啟碁",
+      "symbol": "6285.TW",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "tw006208",
+      "label": "富邦台50",
+      "symbol": "006208.TW",
+      "category": "tw_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "tw00631l",
+      "label": "元大台灣50正2",
+      "symbol": "00631L.TW",
+      "category": "tw_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "tw00646",
+      "label": "元大S&P500",
+      "symbol": "00646.TW",
+      "category": "tw_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "tw00679b",
+      "label": "元大美債20年",
+      "symbol": "00679B.TWO",
+      "category": "tw_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "tw00687b",
+      "label": "國泰20年美債",
+      "symbol": "00687B.TWO",
+      "category": "tw_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "tw00757",
+      "label": "統一FANG+",
+      "symbol": "00757.TW",
+      "category": "tw_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "tw00909",
+      "label": "國泰數位支付服務",
+      "symbol": "00909.TW",
+      "category": "tw_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "tw00915",
+      "label": "凱基優選高股息30",
+      "symbol": "00915.TW",
+      "category": "tw_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "tw00919",
+      "label": "群益台灣精選高息",
+      "symbol": "00919.TW",
+      "category": "tw_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "tw00929",
+      "label": "復華台灣科技優息",
+      "symbol": "00929.TW",
+      "category": "tw_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "tw00937b",
+      "label": "群益ESG投等債20+",
+      "symbol": "00937B.TWO",
+      "category": "tw_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "tw00940",
+      "label": "元大台灣價值高息",
+      "symbol": "00940.TW",
+      "category": "tw_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "tw00948b",
+      "label": "中信優息投資級債",
+      "symbol": "00948B.TWO",
+      "category": "tw_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "ada",
+      "label": "ADA",
+      "symbol": "ADA-USD",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "adbe",
+      "label": "ADBE",
+      "symbol": "ADBE",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "amat",
+      "label": "AMAT",
+      "symbol": "AMAT",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "anet",
+      "label": "ANET",
+      "symbol": "ANET",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "arm",
+      "label": "ARM",
+      "symbol": "ARM",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "asml_us",
+      "label": "ASML（美國掛牌）",
+      "symbol": "ASML",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "bch",
+      "label": "BCH",
+      "symbol": "BCH-USD",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "bnb",
+      "label": "BNB",
+      "symbol": "BNB-USD",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "crm",
+      "label": "CRM",
+      "symbol": "CRM",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "crwd",
+      "label": "CRWD",
+      "symbol": "CRWD",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "doge",
+      "label": "DOGE",
+      "symbol": "DOGE-USD",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "gld",
+      "label": "SPDR 黃金信託",
+      "symbol": "GLD",
+      "category": "commodity_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "ispy",
+      "label": "ISPY",
+      "symbol": "ISPY",
+      "category": "us_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "jepi",
+      "label": "JEPI",
+      "symbol": "JEPI",
+      "category": "us_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "jepq",
+      "label": "JEPQ",
+      "symbol": "JEPQ",
+      "category": "us_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "klac",
+      "label": "KLAC",
+      "symbol": "KLAC",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "link",
+      "label": "LINK",
+      "symbol": "LINK-USD",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "lrcx",
+      "label": "LRCX",
+      "symbol": "LRCX",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "mags",
+      "label": "MAGS",
+      "symbol": "MAGS",
+      "category": "us_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "moat",
+      "label": "MOAT",
+      "symbol": "MOAT",
+      "category": "us_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "mrvl",
+      "label": "MRVL",
+      "symbol": "MRVL",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "nflx",
+      "label": "NFLX",
+      "symbol": "NFLX",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "now",
+      "label": "NOW",
+      "symbol": "NOW",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "ntsd",
+      "label": "NTSD",
+      "symbol": "NTSD",
+      "category": "us_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "orcl",
+      "label": "ORCL",
+      "symbol": "ORCL",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "pff",
+      "label": "PFF",
+      "symbol": "PFF",
+      "category": "us_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "qld",
+      "label": "QLD",
+      "symbol": "QLD",
+      "category": "us_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "qyld",
+      "label": "QYLD",
+      "symbol": "QYLD",
+      "category": "us_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "schd",
+      "label": "SCHD",
+      "symbol": "SCHD",
+      "category": "us_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "shop",
+      "label": "SHOP",
+      "symbol": "SHOP",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "slv",
+      "label": "iShares 白銀信託",
+      "symbol": "SLV",
+      "category": "commodity_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "smci",
+      "label": "SMCI",
+      "symbol": "SMCI",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "snow",
+      "label": "SNOW",
+      "symbol": "SNOW",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "sol",
+      "label": "SOL",
+      "symbol": "SOL-USD",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "tqqq",
+      "label": "TQQQ",
+      "symbol": "TQQQ",
+      "category": "us_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "trx",
+      "label": "TRX",
+      "symbol": "TRX-USD",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "xrp",
+      "label": "XRP",
+      "symbol": "XRP-USD",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "ymag",
+      "label": "YMAG",
+      "symbol": "YMAG",
+      "category": "us_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
     }
   ],
   "relationships": [

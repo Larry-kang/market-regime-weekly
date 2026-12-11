@@ -14,6 +14,16 @@ on:
         required: false
         default: false
         type: boolean
+      group:
+        description: 'Market group (all also runs the original rescue/manual flow)'
+        required: false
+        default: all
+        type: choice
+        options:
+          - all
+          - us
+          - tw
+          - crypto
 
 permissions:
   contents: write
@@ -57,21 +67,30 @@ jobs:
       - name: Update shared market data
         env:
           FULL_REBUILD: ${{ inputs.full_rebuild || 'false' }}
+          MANUAL_GROUP: ${{ inputs.group || 'all' }}
+          SCHEDULE: ${{ github.event.schedule }}
         run: |
-          if [ "$FULL_REBUILD" = "true" ]; then
-            python scripts/update_market_data.py --full-rebuild
-          else
-            python scripts/update_market_data.py
+          group="$MANUAL_GROUP"
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            case "$SCHEDULE" in
+              '17 23 * * 1-5') group=us ;;
+              '53 5 * * 1-5') group=tw ;;
+              '27 0 * * *') group=crypto ;;
+              *) echo "Unknown market cron: $SCHEDULE" >&2; exit 1 ;;
+            esac
           fi
+          set -- --group "$group"
+          if [ "$FULL_REBUILD" = true ]; then set -- "$@" --full-rebuild; fi
+          python scripts/update_market_data.py "$@"
 
       - name: Commit updated market data
         run: |
-          if git diff --quiet -- data/market_history docs/data; then
+          git add -- data/market_history docs/data
+          if git diff --cached --quiet; then
             echo "No market data changes"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/market_history docs/data
           git commit -m "chore: update shared market data"
           git push

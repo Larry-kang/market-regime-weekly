@@ -9,7 +9,7 @@
 | `/` | 市場摘要、8 個核心標的的週期／短線與各自的完成收盤日、日週報入口、兩份已發布週報比較 |
 | `/market/{btc,taiex,sp500,qqq,gold,us10y,dxy,vix}/` | 同批完成收盤行情重算的階段、短線、均線、RSI、MACD；資料不足或過舊不顯示新判斷 |
 | `/observatory/` | BTC／QQQ 的短中長期描述與風險背景；BTC 情緒用 Alternative.me、QQQ 另顯示 VIX，不是美股恐懼貪婪指數 |
-| `/dca/` | 不同標的、每月 vs 每週、單筆 vs 每月定投（附滾動起點）；36 個可試算標的、9 條獨立參考序列；新台幣／美元、快速區間及自訂、含息切換（預設開啟） |
+| `/dca/` | 不同標的、每月 vs 每週、單筆 vs 每月定投（附滾動起點）；可試算標的由有效資料檔產生，另有 9 條獨立參考序列；新台幣／美元、快速區間及自訂、含息切換（預設開啟） |
 | `/asset-ranking/`、`/data/asset-size.json` | 觀察名單美元規模排行及同批機器可讀快照；按公司、ETF、加密、貴金屬切換；有合格規模才排名，並非全球榜 |
 | `/daily/`、`/weekly/` 與日期子頁 | 保留當期產出時的日報／週報，不由最新行情覆寫既有歸檔 |
 | `/data/universe.json`、`/data/latest.json` | 供下游重用的標的契約、價格與指標快照；以穩定 key 存取，日期勿視為即時 |
@@ -31,19 +31,22 @@ Material for MkDocs 每個頁面共用主題與導覽。主題預設跟隨作業
 | 觀察室 | `scripts/observatory.py`、`observatory_layout.py` | 共用收盤截點，情緒資料在 Pages 建置時可選抓取，失敗仍能發布其他內容 |
 | 試算 | `scripts/dca_universe_layout.py`、`docs/assets/dca-core.js`、`dca-ui.js` | 動態選項、資料封裝、瀏覽器內計算與繪圖；參考圖不當成可交易標的 |
 
-本次擴充後，manifest 與已保存日線支援 **84 條序列**（其中 39 檔來自[前 50 名觀察池](asset-ranking-top50.md)）。非 TWD/USD 的跨市場個股目前只追蹤本幣日線，不允許用錯誤幣別進入 DCA。公開核心市場頁維持 8 個。週期與短線皆是描述性規則，不是經驗證的買入／賣出訊號。[#10](https://github.com/Larry-kang/market-regime-weekly/pull/10) 僅研究草稿。
+標的清單由 84 增至 147 條（含 63 條試算擴充）；實際有有效快取的項目才會顯示於 DCA，下游以各系列資料日期為準。非 TWD/USD 的跨市場個股目前只追蹤本幣日線，不允許用錯誤幣別進入 DCA。公開核心市場頁維持 8 個。週期與短線皆是描述性規則，不是經驗證的買入／賣出訊號。[#10](https://github.com/Larry-kang/market-regime-weekly/pull/10) 僅研究草稿。
 
 ## 例行更新
 
 | 台灣時間 | Workflow | 更新 |
 | --- | --- | --- |
-| 每日 08:27 / 08:43、平日 13:53 / 14:07 | `update-market-data.yml` | 更新資料層；BTC、ETH 只保存截至前一日 UTC 的收盤日線，必要來源失敗時不發布新快照 |
+| 週二至週六 07:17 | `update-market-data.yml` | 美股及背景序列；GLD／SLV 依美股收盤，不取代原本的期貨參考線 |
+| 每日 08:27 | `update-market-data.yml` | 加密；所有幣只保存已完成的 UTC 日線 |
+| 平日 13:53 | `update-market-data.yml` | 台股與上櫃 ETF（.TW／.TWO）依台灣交易日與台幣計價 |
 | 上述 data refresh 成功後；平日 14:10 備援 | `generate-daily.yml` | 用 cache 產生所涵蓋台北交易日的日報；核心標的落後超過 1 個交易日則失敗 |
 | 週一 09:05 | `generate-weekly.yml` | 用 cache 產生週報 |
 | main push、成功的上述工作之後或手動 | `deploy.yml` | checkout main → MkDocs strict build → Pages；不保證與排程同分鐘上線 |
 | PR 或手動 | `ci.yml` | Python、Node、strict build、連結／錨點檢查 |
 
-日線依市場區分完成時間；BTC 是 UTC 日線，台灣 08:00 完成前一日。首頁與行情日期可以先前進，史料日期不會因此重寫。勿拿盤中 bar、休市日或缺值補做最新判斷。GitHub repo 公開但 Pages 由 main 部署；核對時 main 尚未設保護，不能假設所有更新都經 PR gate。規則若調整須保留採集存檔。
+三個時段共用同一個序列化 workflow，每次只查相應分組，但以所有舊有及新快取重新產生同一份快照。手動可選組別；既有限期備援仍可做全組增量刷新、有效期不變。新增標的為選配，單一來源暫時失敗時保留最近有效快取，不封鎖其他系列；必須看各標的的最後報價日期，不把 workflow 成功當成全部準時。
+日線依市場區分完成時間；加密 UTC 日線在台灣 08:00 完成前一日。首頁與行情日期可以先前進，史料日期不會因此重寫。勿拿盤中 bar、休市日或缺值補做最新判斷。GitHub repo 公開但 Pages 由 main 部署；核對時 main 尚未設保護，不能假設所有更新都經 PR gate。規則若調整須保留採集存檔。
 
 ## 本次核對發現
 
