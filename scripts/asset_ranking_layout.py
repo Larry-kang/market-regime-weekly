@@ -246,29 +246,16 @@ def ranking(data):
     if omitted:
         names = "、".join(WATCH[key] for key in omitted)
         chunks.append(f'<p class="rank-warning">暫無最新規模：{escape(names)}。</p>')
-    chunks.append('<p data-rank-empty' + (' hidden' if rows else '') + '>此分類暫無已驗證的規模資料。已追蹤行情請見下方。</p>')
+    chunks.append('<p data-rank-empty' + (' hidden' if rows else '') + '>目前沒有可排名的規模資料。</p>')
     chunks.append('<ol class="rank-list" aria-label="有可核實規模的標的">')
     for i, row in enumerate(rows, 1):
         kind = row["kind"]
-        if kind == "stock":
-            note = f'股數資料日 {row["shares_date"]}'
-            if row.get("fx_date"):
-                note += f' · 匯率 {row["fx_date"]}'
-            if row.get("filed"):
-                note += f' · 申報日 {row["filed"]}'
-            if row.get("source"):
-                note += f' · <a href="{escape(row["source"], quote=True)}">發行商財報</a>估算'
-        elif kind == "etf":
-            note = f'<a href="{escape(row["source"], quote=True)}">發行商公布的基金資產規模</a>，不是成交價乘上股數'
-        else:
-            note = "Coin Metrics 流通市值 UTC"
         label = escape(row["label"])
         chunks.append(f'<li data-rank-kind="{kind}"><span class="rank-number">{i}</span>'
                       f'<div class="rank-ident">{icon(row)}<div><strong>{label}</strong>'
                       f'<small>{escape(row["symbol"])} · {KINDS[kind]}</small></div></div>'
                       f'<div class="rank-value"><strong>{size(row["size_usd"])}</strong>'
-                      f'<small>{MEASURES[kind]} · <time datetime="{row["value_date"]}">{row["value_date"]}</time></small></div>'
-                      f'<details><summary>資料口徑</summary><p>{note}</p></details></li>')
+                      f'<small>{MEASURES[kind]} · <time datetime="{row["value_date"]}">{row["value_date"]}</time></small></div></li>')
     chunks.append('</ol>')
     chunks.append(f'<details class="rank-pending" data-rank-pending><summary>已列入觀察，規模待補 <span data-pending-number>{len(pending)}</span></summary>'
                   '<p>以下不是規模名次。日線用原市場幣別；ETF 與貴金屬須另外驗證規模資料。</p><ul>')
@@ -280,7 +267,29 @@ def ranking(data):
     return "".join(chunks)
 
 
+def ranking_sources(data):
+    items = []
+    for row in data["rows"]:
+        facts = []
+        for key, label in (("shares_date", "股數基準日"), ("filed", "申報日"), ("fx_date", "匯率日期")):
+            if row.get(key):
+                day = escape(str(row[key]))
+                facts.append(f'{label} <time datetime="{day}">{day}</time>')
+        if row.get("source"):
+            url = escape(row["source"], quote=True)
+            link = "發行商財報" if row["kind"] == "stock" else "基金發行商"
+            facts.append(f'<a href="{url}">{link}</a>')
+        if facts:
+            symbol = escape(row["symbol"])
+            items.append(f'<li><strong>{symbol}</strong>：{" · ".join(facts)}</li>')
+    if not items:
+        return ""
+    return ('<details class="rank-sources"><summary>查看股數日期與原始來源</summary>'
+            '<ul>' + "".join(items) + '</ul></details>')
+
+
 def on_page_content(html, page, config, files):
     if page.file.src_uri == "asset-ranking.md":
-        return html.replace("<p>{{ asset-ranking }}</p>", ranking(snapshot))
+        return (html.replace("<p>{{ asset-ranking }}</p>", ranking(snapshot))
+                .replace("<p>{{ asset-ranking-sources }}</p>", ranking_sources(snapshot)))
     return html
