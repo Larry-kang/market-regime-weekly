@@ -3,14 +3,14 @@
 台股、美股與加密市場的每日數據
 
 <nav class="report-entries" aria-label="最新報告">
-  <a class="report-entry" href="daily/2026-12-10/"><strong>讀最新日報</strong><span>2026-12-10 市場日報</span></a>
+  <a class="report-entry" href="daily/2026-12-11/"><strong>讀最新日報</strong><span>2026-12-11 市場日報</span></a>
   <a class="report-entry" href="weekly/2026-12-07/"><strong>讀最新週報</strong><span>2026-12-07 市場週報</span></a>
 </nav>
 
 <p class="report-archives"><a href="daily/">日報歷史索引</a> <a href="weekly/">週報歷史索引</a></p>
 
 <div class="note-card report-summary">
-  <p><strong>市場摘要</strong> <span class="report-date">更新：2026-12-10</span></p>
+  <p><strong>市場摘要</strong> <span class="report-date">更新：2026-12-11</span></p>
   <p>市場結構正在分化，核心資產可續投，但單筆追價的容錯率已經下降。</p>
   
 </div>
@@ -30,8 +30,8 @@
     <p><a href="market/sp500/">S&P 500</a>：核心可續投</p>
   </div>
   <div class="thread-card thread-connector">
-    <div class="thread-meta"><span class="thread-avatar"></span><span class="thread-badge">QQQ</span><span>週期：過熱</span></div>
-    <p><a href="market/qqq/">QQQ</a>：避免追價</p>
+    <div class="thread-meta"><span class="thread-avatar"></span><span class="thread-badge">QQQ</span><span>週期：復甦</span></div>
+    <p><a href="market/qqq/">QQQ</a>：回檔後分批</p>
   </div>
   <div class="thread-card thread-connector">
     <div class="thread-meta"><span class="thread-avatar"></span><span class="thread-badge">GOLD</span><span>週期：復甦</span></div>
@@ -46,7 +46,7 @@
     <p><a href="market/dxy/">DXY</a>：若美元回落可提高風險偏好</p>
   </div>
   <div class="thread-card thread-connector">
-    <div class="thread-meta"><span class="thread-avatar"></span><span class="thread-badge">VIX</span><span>週期：復甦</span></div>
-    <p><a href="market/vix/">VIX</a>：若回升可提高風控</p>
+    <div class="thread-meta"><span class="thread-avatar"></span><span class="thread-badge">VIX</span><span>週期：過熱</span></div>
+    <p><a href="market/vix/">VIX</a>：若波動升溫，降低追價</p>
   </div>
 </div>
