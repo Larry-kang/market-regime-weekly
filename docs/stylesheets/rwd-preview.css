@@ -5,23 +5,26 @@
 .md-main__inner:has(.rwd-preview) .md-content { min-width:0; max-width:none; width:100%; }
 .md-main__inner:has(.rwd-preview) .md-content__inner { margin-inline:0; }
 .rwd-preview { min-width:0; margin-inline:auto; }
-.rwd-preview--reading {
-  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,min(100%,43rem)) minmax(0,1fr);
-}
-.rwd-preview--reading > * { grid-column:2; min-width:0; }
-.rwd-preview--reading > :is(.data-scroll,.daily-table-desktop,.daily-cards,.md-typeset__scrollwrap,.scroll-hint) {
-  grid-column:1/-1; min-width:0; max-width:100%;
-}
+/* Archives, individual reports and asset pages use the homepage canvas.
+   Keep scrolling local to data tables instead of giving reports a second grid. */
 /* Material applies negative gutters to its nested daily-report table wrapper.
    The layout already supplies page gutters, so resetting these avoids a spurious scrollbar. */
 .rwd-preview--reading .md-typeset__scrollwrap { margin-inline:0; }
 .rwd-preview--reading .md-typeset__scrollwrap > .md-typeset__table { padding-inline:0; }
-.md-typeset .rwd-preview--reading :is(h1,h2,h3,h4,h5,h6) { scroll-margin-top:4rem; }
+.md-typeset .rwd-preview--reading :is(h1,h2,h3,h4,h5,h6),
+.md-typeset .rwd-preview--wide:has(> .rwd-preview-outline) > :is(h1,h2,h3,h4,h5,h6) {
+  scroll-margin-top:4rem;
+}
 .md-typeset .rwd-preview-outline { margin:.55rem 0 1rem; }
 .md-typeset .rwd-preview-outline summary { min-height:44px; align-content:center; }
 .md-typeset .rwd-preview-outline ul { margin-block:.5rem; }
-@media (max-width:768px) {
-  .rwd-preview--reading { display:block; }
+/* Keep the edit action in the same corner without competing for report space. */
+@media (width > 768px) {
+  .md-content__inner:has(> .rwd-preview--reading) { position:relative; }
+  .md-content__inner:has(> .rwd-preview--reading) > .md-content__button {
+    float:none; position:absolute; inset-block-start:0; inset-inline-end:0; z-index:1;
+  }
+  .rwd-preview--reading > :is(h1,.page-trail):first-child { padding-inline-end:3rem; }
 }
 
 /* Same sticky row as the brand. Material hands navigation to its existing drawer below 1220px. */
