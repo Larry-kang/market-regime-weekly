@@ -1,0 +1,16 @@
+{
+  "name": "Larry 市場觀測站",
+  "short_name": "市場觀測站",
+  "description": "追蹤台股、美股與加密市場，閱讀日週報、觀察資產排行並試算定期定額。",
+  "lang": "zh-TW",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f5ef",
+  "theme_color": "#142c3a",
+  "icons": [
+    {"src": "assets/pwa/market-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "assets/pwa/market-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "assets/pwa/market-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

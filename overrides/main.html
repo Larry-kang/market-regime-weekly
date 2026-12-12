@@ -5,6 +5,10 @@
    from mkdocs.yml (extra.theme_switch) for assets/theme.js. Without JS the page stays classic. #}
 {% block site_meta %}
 {{ super() }}
+<link rel="manifest" href="{{ 'manifest.webmanifest' | url }}">
+<link rel="apple-touch-icon" href="{{ 'assets/pwa/market-192.png' | url }}">
+<meta name="theme-color" content="#f7f5ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101c26" media="(prefers-color-scheme: dark)">
 {% set ts = config.extra.theme_switch %}
 <script>
 (function () {

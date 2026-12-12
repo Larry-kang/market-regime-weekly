@@ -4,7 +4,9 @@
 
 公開市場週報與共用 Market Data Hub。
 
-網站：<http://market.larrykang.com/>
+網站：<https://market.larrykang.com/>
+
+Android Chrome 可從選單選「安裝應用程式」或「加到主畫面」。安裝後從首頁開啟，仍需網路連線；網站不額外離線快取日報、週報、行情或 DCA 資料。
 
 專案文件：[網站結構與資料流](project/site-architecture.md) · [功能規劃](project/market-site-roadmap.md)
 
