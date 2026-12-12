@@ -1,5 +1,7 @@
 """Verify local routes, anchors and static assets in the built MkDocs site."""
 from html.parser import HTMLParser
+import json
+import struct
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 import sys
@@ -14,11 +16,14 @@ class Page(HTMLParser):
         self.links = set()
         self.duplicates = set()
         self.home_links = []
+        self.manifests = []
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
         if tag == "a" and "market-site-home" in attributes.get("class", "").split():
             self.home_links.append(attributes.get("href"))
+        if tag == "link" and attributes.get("rel") == "manifest":
+            self.manifests.append(attributes.get("href"))
         identifier = attributes.get("id")
         if identifier:
             if identifier in self.ids:
@@ -29,13 +34,47 @@ class Page(HTMLParser):
             self.links.add(attributes[attribute])
 
 
+def audit_manifest(root):
+    path = root / "manifest.webmanifest"
+    if not path.is_file():
+        return ["missing web app manifest"]
+    try:
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+        if manifest["display"] != "standalone" or not manifest["name"] or not manifest["short_name"]:
+            return ["invalid web app name or display mode"]
+        for host in (SITE + "/", "https://larry-kang.github.io/market-regime-weekly/"):
+            for key in ("start_url", "scope"):
+                if urljoin(host + path.name, manifest[key]) != host:
+                    return [f"web app {key} must resolve to the deployment root on {host}"]
+        # Without an explicit id the standard uses start_url, including a project subpath.
+        if "id" in manifest:
+            return ["web app identity must default to the deployment-specific start URL"]
+        purposes = set()
+        for icon in manifest["icons"]:
+            width, height = map(int, icon["sizes"].split("x"))
+            source = icon["src"]
+            if not source.startswith("assets/pwa/"):
+                return [f"web app icon must use a deploy-relative URL: {source}"]
+            with (root / source).open("rb") as file:
+                header = file.read(24)
+            if (header[:16] != b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR"
+                or struct.unpack(">II", header[16:24]) != (width, height)):
+                return [f"web app icon dimensions or PNG format mismatch: {source}"]
+            purposes.add((icon["purpose"], width, height))
+        if not {("any", 192, 192), ("any", 512, 512), ("maskable", 512, 512)} <= purposes:
+            return ["web app requires 192px/512px icons and a 512px maskable icon"]
+    except (ValueError, KeyError, TypeError, OSError, struct.error) as error:
+        return [f"invalid web app manifest or icon: {error}"]
+    return []
+
+
 def audit(root):
     pages = {}
     for filename in sorted(root.rglob("*.html")):
         parsed = Page()
         parsed.feed(filename.read_text(encoding="utf-8"))
         pages[filename.relative_to(root).as_posix()] = parsed
-    errors = []
+    errors = audit_manifest(root)
     for name, page in pages.items():
         route = ("/" + name).removesuffix("index.html")
         if name != "404.html" and (
@@ -44,6 +83,12 @@ def audit(root):
             or urljoin(SITE + route, page.home_links[0]) != SITE + "/"
         ):
             errors.append(f"{name}: missing or invalid site-title home link")
+        for host in (SITE, "https://larry-kang.github.io/market-regime-weekly"):
+            if name == "404.html":
+                continue
+            if (len(page.manifests) != 1 or not page.manifests[0]
+                or urljoin(host + route, page.manifests[0]) != host + "/manifest.webmanifest"):
+                errors.append(f"{name}: missing or invalid web app manifest link on {host}")
         for href in sorted(page.links):
             link = urlsplit(urljoin(SITE + route, href))
             if link.netloc != urlsplit(SITE).netloc or link.scheme not in {"https", "http"}:
