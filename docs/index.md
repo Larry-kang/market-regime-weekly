@@ -3,16 +3,16 @@
 台股、美股與加密市場的每日數據
 
 <nav class="report-entries" aria-label="最新報告">
-  <a class="report-entry" href="daily/2026-12-14/"><strong>讀最新日報</strong><span>2026-12-14 市場日報</span></a>
+  <a class="report-entry" href="daily/2026-12-15/"><strong>讀最新日報</strong><span>2026-12-15 市場日報</span></a>
   <a class="report-entry" href="weekly/2026-12-14/"><strong>讀最新週報</strong><span>2026-12-14 市場週報</span></a>
 </nav>
 
 <p class="report-archives"><a href="daily/">日報歷史索引</a> <a href="weekly/">週報歷史索引</a></p>
 
 <div class="note-card report-summary">
-  <p><strong>市場摘要</strong> <span class="report-date">更新：2026-12-14</span></p>
+  <p><strong>市場摘要</strong> <span class="report-date">更新：2026-12-15</span></p>
   <p>市場結構正在分化，核心資產可續投，但單筆追價的容錯率已經下降。</p>
-  <p class="report-freshness"><strong>部分標的資料較早：</strong>TAIEX（2026-12-11）</p>
+  <p class="report-freshness"><strong>部分標的資料較早：</strong>TAIEX（2026-12-14）</p>
 </div>
 
 ## 最新標的狀態
