@@ -3,16 +3,16 @@
 台股、美股與加密市場的每日數據
 
 <nav class="report-entries" aria-label="最新報告">
-  <a class="report-entry" href="daily/2026-12-15/"><strong>讀最新日報</strong><span>2026-12-15 市場日報</span></a>
+  <a class="report-entry" href="daily/2026-12-16/"><strong>讀最新日報</strong><span>2026-12-16 市場日報</span></a>
   <a class="report-entry" href="weekly/2026-12-14/"><strong>讀最新週報</strong><span>2026-12-14 市場週報</span></a>
 </nav>
 
 <p class="report-archives"><a href="daily/">日報歷史索引</a> <a href="weekly/">週報歷史索引</a></p>
 
 <div class="note-card report-summary">
-  <p><strong>市場摘要</strong> <span class="report-date">更新：2026-12-15</span></p>
+  <p><strong>市場摘要</strong> <span class="report-date">更新：2026-12-16</span></p>
   <p>市場結構正在分化，核心資產可續投，但單筆追價的容錯率已經下降。</p>
-  <p class="report-freshness"><strong>部分標的資料較早：</strong>TAIEX（2026-12-14）</p>
+  <p class="report-freshness"><strong>部分標的資料較早：</strong>S&P 500（2026-12-14）、QQQ（2026-12-14）</p>
 </div>
 
 ## 最新標的狀態
@@ -46,7 +46,7 @@
     <p><a href="market/dxy/">DXY</a>：若美元回落可提高風險偏好</p>
   </div>
   <div class="thread-card thread-connector">
-    <div class="thread-meta"><span class="thread-avatar"></span><span class="thread-badge">VIX</span><span>週期：復甦</span></div>
-    <p><a href="market/vix/">VIX</a>：若回升可提高風控</p>
+    <div class="thread-meta"><span class="thread-avatar"></span><span class="thread-badge">VIX</span><span>週期：過熱</span></div>
+    <p><a href="market/vix/">VIX</a>：若波動升溫，降低追價</p>
   </div>
 </div>
