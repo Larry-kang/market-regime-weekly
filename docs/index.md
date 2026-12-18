@@ -12,7 +12,7 @@
 <div class="note-card report-summary">
   <p><strong>市場摘要</strong> <span class="report-date">更新：2026-12-17</span></p>
   <p>市場結構正在分化，核心資產可續投，但單筆追價的容錯率已經下降。</p>
-  <p class="report-freshness"><strong>部分標的資料較早：</strong>BTC（2026-12-15）</p>
+  
 </div>
 
 ## 最新標的狀態
