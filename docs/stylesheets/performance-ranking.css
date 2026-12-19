@@ -201,8 +201,6 @@
 [data-performance-ranking] .perf-table td.perf-dd-cell { text-align: right; white-space: nowrap; }
 [data-performance-ranking] .perf-pos { color: var(--perf-positive); }
 [data-performance-ranking] .perf-neg { color: var(--perf-negative); }
-[data-performance-ranking] .perf-table td.perf-pos::before { content: "▲ "; font-size: .72em; }
-[data-performance-ranking] .perf-table td.perf-neg::before { content: "▼ "; font-size: .72em; }
 [data-performance-ranking] .perf-compare-head,
 [data-performance-ranking] .perf-compare-cell { text-align: center; width: 7rem; }
 [data-performance-ranking] .perf-compare-label {
