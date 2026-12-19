@@ -289,7 +289,6 @@ export function installPerformanceRanking(root) {
   if (typeof document === "undefined") return null;
   const target = root || document.querySelector("[data-performance-ranking]");
   if (!target || target.dataset.ready) return null;
-  target.dataset.ready = "true";
 
   const form = target.querySelector("[data-ranking-form]");
   const tbody = target.querySelector("[data-ranking-body]");
@@ -331,6 +330,7 @@ export function installPerformanceRanking(root) {
   const excludedEmpty = target.querySelector("[data-excluded-empty]");
 
   if (!form || !tbody || !subtypeSelect || !resultsHeading) return null;
+  target.dataset.ready = "true";
 
   let state = parseRankingState(window.location.search);
   let dataset = null;

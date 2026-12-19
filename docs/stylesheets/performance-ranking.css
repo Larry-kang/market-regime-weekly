@@ -353,7 +353,7 @@
 [data-performance-ranking] .perf-toolbar-panel{padding:.48rem .7rem;margin-bottom:.42rem}
 [data-performance-ranking] .perf-bench{margin-top:.35rem;margin-bottom:.30rem}
 @media(min-width:701px){
-[data-performance-ranking] .perf-tool-primary .perf-tool-group+.perf-tool-group{border-inline-start:1px solid var(--perf-border);padding-inline-start:.68rem}
+[data-performance-ranking] .perf-tool-primary .perf-tool-types{border-inline-start:1px solid var(--perf-border);padding-inline-start:.68rem}
 }
 @media(max-width:700px){
 [data-performance-ranking] .perf-controls{padding:.44rem .52rem}
@@ -370,7 +370,7 @@
 [data-performance-ranking] .perf-toolbar .perf-selection-hint{margin:0}
 [data-performance-ranking] .perf-tool-quote{display:none}
 }
-@media(max-width:370px){[data-performance-ranking] .perf-tool-types .perf-options{flex-wrap:wrap}}
+@media(max-width:370px){[data-performance-ranking] .perf-tool-group .perf-options{flex-wrap:wrap}}
 
 [data-performance-ranking] .perf-tool-result-meta{display:flex;align-items:center;flex-wrap:wrap;gap:.36rem .65rem}
 [data-performance-ranking] .perf-toolbar{align-items:center}
