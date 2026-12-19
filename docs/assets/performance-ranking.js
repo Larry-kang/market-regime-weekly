@@ -479,9 +479,9 @@ export function installPerformanceRanking(root) {
       const tdAsset = createElement("td", "perf-asset");
       tdAsset.dataset.label = "標的";
       tdAsset.append(createElement("span", "perf-asset-name", row.label));
-      tdAsset.append(createElement("span", "perf-asset-ticker", row.symbol));
+      tdAsset.append(" ", createElement("span", "perf-asset-ticker", row.symbol));
       const desc = subtypeLabelFor(row);
-      if (desc) tdAsset.append(createElement("span", "perf-asset-desc", desc));
+      if (desc) tdAsset.append(" ", createElement("span", "perf-asset-desc", desc));
 
       const value = row[state.mode];
       const tone = value !== null && value < 0 ? "perf-neg" : value !== null && value > 0 ? "perf-pos" : "";
