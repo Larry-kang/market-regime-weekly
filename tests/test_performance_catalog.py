@@ -20,7 +20,7 @@ class PerformanceCatalogTests(unittest.TestCase):
 
         result = classify(manifest)
 
-        self.assertEqual(len(result), 105)
+        self.assertEqual(len(result), 114)
         self.assertEqual(len({row["symbol"] for row in result}), len(result))
         for row in result:
             self.assertEqual(

@@ -117,6 +117,15 @@ DATA_ASSETS.extend(
 
 # Input: published, investable tickers only; no research parameters or holdings.
 _DCA_EXPANSION = [
+    ("tw0051", "元大中型100", "0051.TW", "tw_etf"),
+    ("tw0052", "富邦科技", "0052.TW", "tw_etf"),
+    ("tw00692", "富邦公司治理", "00692.TW", "tw_etf"),
+    ("nee", "NextEra Energy", "NEE", "equity"),
+    ("cat", "Caterpillar", "CAT", "equity"),
+    ("unh", "UnitedHealth", "UNH", "equity"),
+    ("bac", "Bank of America", "BAC", "equity"),
+    ("unp", "Union Pacific", "UNP", "equity"),
+    ("pfe", "Pfizer", "PFE", "equity"),
     ("tw2345", "智邦", "2345.TW", "tw_equity"),
     ("tw2382", "廣達", "2382.TW", "tw_equity"),
     ("tw2383", "台光電", "2383.TW", "tw_equity"),
