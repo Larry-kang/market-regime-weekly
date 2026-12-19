@@ -17,9 +17,9 @@ _TW_STOCK_CODES = (
 
 # Taiwan-listed ETFs.  Bond ETFs use their reviewed ``.TWO`` listing; every
 # other Taiwan listing below uses ``.TW``.
-_TW_BROAD_ETF_CODES = ("0050", "006208")
+_TW_BROAD_ETF_CODES = ("0050", "0051", "006208", "00692")
 _TW_FOREIGN_ETF_CODES = ("00662", "00646")
-_TW_SECTOR_ETF_CODES = ("00757", "00909")
+_TW_SECTOR_ETF_CODES = ("0052", "00757", "00909")
 _TW_INCOME_ETF_CODES = (
     "0056", "00713", "00878", "00915", "00919", "00929", "00940",
 )
@@ -33,7 +33,7 @@ _US_STOCK_SYMBOLS = (
     "XOM", "JNJ", "MA", "ABBV", "COST", "CSCO", "PLTR", "CVX", "KO",
     "PG", "PANW", "MRK", "HD", "ADBE", "AMAT", "ANET", "ARM", "ASML",
     "CRM", "CRWD", "KLAC", "LRCX", "MRVL", "NFLX", "NOW", "ORCL",
-    "SHOP", "SMCI", "SNOW", "MSTR",
+    "SHOP", "SMCI", "SNOW", "MSTR", "NEE", "CAT", "UNH", "BAC", "UNP", "PFE",
 )
 
 # TSM and ARM are US-listed depositary receipts.  ASML's US listing is a

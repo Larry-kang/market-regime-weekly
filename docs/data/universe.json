@@ -885,6 +885,105 @@
       ]
     },
     {
+      "key": "tw0051",
+      "label": "元大中型100",
+      "symbol": "0051.TW",
+      "category": "tw_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "tw0052",
+      "label": "富邦科技",
+      "symbol": "0052.TW",
+      "category": "tw_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "tw00692",
+      "label": "富邦公司治理",
+      "symbol": "00692.TW",
+      "category": "tw_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "nee",
+      "label": "NextEra Energy",
+      "symbol": "NEE",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "cat",
+      "label": "Caterpillar",
+      "symbol": "CAT",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "unh",
+      "label": "UnitedHealth",
+      "symbol": "UNH",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "bac",
+      "label": "Bank of America",
+      "symbol": "BAC",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "unp",
+      "label": "Union Pacific",
+      "symbol": "UNP",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
+      "key": "pfe",
+      "label": "Pfizer",
+      "symbol": "PFE",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion"
+      ]
+    },
+    {
       "key": "tw2345",
       "label": "智邦",
       "symbol": "2345.TW",
