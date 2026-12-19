@@ -225,3 +225,16 @@ export function searchAssets(entries, term, selected) {
     .map(({value}) => value);
   return {matches, selected};
 }
+
+/** Accept only a complete, known pair and an already closed date range from the ranking. */
+export function rankComparison(search, known, currentMonth) {
+  const params = new URLSearchParams(search);
+  const keys = ["a", "b", "from", "to", "currency", "dividends"];
+  if (keys.some(key => params.getAll(key).length !== 1)) return null;
+  const [a, b, from, to, currency, dividends] = keys.map(key => params.get(key));
+  if (a === b || !known.has(a) || !known.has(b) ||
+      !["TWD", "USD"].includes(currency) || !["0", "1"].includes(dividends)) return null;
+  try { monthWindow(from, to, currentMonth); }
+  catch { return null; }
+  return {a, b, from, to, currency, includeDividends: dividends === "1"};
+}
