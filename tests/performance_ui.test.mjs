@@ -167,3 +167,16 @@ test("ranking page mounts on the data attribute and links back to the sibling DC
   assert.ok(md.includes("data-performance-ranking"));
   assert.ok(md.includes('href="../"') || md.includes("](../)"));
 });
+
+test("compact filters expose real controls, accessible disclosure targets, and a quotation summary", () => {
+  const md = readFileSync(new URL("../docs/dca/ranking.md", import.meta.url), "utf8");
+  assert.match(md, /<button[^>]*data-filter-toggle[^>]*aria-expanded="false"[^>]*aria-controls="perf-tool-types perf-tool-secondary"/);
+  for (const id of ["perf-tool-types", "perf-tool-secondary"]) {
+    assert.equal(md.split('id="' + id + '"').length - 1, 1);
+  }
+  for (const name of ["market", "type", "mode", "years", "currency", "basis", "subtype"]) {
+    assert.match(md, new RegExp('name="' + name + '"'));
+  }
+  assert.match(md, /data-current-view aria-live="polite"/);
+  assert.match(md, /data-quote-summary/);
+});
