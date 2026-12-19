@@ -80,6 +80,7 @@ jobs:
             esac
           fi
           set -- --group "$group"
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then set -- "$@" --recover-btc; fi
           if [ "$FULL_REBUILD" = true ]; then set -- "$@" --full-rebuild; fi
           python scripts/update_market_data.py "$@"
 

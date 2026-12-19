@@ -113,8 +113,9 @@ def asset_page(spec, state, fallback):
         return (f'{title}\n\n<div class="note-card market-basis"><p><strong>{basis(day)}。</strong></p>'
                 f'<p>{escape(reason)}，暫不顯示市場判斷。</p></div>\n')
     body = model["render_asset_page"](spec, snap, day.isoformat()).split("---", 2)[2].lstrip()
+    source = "Coinbase Exchange（備援）" if snap.get("close_source") == "Coinbase Exchange" else "Yahoo Finance"
     note = (f'<div class="note-card market-basis"><p><strong>{basis(day)}</strong>'
-            f'{" UTC" if spec["key"] == "btc" else ""} · Yahoo Finance 已完成日線。</p>'
+            f'{" UTC" if spec["key"] == "btc" else ""} · {source} 已完成日線。</p>'
             '<p>週期、短線與技術指標均使用截至上方日期的已收盤日線重算；規則判讀不等於買賣指令。</p></div>')
     title, rest = body.split("\n", 1)
     return f"{title}\n\n{note}\n{rest}"
