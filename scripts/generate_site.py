@@ -612,7 +612,18 @@ def snapshot_from_history(spec: dict, history: pd.DataFrame) -> dict:
     snapshot["daily_return_7d_pct"] = float((recent.iloc[-1] / recent.iloc[0] - 1) * 100) if len(recent) >= 2 else None
     snapshot["recent_high"] = float(history["High"].tail(7).max()) if "High" in history.columns else None
     snapshot["recent_low"] = float(history["Low"].tail(7).min()) if "Low" in history.columns else None
-    if "Volume" in history.columns and history["Volume"].tail(7).notna().sum() >= 3:
+    recent_backup = (
+        spec.get("symbol") == "BTC-USD"
+        and "Source" in history
+        and history["Source"].tail(7).eq("Coinbase Exchange").any()
+    )
+    if spec.get("symbol") == "BTC-USD":
+        source = history["Source"].iloc[-1] if "Source" in history else None
+        snapshot["close_source"] = (
+            "Coinbase Exchange" if source == "Coinbase Exchange" else "Yahoo Finance"
+        )
+        snapshot["recent_backup"] = bool(recent_backup)
+    if not recent_backup and "Volume" in history.columns and history["Volume"].tail(7).notna().sum() >= 3:
         volumes = history["Volume"].tail(7).astype(float)
         snapshot["daily_volume_ratio"] = float(volumes.iloc[-1] / volumes.mean()) if volumes.mean() else None
     else:
@@ -811,6 +822,11 @@ def render_daily_report(snaps: dict[str, dict], report_date: str) -> str:
             f"""  <div class=\"thread-card thread-connector\">\n    <div class=\"thread-meta\"><span class=\"thread-avatar\"></span><span class=\"thread-badge\">{spec['label']}</span><span>{overlay['state']}</span></div>\n    <p>收盤 {fmt_num(snap['close'])}；7 日報酬 {fmt_pct(snap['daily_return_7d_pct'])}；支撐 {overlay['support']}，壓力 {overlay['resistance']}。</p>\n  </div>"""
         )
     card_text = "\n".join(cards)
+    btc = snaps.get("btc", {})
+    backup_note = (
+        "BTC 近 7 日包含 Coinbase Exchange 已收盤備援資料；來源量能不同，暫不計算量比。\n\n"
+        if btc.get("recent_backup") else ""
+    )
     return f"""---
 title: {report_date} 市場日報
 date: {report_date}
@@ -818,7 +834,7 @@ date: {report_date}
 
 # {report_date} 市場日報
 
-## 市場短線比較
+{backup_note}## 市場短線比較
 {table(["標的", "最新收盤", "日報狀態", "7 日報酬", "支撐 / 壓力", "信心"], rows)}
 
 ## 個別市場觀察

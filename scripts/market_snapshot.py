@@ -92,6 +92,11 @@ def _asset_snapshot(spec: dict, cache_dir: Path, as_of: datetime) -> dict:
             else None
         ),
     }
+    if spec["symbol"] == "BTC-USD":
+        source = history["Source"].iloc[-1] if "Source" in history else None
+        result["latest_close_source"] = (
+            "Coinbase Exchange" if source == "Coinbase Exchange" else "Yahoo Finance"
+        )
     if spec["symbol"] in UTC_DAILY_SYMBOLS:
         expected = utc_daily_date(as_of) - timedelta(days=1)
         result["expected_latest_date"] = expected.isoformat()
@@ -174,7 +179,7 @@ def build_market_snapshot(
     return {
         "schema_version": SCHEMA_VERSION,
         "generated_at": timestamp,
-        "source": "Yahoo Finance via yfinance; repository-cached daily bars",
+        "source": "Yahoo Finance via yfinance; Coinbase Exchange fallback for missing BTC-USD daily bars; repository-cached",
         "assets": assets,
         "relationships": relationships,
     }

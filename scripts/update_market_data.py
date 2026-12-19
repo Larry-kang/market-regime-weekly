@@ -7,6 +7,7 @@ from pathlib import Path
 import pandas as pd
 
 try:
+    from .btc_close_fallback import (BTC_SYMBOL, download_coinbase_btc_daily, merge_btc_gap, missing_recent_closes)
     from .crypto_close import UTC_DAILY_SYMBOLS, utc_daily_date
     from .equity_close import completed_daily_history
     from .generate_site import (
@@ -22,6 +23,7 @@ try:
     from .market_snapshot import write_market_snapshot, write_universe_manifest
     from .market_universe import COLLECTION_GROUPS, DATA_ASSETS, collection_group
 except ImportError:  # pragma: no cover - direct script execution
+    from btc_close_fallback import (BTC_SYMBOL, download_coinbase_btc_daily, merge_btc_gap, missing_recent_closes)
     from crypto_close import UTC_DAILY_SYMBOLS, utc_daily_date
     from equity_close import completed_daily_history
     from generate_site import (
@@ -59,18 +61,24 @@ def refresh_market_history(
         path.unlink()
 
     cached = load_cached_history(symbol, cache_dir=cache_dir)
-    if cached.empty:
-        fresh = _download_market_history(symbol, period=period, retries=retries)
-    else:
-        start = cached.index[-1] - timedelta(days=cache_lookback_days)
-        end = datetime.now(TZ).date() + timedelta(days=1)
-        fresh = _download_market_history(
-            symbol,
-            period=period,
-            retries=retries,
-            start=start.date().isoformat(),
-            end=end.isoformat(),
-        )
+    try:
+        if cached.empty:
+            fresh = _download_market_history(symbol, period=period, retries=retries)
+        else:
+            start = cached.index[-1] - timedelta(days=cache_lookback_days)
+            end = datetime.now(TZ).date() + timedelta(days=1)
+            fresh = _download_market_history(
+                symbol,
+                period=period,
+                retries=retries,
+                start=start.date().isoformat(),
+                end=end.isoformat(),
+            )
+    except RuntimeError:
+        if symbol != BTC_SYMBOL or cached.empty:
+            raise
+        print(f"[warning] {symbol}: Yahoo refresh unavailable; checking cached UTC coverage")
+        fresh = pd.DataFrame()
 
     fresh = completed_daily_history(symbol, fresh, as_of)
     # The cache contains verified closes only. A provider gap must not replace
@@ -78,6 +86,20 @@ def refresh_market_history(
     combined = completed_daily_history(symbol, _normalize_history(pd.concat([cached, fresh])), as_of)
     if combined.empty:
         raise RuntimeError(f"{symbol}: no completed daily bars")
+    if symbol == BTC_SYMBOL:
+        expected = utc_daily_date(as_of) - timedelta(days=1)
+        missing = missing_recent_closes(combined, expected)
+        if not missing.empty:
+            try:
+                backup = download_coinbase_btc_daily(
+                    missing[0].date() - timedelta(days=2), expected
+                )
+                combined = merge_btc_gap(combined, backup, missing, expected)
+            except (OSError, ValueError, TypeError) as exc:
+                print(f"[warning] {symbol}: Coinbase fallback rejected: {exc}")
+            else:
+                dates = ", ".join(d.date().isoformat() for d in missing)
+                print(f"[fallback] {symbol}: filled {dates} from Coinbase Exchange")
     if symbol in UTC_DAILY_SYMBOLS:
         expected = utc_daily_date(as_of) - timedelta(days=1)
         if combined.index[-1].date() < expected:
@@ -90,6 +112,7 @@ def update_market_data(
     cache_dir: Path = HISTORY_DIR,
     full_rebuild: bool = False,
     group: str = "all",
+    recover_btc: bool = False,
 ) -> list[tuple[str, int, str]]:
     """Refresh the shared data universe without generating public reports."""
     updated: list[tuple[str, int, str]] = []
@@ -118,6 +141,23 @@ def update_market_data(
             if spec.get("required", False):
                 required_failures.append(f"{symbol}: {exc}")
 
+    # Reuse an existing scheduled market run if the crypto slot missed a UTC close.
+    # This is best effort and never broadens the normal scoped collection.
+    if recover_btc and group in ("us", "tw") and not full_rebuild:
+        as_of = datetime.now(timezone.utc)
+        expected = utc_daily_date(as_of) - timedelta(days=1)
+        cached = completed_daily_history(
+            BTC_SYMBOL, load_cached_history(BTC_SYMBOL, cache_dir=cache_dir), as_of
+        )
+        if not cached.empty and not missing_recent_closes(cached, expected).empty:
+            try:
+                btc = refresh_market_history(BTC_SYMBOL, cache_dir=cache_dir)
+                summary = (BTC_SYMBOL, len(btc), btc.index[-1].date().isoformat())
+                updated.append(summary)
+                print(f"[catch-up] {BTC_SYMBOL}: latest={summary[-1]}, expected={expected}")
+            except Exception as exc:
+                print(f"[warning] {BTC_SYMBOL}: scheduled catch-up failed: {exc}")
+
     if required_failures:
         joined = "; ".join(required_failures)
         raise RuntimeError(f"Required market data update failed: {joined}")
@@ -133,8 +173,9 @@ def main() -> None:
         help="Discard existing history and download full available history",
     )
     parser.add_argument("--group", choices=("all", *COLLECTION_GROUPS), default="all")
+    parser.add_argument("--recover-btc", action="store_true", help="Catch up stale BTC on an existing US/TW run")
     args = parser.parse_args()
-    update_market_data(full_rebuild=args.full_rebuild, group=args.group)
+    update_market_data(full_rebuild=args.full_rebuild, group=args.group, recover_btc=args.recover_btc)
     snapshot = write_market_snapshot()
     universe = write_universe_manifest()
     print(f"[publish] snapshot={snapshot}")

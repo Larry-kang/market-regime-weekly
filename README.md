@@ -25,6 +25,8 @@ Android Chrome 可從選單選「安裝應用程式」或「加到主畫面」�
 
 ### 資料來源與保存
 
+BTC-USD 以 Yahoo Finance 為主；最近 7 個已結束的 UTC 日期有缺值時，Coinbase Exchange 的 BTC-USD 現貨日 K 只用來補缺。備援必須涵蓋所有缺日，且與 Yahoo 的重疊收盤差不超過 1%；不覆寫主來源已確認收盤，也不納入當日未收盤。備援列保留來源、不混用交易所成交量；近 7 日包含備援時，不產生混合來源的量比。既有美股／台股排程只有在 BTC 缺日才順帶補采，不另加排程。
+
 `python scripts/update_market_data.py` 使用 `yfinance` 從 Yahoo Finance 公開行情介面更新日線資料。
 
 - 首次加入標的：下載最多最近 10 年可取得歷史。
