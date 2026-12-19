@@ -32,3 +32,8 @@
     {{ native_header }}
   {% endif %}
 {% endblock %}
+
+{% block footer %}
+  <div class="md-grid md-typeset"><p><small><a href="{{ 'changelog/' | url }}">網站更新紀錄</a></small></p></div>
+  {{ super() }}
+{% endblock %}
