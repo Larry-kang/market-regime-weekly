@@ -49,7 +49,21 @@ class ExpandedDcaUniverseTests(unittest.TestCase):
         for symbol in ("ASML", "ASML.AS", "GLD", "SLV", "GC=F", "SI=F", "SOL-USD", "00679B.TWO"):
             self.assertIn(symbol, by_symbol)
         self.assertNotEqual(by_symbol["ASML"]["key"], by_symbol["ASML.AS"]["key"])
-        self.assertEqual(sum("dca_expansion" in row["roles"] for row in DATA_ASSETS), 63)
+        expanded = {row["symbol"]: row for row in DATA_ASSETS if "dca_expansion" in row["roles"]}
+        self.assertGreaterEqual(len(expanded), 63)
+        from scripts.market_universe import collection_group
+
+        # This cohort must remain exact and optional as more assets are added.
+        for market, symbols in {
+            "tw": ("0051.TW", "0052.TW", "00692.TW"),
+            "us": ("BAC", "CAT", "NEE", "PFE", "UNH", "UNP"),
+        }.items():
+            for symbol in symbols:
+                with self.subTest(symbol=symbol):
+                    row = expanded[symbol]
+                    self.assertIn("dca", row["roles"])
+                    self.assertFalse(row["required"])
+                    self.assertEqual(collection_group(row), market)
 
     def test_market_groups_cover_and_partition_the_full_universe(self):
         from scripts.market_universe import collection_group
