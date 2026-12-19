@@ -3,6 +3,10 @@ import json
 from html import escape
 from pathlib import Path
 
+from runpy import run_path
+
+TW_SPECIAL_CLOSURES = run_path(str(Path(__file__).with_name("performance_calendar.py")))["TW_SPECIAL_CLOSURES"]
+
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "docs" / "data" / "universe.json"
 HISTORY = ROOT / "data" / "market_history"
@@ -51,7 +55,7 @@ def on_page_content(html, page, config, files):
     rows = catalog(assets)
     for key, default in (("A", "BTC-USD"), ("B", "QQQ")):
         html = html.replace(f"{{{{ DCA_OPTIONS_{key} }}}}", options(rows, default))
-    return html.replace("{{ DCA_REFERENCE_OPTIONS }}", references(assets))
+    return html.replace("{{ DCA_REFERENCE_OPTIONS }}", references(assets)).replace("{{ DCA_TW_CLOSURES }}", ",".join(sorted(TW_SPECIAL_CLOSURES)))
 
 
 def references(assets):

@@ -38,7 +38,7 @@ jobs:
           node-version: 22
 
       - name: DCA unit tests
-        run: node --test tests/dca.test.mjs
+        run: node --test tests/dca.test.mjs tests/performance*.test.mjs
 
       - name: Diff integrity
         run: git diff --check

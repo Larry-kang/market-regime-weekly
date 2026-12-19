@@ -5,9 +5,14 @@ hide:
 
 # DCA 歷史試算
 
+<nav class="performance-subnav" aria-label="DCA 工具">
+  <a href="./" aria-current="page">歷史試算</a>
+  <a href="./ranking/">歷史績效排行</a>
+</nav>
+
 同一筆預算，看看買不同標的，或改成每週扣款，歷史結果會差多少。
 
-<section class="dca-tool" data-dca aria-label="定期定額歷史試算">
+<section class="dca-tool" data-dca data-tw-closures="{{ DCA_TW_CLOSURES }}" aria-label="定期定額歷史試算">
 <form class="dca-controls" aria-label="比較設定">
   <fieldset class="dca-modes">
     <legend>比較方式</legend>

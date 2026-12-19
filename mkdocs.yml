@@ -3,6 +3,8 @@ site_description: 台股、美股與加密市場的每日數據，提供市場�
 site_url: https://market.larrykang.com/
 repo_url: https://github.com/Larry-kang/market-regime-weekly
 edit_uri: edit/main/docs/
+not_in_nav: |
+  dca/ranking.md
 
 nav:
   - 首頁: index.md
@@ -55,6 +57,7 @@ theme:
 extra_css:
   - stylesheets/extra.css
   - stylesheets/dca.css
+  - stylesheets/performance-ranking.css
   - stylesheets/themes.css
   - stylesheets/common.css
   - stylesheets/pixel.css
@@ -66,6 +69,8 @@ extra_javascript:
   - path: assets/theme.js
     type: module
   - path: assets/updown.js
+    type: module
+  - path: assets/performance-ranking.js
     type: module
   - path: assets/dca-ui.js
     type: module
@@ -96,6 +101,7 @@ hooks:
   - scripts/observatory_layout.py
   - scripts/live_market_layout.py
   - scripts/dca_universe_layout.py
+  - scripts/performance_ranking_layout.py
   - scripts/asset_ranking_layout.py
   - scripts/rwd_preview_layout.py
 

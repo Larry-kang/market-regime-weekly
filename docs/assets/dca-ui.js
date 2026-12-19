@@ -1,4 +1,4 @@
-import {availableRanges, convertQuotes, monthWindow, parseQuotes, rollingLumpGap, searchAssets, simulate} from "./dca-core.js";
+import {availableRanges, convertQuotes, monthWindow, parseQuotes, rankComparison, rollingLumpGap, searchAssets, simulate} from "./dca-core.js";
 
 const colors = ["var(--dca-a)", "var(--dca-b)", "var(--dca-base)", "var(--dca-base)"];
 const dashes = ["", "8 4", "2 5", "10 4 2 4"];
@@ -95,6 +95,19 @@ function install(root) {
   const names = Object.fromEntries([...options].map(([k,o])=>[k,o.textContent]));
   const fmt = currency => new Intl.NumberFormat("zh-TW", {style:"currency", currency, maximumFractionDigits:2});
   const savedBudget = {TWD:10000, USD:300};
+  const closedTw = new Set((root.dataset.twClosures || "").split(","));
+  const incomingRank = rankComparison(window.location.search, options, new Date().toISOString().slice(0, 7));
+  let requestedRankPeriod = incomingRank;
+  if (incomingRank) {
+    f.mode.value = "assets";
+    f.assetA.value = incomingRank.a;
+    f.assetB.value = incomingRank.b;
+    f.currency.value = incomingRank.currency;
+    f.includeDividends.checked = incomingRank.includeDividends;
+    f.budget.value = savedBudget[incomingRank.currency];
+    root.querySelector("[data-budget-label]").textContent = "每月預算（" + incomingRank.currency + "）";
+    root.querySelector(".dca-custom").open = true;
+  }
   let budgetCurrency = f.currency.value;
   const entries = [...options].map(([value, option]) => ({value, label: option.textContent}));
   const searchFields = [...root.querySelectorAll("[data-filter]")];
@@ -249,7 +262,11 @@ function install(root) {
         Promise.all(tickers.map(ticker => quotesFor(ticker, {includeDividends, requireBoth:true}))),
         foreign ? quotesFor("TWD=X") : [],
       ]);
-      const histories = raw.map((hist,i)=>convertQuotes(hist, fx, options.get(tickers[i]).dataset.currency, currency));
+      const histories = raw.map((hist, i) => {
+        const fromCurrency = options.get(tickers[i]).dataset.currency;
+        const traded = fromCurrency === "TWD" ? hist.filter(([day]) => !closedTw.has(day)) : hist;
+        return convertQuotes(traded, fx, fromCurrency, currency);
+      });
       if (token !== revision) return;
       ranges = availableRanges(histories, currentMonth());
       if (!ranges.max) throw new Error("兩組設定沒有可比較的完整月份。");
@@ -257,7 +274,16 @@ function install(root) {
       const {from, to} = ranges.max;
       f.from.min = f.to.min = from;
       f.from.max = f.to.max = to;
-      if (active || !f.from.value || !f.to.value || f.from.value < from || f.to.value > to) {
+      if (requestedRankPeriod) {
+        const requested = requestedRankPeriod;
+        requestedRankPeriod = null;
+        if (requested.from < from || requested.to > to) {
+          data = null;
+          throw new Error("排行榜的期間不在目前可試算範圍，請另選期間。");
+        }
+        active = null;
+        setRange(requested);
+      } else if (active || !f.from.value || !f.to.value || f.from.value < from || f.to.value > to) {
         active = ranges[active] ? active : (ranges["1y"] ? "1y" : "max");
         setRange(ranges[active]);
       }

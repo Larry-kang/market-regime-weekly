@@ -79,3 +79,11 @@ Material for MkDocs 每個頁面共用主題與導覽。主題預設跟隨作業
 - 由 `scripts/rwd_preview_layout.py` 在建置時套用，`daily/`、`weekly/`、`market/` 會保留可收合目錄及報告樣式，但不使用另一個內容寬度；新報告自動沿用，無須修改生成器或逐頁加設定。不改資料、計算、排程或網址。
 
 - 瀏覽器寬度回歸：先建置並把 `site/` 以本機 HTTP 伺服器（8250 埠）開啟，再執行 `python scripts/check_responsive_layout.py`（需要 Python Playwright 與 Chromium，可用 `--chromium` 指定執行檔）。逐頁比對首頁邊界，檢查固定頂欄／選單、表格捲動與手機卡片；可用 `--widths`、`--themes` 縮小範圍。
+
+
+## 歷史績效排行（DCA 子頁）
+
+- `/dca/ranking/` 不加主導覽。MkDocs 從現有 gzip 快取建置 8 個市場／期別 JSON，前端每次只載一片；不呼叫行情供應商、不改排程。
+- 分類採明列的掛牌白名單；單筆與每月定額共用首個可交易收盤、最後估值日，日線缺漏或匯率過舊即排除。標的最大回撤不是帳戶回撤。
+- 日曆沿用既有交易所規則，另記錄已查證的歷史特殊休市（[2023/08/03 證交所](https://www.twse.com.tw/staticFiles/news/news/tsecnews/ff80808189aab60c0189b66d9ae4008e.pdf)、[2024/07/24–25](https://www.taifex.com.tw/enl/eng11/newsDetail?idx=8785&newsType=1)、[2024/10/02–03](https://www.taifex.com.tw/enl/eng11/newsDetail.do?idx=8925&thetype=2)、[2024/10/31 證交所](https://www.twse.com.tw/staticFiles/news/news/tsecnews/8a8216d69236c2e30192dd523eb10329.pdf)、[2026/07/10 期交所](https://www.taifex.com.tw/cht/11/announcement?show=m4)）。如 [2025/08/01](https://wwwc.twse.com.tw/staticFiles/news/news/tsecnews/8a8216d697fc438f01986509bb4201e6.pdf) 確實交易但個股的快取與 Yahoo 回抓都缺日，不可當休市。
+- 資料擴充由獨立 PR 驗新標的，分組繼續沿用既有採集；僅收錄經確認的日線，不以合成歷史墊排名。
