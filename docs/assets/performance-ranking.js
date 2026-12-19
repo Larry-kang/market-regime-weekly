@@ -296,6 +296,11 @@ export function installPerformanceRanking(root) {
   const caption = target.querySelector("[data-caption]");
   const returnHeading = target.querySelector("[data-return-heading]");
   const currentView = target.querySelector("[data-current-view]");
+  const quoteSummary = target.querySelector("[data-quote-summary]");
+  const filterToggle = target.querySelector("[data-filter-toggle]");
+  const filterToggleLabel = target.querySelector("[data-filter-toggle-label]");
+  const secondaryTools = target.querySelector("#perf-tool-secondary");
+  const typeTools = target.querySelector("#perf-tool-types");
   const selectionHint = target.querySelector("[data-selection-hint]");
   const compareLink = target.querySelector("[data-compare-link]");
   const compareMsg = target.querySelector("[data-compare-msg]");
@@ -375,22 +380,37 @@ export function installPerformanceRanking(root) {
   }
 
   function updateCurrentView() {
+    const basis = state.basis === "adjusted" ? "含息" : "不含息";
+    const quote = `${resolveRankingCurrency(state)}・${basis}`;
+    if (quoteSummary) quoteSummary.textContent = quote;
     if (!currentView) return;
-    const currency = resolveRankingCurrency(state);
-    const currencyLabel = state.currency === "auto" ? `自動（${currency}，依市場）` : currency;
-    const basisLabel = state.basis === "adjusted" ? "含息（調整後價格）" : "不含息（價格）";
-    let text =
-      `目前檢視：${MARKET_LABELS[state.market]}・${TYPE_LABELS[state.type]}・${state.years} 年・` +
-      `${state.mode === "dca" ? "定期定額" : "單筆持有"}・計價 ${currencyLabel}・${basisLabel}`;
-    if (state.type === "etf" && state.subtype !== "all") {
-      const label =
-        RANKING_SUBTYPE_LABELS[state.subtype] ||
-        subtypeSelect.selectedOptions?.[0]?.textContent ||
-        state.subtype;
-      text += `・ETF 子類別 ${label}`;
-    }
-    currentView.textContent = text;
+    const subtype = state.type === "etf" && state.subtype !== "all"
+      ? RANKING_SUBTYPE_LABELS[state.subtype] || subtypeSelect.selectedOptions?.[0]?.textContent || state.subtype
+      : "";
+    currentView.textContent = [
+      TYPE_LABELS[state.type], subtype, `${state.years} 年`,
+      state.mode === "dca" ? "定期定額" : "單筆", quote,
+    ].filter(Boolean).join("・");
   }
+
+  function setFiltersExpanded(open) {
+    form.classList.toggle("perf-filters-expanded", open);
+    filterToggle?.setAttribute("aria-expanded", String(open));
+    if (filterToggleLabel) filterToggleLabel.textContent = open ? "收合篩選" : "篩選";
+  }
+
+  filterToggle?.addEventListener("click", () => {
+    setFiltersExpanded(filterToggle.getAttribute("aria-expanded") !== "true");
+  });
+  form.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || filterToggle?.getAttribute("aria-expanded") !== "true"
+        || !filterToggle.getClientRects().length) return;
+    if (event.target === filterToggle || secondaryTools?.contains(event.target) || typeTools?.contains(event.target)) {
+      event.preventDefault();
+      setFiltersExpanded(false);
+      filterToggle.focus();
+    }
+  });
 
   function updateUrl() {
     try {
@@ -416,6 +436,7 @@ export function installPerformanceRanking(root) {
   }
 
   function setLoading() {
+    status?.classList.remove("perf-visually-hidden");
     if (status) status.textContent = "正在載入排行資料…";
     if (errorBox) errorBox.hidden = true;
     if (emptyBox) emptyBox.hidden = true;
@@ -430,6 +451,7 @@ export function installPerformanceRanking(root) {
   }
 
   function setError() {
+    status?.classList.remove("perf-visually-hidden");
     if (status) status.textContent = "";
     if (errorText) errorText.textContent = "暫時無法載入排行資料，請稍後重試。";
     if (errorBox) errorBox.hidden = false;
@@ -578,6 +600,7 @@ export function installPerformanceRanking(root) {
   function updateSelectionUI() {
     const codes = [...selected];
     if (!selectionHint) return;
+    selectionHint.hidden = state.mode !== "dca" && !codes.length && !selectionNotice;
     if (selectionNotice) {
       selectionHint.textContent = selectionNotice;
     } else if (state.mode !== "dca") {
@@ -645,6 +668,7 @@ export function installPerformanceRanking(root) {
     const rows = renderRows();
     renderCoverageAndBenchmark(rows.length);
     if (status) {
+      status.classList.toggle("perf-visually-hidden", rows.length > 0);
       status.textContent = rows.length ? `排行資料已更新，共 ${rows.length} 檔。` : "此組合尚無可顯示的標的。";
     }
     updateSelectionUI();

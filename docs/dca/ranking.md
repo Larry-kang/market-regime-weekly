@@ -15,79 +15,86 @@ hide:
 <section class="performance-ranking" data-performance-ranking aria-label="歷史績效排行工具">
 
 <section class="perf-panel perf-controls" aria-labelledby="perf-controls-heading">
-  <h2 id="perf-controls-heading">檢視條件</h2>
-  <p class="perf-hint">變更任一條件，下方排行、參考基準與涵蓋期間將隨即更新。</p>
-  <form data-ranking-form aria-label="排行檢視條件">
-    <fieldset class="perf-fieldset">
-      <legend>投資方式</legend>
-      <div class="perf-options">
-        <label class="perf-choice"><input type="radio" name="mode" value="lump" checked><span>單筆持有</span></label>
-        <label class="perf-choice"><input type="radio" name="mode" value="dca"><span>定期定額</span></label>
-      </div>
-    </fieldset>
-
-    <fieldset class="perf-fieldset">
-      <legend>市場</legend>
-      <div class="perf-options">
-        <label class="perf-choice"><input type="radio" name="market" value="tw" checked><span>台股</span></label>
-        <label class="perf-choice"><input type="radio" name="market" value="us"><span>美股</span></label>
-      </div>
-    </fieldset>
-
-    <fieldset class="perf-fieldset">
-      <legend>類別</legend>
-      <div class="perf-options">
-        <label class="perf-choice"><input type="radio" name="type" value="etf" checked><span>非槓桿 ETF</span></label>
-        <label class="perf-choice"><input type="radio" name="type" value="stock"><span>個股</span></label>
-        <label class="perf-choice"><input type="radio" name="type" value="leveraged"><span>每日槓桿 ETF</span></label>
-      </div>
-    </fieldset>
-
-    <fieldset class="perf-fieldset">
-      <legend>期間（年）</legend>
-      <div class="perf-options">
-        <label class="perf-choice"><input type="radio" name="years" value="1"><span>1 年</span></label>
-        <label class="perf-choice"><input type="radio" name="years" value="3" checked><span>3 年</span></label>
-        <label class="perf-choice"><input type="radio" name="years" value="5"><span>5 年</span></label>
-        <label class="perf-choice"><input type="radio" name="years" value="10"><span>10 年</span></label>
-      </div>
-    </fieldset>
-
-    <fieldset class="perf-fieldset" data-subtype-field>
-      <legend>ETF 子類別</legend>
-      <div class="perf-options">
-        <label class="perf-select-label">
-          <span class="perf-visually-hidden">ETF 子類別</span>
-          <select data-subtype-select name="subtype" aria-label="ETF 子類別">
-            <option value="all" selected>全部</option>
-          </select>
-        </label>
-      </div>
-    </fieldset>
-
-    <details class="perf-advanced">
-      <summary>比較設定 · 幣別與配息口徑</summary>
-      <div class="perf-advanced-body">
-        <fieldset class="perf-fieldset">
-          <legend>計價幣別</legend>
-          <div class="perf-options">
-            <label class="perf-choice"><input type="radio" name="currency" value="auto" checked><span>自動（依市場）</span></label>
-            <label class="perf-choice"><input type="radio" name="currency" value="TWD"><span>TWD</span></label>
-            <label class="perf-choice"><input type="radio" name="currency" value="USD"><span>USD</span></label>
-          </div>
-        </fieldset>
-
-        <fieldset class="perf-fieldset">
-          <legend>配息處理</legend>
-          <div class="perf-options">
-            <label class="perf-choice"><input type="radio" name="basis" value="adjusted" checked><span>含息（調整後價格）</span></label>
-            <label class="perf-choice"><input type="radio" name="basis" value="price"><span>不含息（價格）</span></label>
-          </div>
-        </fieldset>
-      </div>
-    </details>
+  <h2 id="perf-controls-heading" class="perf-visually-hidden">檢視條件</h2>
+  <form data-ranking-form class="perf-tool-form" aria-label="排行檢視條件">
+    <div class="perf-tool-row perf-tool-primary">
+      <fieldset class="perf-fieldset perf-tool-group">
+        <legend>市場</legend>
+        <span class="perf-tool-label" aria-hidden="true">市場</span>
+        <div class="perf-options">
+          <label class="perf-choice"><input type="radio" name="market" value="tw" checked><span>台股</span></label>
+          <label class="perf-choice"><input type="radio" name="market" value="us"><span>美股</span></label>
+        </div>
+      </fieldset>
+      <button type="button" class="perf-tool-toggle" data-filter-toggle aria-expanded="false" aria-controls="perf-tool-types perf-tool-secondary">
+        <span data-filter-toggle-label>篩選</span><span aria-hidden="true"> ▾</span>
+      </button>
+      <fieldset class="perf-fieldset perf-tool-group perf-tool-types" id="perf-tool-types">
+        <legend>類別</legend>
+        <span class="perf-tool-label" aria-hidden="true">類別</span>
+        <div class="perf-options">
+          <label class="perf-choice"><input type="radio" name="type" value="etf" checked><span>非槓桿 ETF</span></label>
+          <label class="perf-choice"><input type="radio" name="type" value="stock"><span>個股</span></label>
+          <label class="perf-choice"><input type="radio" name="type" value="leveraged"><span>每日槓桿 ETF</span></label>
+        </div>
+      </fieldset>
+    </div>
+    <p class="perf-tool-summary" data-current-view aria-live="polite"></p>
+    <div class="perf-tool-row perf-tool-secondary" id="perf-tool-secondary">
+      <fieldset class="perf-fieldset perf-tool-group">
+        <legend>投資方式</legend>
+        <span class="perf-tool-label" aria-hidden="true">投資方式</span>
+        <div class="perf-options">
+          <label class="perf-choice"><input type="radio" name="mode" value="lump" checked><span>單筆持有</span></label>
+          <label class="perf-choice"><input type="radio" name="mode" value="dca"><span>定期定額</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="perf-fieldset perf-tool-group">
+        <legend>期間（年）</legend>
+        <span class="perf-tool-label" aria-hidden="true">期間</span>
+        <div class="perf-options">
+          <label class="perf-choice"><input type="radio" name="years" value="1"><span>1 年</span></label>
+          <label class="perf-choice"><input type="radio" name="years" value="3" checked><span>3 年</span></label>
+          <label class="perf-choice"><input type="radio" name="years" value="5"><span>5 年</span></label>
+          <label class="perf-choice"><input type="radio" name="years" value="10"><span>10 年</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="perf-fieldset perf-tool-group" data-subtype-field>
+        <legend>ETF 子類別</legend>
+        <span class="perf-tool-label" aria-hidden="true">ETF 子類</span>
+        <div class="perf-options">
+          <label class="perf-select-label">
+            <span class="perf-visually-hidden">ETF 子類別</span>
+            <select data-subtype-select name="subtype" aria-label="ETF 子類別">
+              <option value="all" selected>全部</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+      <details class="perf-advanced perf-tool-more">
+        <summary>更多設定 <span aria-hidden="true">&nbsp;▾</span></summary>
+        <div class="perf-advanced-body">
+          <fieldset class="perf-fieldset perf-tool-group">
+            <legend>計價幣別</legend>
+        <span class="perf-tool-label" aria-hidden="true">計價幣別</span>
+            <div class="perf-options">
+              <label class="perf-choice"><input type="radio" name="currency" value="auto" checked><span>自動（依市場）</span></label>
+              <label class="perf-choice"><input type="radio" name="currency" value="TWD"><span>TWD</span></label>
+              <label class="perf-choice"><input type="radio" name="currency" value="USD"><span>USD</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="perf-fieldset perf-tool-group">
+            <legend>配息處理</legend>
+        <span class="perf-tool-label" aria-hidden="true">配息處理</span>
+            <div class="perf-options">
+              <label class="perf-choice"><input type="radio" name="basis" value="adjusted" checked><span>含息（調整後價格）</span></label>
+              <label class="perf-choice"><input type="radio" name="basis" value="price"><span>不含息（價格）</span></label>
+            </div>
+          </fieldset>
+        </div>
+      </details>
+    </div>
   </form>
-  <p class="perf-current-view" data-current-view aria-live="polite"></p>
 </section>
 
 <section aria-labelledby="perf-results-heading">
@@ -95,9 +102,12 @@ hide:
     <div class="perf-toolbar">
       <div>
         <h2 id="perf-results-heading" data-results-heading tabindex="-1">排行結果</h2>
-        <p class="perf-selection-hint" data-selection-hint aria-live="polite">已勾選 0 項，請勾選恰好 2 項以前往 DCA 比較。</p>
+        <p class="perf-selection-hint" data-selection-hint aria-live="polite" hidden></p>
       </div>
-      <label class="perf-sort">排序 <select data-ranking-sort><option value="return">累計報酬</option><option value="drawdown">最大回撤較小</option></select></label>
+      <div class="perf-tool-result-meta">
+        <span class="perf-tool-quote" data-quote-summary></span>
+        <label class="perf-sort">排序 <select data-ranking-sort><option value="return">累計報酬</option><option value="drawdown">最大回撤較小</option></select></label>
+      </div>
       <a class="perf-btn-primary" data-compare-link href="../" hidden>前往 DCA 比較 <span aria-hidden="true">→</span></a>
     </div>
     <div class="perf-compare-msg" data-compare-msg role="status" hidden>
@@ -106,7 +116,7 @@ hide:
   </div>
 
   <p class="perf-bench" data-market="tw" data-benchmark hidden>
-    <span class="perf-bench-label">參考基準（中性，僅供對照）：</span>
+    <span class="perf-bench-label">參考基準：</span>
     <strong data-benchmark-name></strong>
     <span class="perf-bench-val" data-benchmark-value></span>
     <span class="perf-bench-note">基準採與排行相同的期間、投資方式與口徑計算，不是績效保證。</span>
