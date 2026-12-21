@@ -144,7 +144,7 @@ class BuiltHtmlTests(unittest.TestCase):
 
     def test_theme_script_is_a_module_and_font_licence_still_ships(self):
         html = (self.site / "index.html").read_text(encoding="utf-8")
-        self.assertRegex(html, r'<script[^>]*src="[^"]*assets/theme\.js"[^>]*type="module"|<script[^>]*type="module"[^>]*src="[^"]*assets/theme\.js"')
+        self.assertRegex(html, r'<script[^>]*src="[^"]*assets/theme\.js(?:\?v=[0-9a-f]{8})?"[^>]*type="module"|<script[^>]*type="module"[^>]*src="[^"]*assets/theme\.js(?:\?v=[0-9a-f]{8})?"')
         self.assertTrue((self.site / "assets/fonts/OFL.txt").is_file())
         self.assertTrue((self.site / "assets/fonts/mrw-pixel-heading.woff2").is_file())
 
