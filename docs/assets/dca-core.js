@@ -238,3 +238,76 @@ export function rankComparison(search, known, currentMonth) {
   catch { return null; }
   return {a, b, from, to, currency, includeDividends: dividends === "1"};
 }
+
+const STYLE_LABEL = { dca: "每月定投", lump: "單筆" };
+const BUDGET_FMT = new Intl.NumberFormat("zh-TW", { maximumFractionDigits: 2 });
+
+/** Resolve comparison mode, per-side simulation settings, labels, chart cashflow mode, and rolling-stat eligibility. */
+export function resolveComparison({ mode, a, b, styleA = "dca", styleB = "dca", names = {} }) {
+  const labelFor = ticker => names[ticker] ?? ticker;
+  if (mode === "frequency") {
+    return {
+      mode: "frequency",
+      sameAsset: true,
+      sides: [
+        { ticker: a, simMode: false, style: "dca", label: labelFor(a) + " 每月" },
+        { ticker: a, simMode: true, style: "dca", label: labelFor(a) + " 每週" },
+      ],
+      differentCashflows: true,
+      hasLump: false,
+      bothLump: false,
+      showRolling: false,
+    };
+  }
+  const sA = styleA === "lump" ? "lump" : "dca";
+  const sB = styleB === "lump" ? "lump" : "dca";
+  const sameAsset = a === b;
+  if (sameAsset && sA === sB) {
+    throw new Error("同一標的請選不同投入方式");
+  }
+  const differentCashflows = sA !== sB;
+  return {
+    mode: "assets",
+    sameAsset,
+    sides: [
+      { ticker: a, simMode: sA === "lump" ? "lump" : false, style: sA, label: labelFor(a) + " · " + STYLE_LABEL[sA] },
+      { ticker: b, simMode: sB === "lump" ? "lump" : false, style: sB, label: labelFor(b) + " · " + STYLE_LABEL[sB] },
+    ],
+    differentCashflows,
+    hasLump: sA === "lump" || sB === "lump",
+    bothLump: sA === "lump" && sB === "lump",
+    showRolling: sameAsset && differentCashflows,
+  };
+}
+
+/** Build 3 chart lines (shared cumulative contribution) or 4 lines (separate cumulative contributions). */
+export function buildChartLines(results, differentCashflows) {
+  const lines = results.map(v => ({ label: v.label, values: v.series.map(p => p.value) }));
+  results.slice(0, differentCashflows ? 2 : 1).forEach(v => lines.push({
+    label: differentCashflows ? v.label + " 累計投入" : "兩組累計投入",
+    values: v.series.map(p => p.paid),
+  }));
+  return lines;
+}
+
+/** Map one-click comparison presets to form state. */
+export function presetState(preset, currentA) {
+  if (preset === "same-lump") {
+    return { mode: "assets", a: currentA, b: currentA, styleA: "lump", styleB: "dca" };
+  }
+  const [a, b] = preset;
+  return { mode: "assets", a, b, styleA: "dca", styleB: "dca" };
+}
+
+/** Format live lump-sum principal hint under the monthly budget field when either side uses lump sum. */
+export function formatLumpBudgetHint({ mode, styleA, styleB, budget, from, to, now = new Date().toISOString().slice(0, 7) }) {
+  if (mode !== "assets" || (styleA !== "lump" && styleB !== "lump")) return "";
+  if (!Number.isFinite(budget) || budget <= 0 || !from || !to) return "單筆本金 = 每月預算 × 月數";
+  try {
+    const months = monthWindow(from, to, now).length;
+    const total = Math.round(budget * 100) * months / 100;
+    return "單筆本金 = " + BUDGET_FMT.format(budget) + " × " + months + " 個月 = " + BUDGET_FMT.format(total);
+  } catch {
+    return "單筆本金 = 每月預算 × 月數";
+  }
+}

@@ -1,4 +1,4 @@
-import {availableRanges, convertQuotes, monthWindow, parseQuotes, rankComparison, rollingLumpGap, searchAssets, simulate} from "./dca-core.js";
+import {availableRanges, buildChartLines, convertQuotes, formatLumpBudgetHint, monthWindow, parseQuotes, presetState, rankComparison, resolveComparison, rollingLumpGap, searchAssets, simulate} from "./dca-core.js";
 
 const colors = ["var(--dca-a)", "var(--dca-b)", "var(--dca-base)", "var(--dca-base)"];
 const dashes = ["", "8 4", "2 5", "10 4 2 4"];
@@ -44,11 +44,7 @@ async function fetchQuotes(ticker) {
 }
 
 function drawChart(target, legend, results, differentCashflows) {
-  const lines = results.map(v=>({label:v.label, values:v.series.map(p=>p.value)}));
-  results.slice(0, differentCashflows ? 2 : 1).forEach(v=>lines.push({
-    label:differentCashflows ? v.label + " 累計投入" : "兩組累計投入",
-    values:v.series.map(p=>p.paid),
-  }));
+  const lines = buildChartLines(results, differentCashflows);
   const peak = lines.reduce((m, l) => l.values.reduce((high, x) => Math.max(high, x), m), 1);
   const magnitude = 10 ** Math.floor(Math.log10(peak / 4));
   const step = [1, 2, 2.5, 5, 10].find(n => n * magnitude >= peak / 4) * magnitude;
@@ -102,6 +98,8 @@ function install(root) {
     f.mode.value = "assets";
     f.assetA.value = incomingRank.a;
     f.assetB.value = incomingRank.b;
+    f.styleA.value = "dca";
+    f.styleB.value = "dca";
     f.currency.value = incomingRank.currency;
     f.includeDividends.checked = incomingRank.includeDividends;
     f.budget.value = savedBudget[incomingRank.currency];
@@ -145,23 +143,46 @@ function install(root) {
     invalid.focus();
     return false;
   }
+  const lumpHint = root.querySelector("[data-lump-budget]");
+  const currentMonth = () => new Date().toISOString().slice(0, 7);
+  function updateLumpHint() {
+    if (!lumpHint) return;
+    const text = formatLumpBudgetHint({
+      mode: f.mode.value,
+      styleA: f.styleA.value,
+      styleB: f.styleB.value,
+      budget: f.budget.valueAsNumber,
+      from: f.from.value,
+      to: f.to.value,
+      now: currentMonth(),
+    });
+    lumpHint.textContent = text;
+    lumpHint.hidden = !text;
+  }
+  function applyPreset(state) {
+    for (const field of searchFields) {
+      field.value = "";
+      field.dispatchEvent(new Event("input"));
+    }
+    f.mode.value = state.mode;
+    f.assetA.value = state.a;
+    f.assetB.value = state.b;
+    f.styleA.value = state.styleA;
+    f.styleB.value = state.styleB;
+    updateLumpHint();
+    void refresh(true);
+  }
   for (const shortcut of root.querySelectorAll("[data-pair]")) {
     const [a,b] = shortcut.dataset.pair.split(",");
     shortcut.disabled = !options.has(a) || !options.has(b);
-    shortcut.addEventListener("click", () => {
-      for (const field of root.querySelectorAll("[data-filter]")) {
-        field.value = "";
-        field.dispatchEvent(new Event("input"));
-      }
-      f.mode.value = "assets";
-      f.assetA.value = a;
-      f.assetB.value = b;
-      void refresh(true);
-    });
+    shortcut.addEventListener("click", () => applyPreset(presetState([a, b], f.assetA.value)));
+  }
+  const sameLumpBtn = root.querySelector("[data-same-lump]");
+  if (sameLumpBtn) {
+    sameLumpBtn.addEventListener("click", () => applyPreset(presetState("same-lump", f.assetA.value)));
   }
   let active = "1y", ranges = {}, data = null, revision = 0;
-  const currentMonth = () => new Date().toISOString().slice(0, 7);
-  const setRange = range => { f.from.value = range.from; f.to.value = range.to; };
+  const setRange = range => { f.from.value = range.from; f.to.value = range.to; updateLumpHint(); };
   function syncButtons() {
     for (const button of buttons) {
       const key = button.dataset.range;
@@ -176,24 +197,25 @@ function install(root) {
   }
   function run(showResult = false) {
     if (!data || (showResult && !checkSearch()) || !form.reportValidity()) return;
-    const {a, b, histories, mode, same, currency, includeDividends} = data;
-    const lump = mode === "lump", weekly = mode === "frequency";
+    const {plan, histories, currency, includeDividends} = data;
     const money = fmt(currency);
     const from = f.from.value, to = f.to.value, budget = f.budget.valueAsNumber;
+    updateLumpHint();
     try {
       const months = monthWindow(from, to);
       const cents = Math.round(budget * 100);
-      const simulations = [
-        {...simulate(histories[0], months, cents, lump ? "lump" : false), label:names[a] + (lump ? " 單筆" : weekly ? " 每月" : "")},
-        {...simulate(histories[same ? 0 : 1], months, cents, weekly), label:names[b] + (lump ? " 每月" : weekly ? " 每週" : "")},
-      ];
+      const simulations = plan.sides.map((side, index) => ({
+        ...simulate(histories[plan.sameAsset ? 0 : index], months, cents, side.simMode),
+        label: side.label,
+        ticker: side.ticker,
+      }));
       const metrics = simulations.map((s, index) => {
         const card = node("section"); card.dataset.line = index;
         card.append(node("h3", s.label), node("small", "期末價值"));
         const value = node("p", money.format(s.value)); value.className = "dca-value";
         const gain = node("p", (s.gain > 0 ? "+" : "") + pct.format(s.gain / s.paid) + " · " + money.format(s.gain) + " 損益");
         gain.className = "dca-gain"; gain.dataset.gain = s.gain >= 0 ? "positive" : "negative";
-        gain.dataset.market = options.get(index === 0 || same ? a : b).dataset.currency === "TWD" ? "tw" : "us";
+        gain.dataset.market = options.get(s.ticker).dataset.currency === "TWD" ? "tw" : "us";
         card.append(value, gain);
         const dl = node("dl");
         for (const [label,val] of [["累計投入", money.format(s.paid)], ["標的最大回撤（"+currency+"）", pct.format(s.drawdown)], ["最後報價日", s.quoteDate]]) {
@@ -210,12 +232,16 @@ function install(root) {
         + " · " + (includeDividends ? "含息再投入（估算）" : "僅價格（不含息）");
       root.querySelector("[data-metrics]").replaceChildren(...metrics);
       const assumption = root.querySelector("[data-lump-note]");
-      assumption.hidden = !lump;
-      if (lump) assumption.textContent = "兩組期末累計投入皆為 " + money.format(simulations[0].paid) +
-        "。單筆假設起始就有全額本金；定投曲線不含尚未到帳的預算。";
+      assumption.hidden = !plan.hasLump;
+      if (plan.hasLump) {
+        assumption.textContent = "兩組期末累計投入皆為 " + money.format(simulations[0].paid) +
+          (plan.bothLump
+            ? "。單筆假設起始就有全額本金。"
+            : "。單筆假設起始就有全額本金；定投曲線不含尚未到帳的預算。");
+      }
       const rolling = root.querySelector("[data-rolling]");
-      rolling.hidden = !lump;
-      if (lump) {
+      rolling.hidden = !plan.showRolling;
+      if (plan.showRolling) {
         const stats = rollingLumpGap(histories[0], months.length, currentMonth());
         rolling.querySelector("p").textContent = !stats || stats.count < 2
           ? "同長度的可用歷史視窗不足兩組，暫不顯示統計。"
@@ -226,7 +252,7 @@ function install(root) {
             " 個百分點。視窗會重疊，不代表未來勝率。";
       }
       results.hidden = false;
-      drawChart(root.querySelector("[data-chart]"),root.querySelector("[data-legend]"),simulations,same);
+      drawChart(root.querySelector("[data-chart]"),root.querySelector("[data-legend]"),simulations,plan.differentCashflows);
       setStatus("已更新 " + from + " 至 " + to + " 的比較結果。");
       if (showResult) {
         const heading = root.querySelector("#dca-results");
@@ -240,10 +266,17 @@ function install(root) {
   }
   async function refresh(showResult = false) {
     const token = ++revision;
-    const mode = f.mode.value, same = mode !== "assets", a = f.assetA.value, b = same ? a : f.assetB.value;
-    root.querySelector("[data-second]").hidden = same;
-    root.querySelector("[data-first-label]").textContent = same ? "標的" : "標的 A";
-    f.assetB.disabled = same;
+    const mode = f.mode.value, freq = mode === "frequency";
+    const a = f.assetA.value, b = freq ? a : f.assetB.value;
+    const styleA = f.styleA.value, styleB = f.styleB.value;
+    root.querySelector("[data-second]").hidden = freq;
+    root.querySelector("[data-first-label]").textContent = freq ? "標的" : "標的 A";
+    f.assetB.disabled = freq;
+    for (const group of root.querySelectorAll("[data-style-group]")) {
+      group.hidden = freq;
+      for (const radio of group.querySelectorAll("input")) radio.disabled = freq;
+    }
+    updateLumpHint();
     data = null;
     ranges = {};
     syncButtons();
@@ -252,9 +285,9 @@ function install(root) {
     coverage.textContent = "正在確認所選標的有資料的月份。";
     setStatus("");
     try {
-      if (!same && a === b) throw new Error("請選兩個不同標的，或改用每月 vs 每週。");
+      const plan = resolveComparison({ mode, a, b, styleA, styleB, names });
       const currency = f.currency.value;
-      const tickers = [...new Set([a,b])];
+      const tickers = [...new Set(plan.sides.map(s => s.ticker))];
       if (tickers.some(ticker=>!options.has(ticker))) throw new Error("請選擇可試算的標的。");
       const foreign = tickers.some(ticker=>options.get(ticker).dataset.currency !== currency);
       const includeDividends = f.includeDividends.checked;
@@ -270,7 +303,7 @@ function install(root) {
       if (token !== revision) return;
       ranges = availableRanges(histories, currentMonth());
       if (!ranges.max) throw new Error("兩組設定沒有可比較的完整月份。");
-      data = {a, b, histories, mode, same, currency, includeDividends};
+      data = {plan, histories, currency, includeDividends};
       const {from, to} = ranges.max;
       f.from.min = f.to.min = from;
       f.from.max = f.to.max = to;
@@ -315,7 +348,7 @@ function install(root) {
       void refresh();
       return;
     }
-    if (["mode", "assetA", "assetB", "includeDividends"].includes(event.target.name)) {
+    if (["mode", "assetA", "assetB", "styleA", "styleB", "includeDividends"].includes(event.target.name)) {
       void refresh();
       return;
     }
@@ -323,6 +356,7 @@ function install(root) {
       active = null;
       syncButtons();
     }
+    updateLumpHint();
     results.hidden = true;
     setStatus("設定已變更，按「更新比較」重新試算。");
     status.dataset.notice = "true";
@@ -339,6 +373,7 @@ function install(root) {
     else void refresh(true);
   });
   // Native validation is invoked by run(), including after preset clicks.
+  for (const input of [f.budget, f.from, f.to]) input.addEventListener("input", updateLumpHint);
   form.noValidate = true;
   void refresh();
 }
