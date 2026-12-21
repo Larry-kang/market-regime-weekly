@@ -179,7 +179,7 @@ def build_market_snapshot(
     return {
         "schema_version": SCHEMA_VERSION,
         "generated_at": timestamp,
-        "source": "Yahoo Finance via yfinance; Coinbase Exchange fallback for missing BTC-USD daily bars; repository-cached",
+        "source": "Yahoo Finance via yfinance; Coin Metrics (CC BY-NC 4.0) for BTC-USD 2010-07-18..2014-09-16; Coinbase Exchange fallback for missing BTC-USD daily bars; repository-cached",
         "assets": assets,
         "relationships": relationships,
     }
