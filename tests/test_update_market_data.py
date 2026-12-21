@@ -69,5 +69,25 @@ class MarketDataUpdaterTests(unittest.TestCase):
         refresh_history.assert_called_once_with("00679B.TWO", cache_dir=cache_dir, full_rebuild=False)
 
 
+    def test_update_market_data_supports_bounded_workers(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        import pandas as pd
+        from scripts.update_market_data import update_market_data
+
+        assets = [
+            {"key": f"s{i}", "label": f"Stock {i}", "symbol": f"S{i}", "category": "equity", "required": False}
+            for i in range(6)
+        ]
+        fake_df = pd.DataFrame({"Close": [100.0]}, index=pd.to_datetime(["2026-12-18"]))
+        with tempfile.TemporaryDirectory() as tmp, \
+             patch("scripts.update_market_data.DATA_ASSETS", assets), \
+             patch("scripts.update_market_data.refresh_market_history", return_value=fake_df):
+            updated = update_market_data(cache_dir=Path(tmp), group="us", workers=3)
+        self.assertEqual(len(updated), 6)
+        self.assertEqual([u[0] for u in updated], [f"S{i}" for i in range(6)])
+
+
 if __name__ == "__main__":
     unittest.main()

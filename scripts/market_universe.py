@@ -14,6 +14,7 @@ REGISTRY_FILES = (
     "crypto_top20.json",
     "tw_top100.json",
     "dca_expansion.json",
+    "us_sp500_ndx.json",
 )
 
 
@@ -62,6 +63,10 @@ def crypto_top20_registry() -> list[dict]:
 
 def tw_top100_registry() -> list[dict]:
     return _read_registry("tw_top100.json")
+
+
+def us_sp500_ndx_registry() -> list[dict]:
+    return _read_registry("us_sp500_ndx.json")
 
 
 # Shared end-of-day market-data universe.
