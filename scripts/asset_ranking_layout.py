@@ -421,9 +421,31 @@ def size(usd):
     return f"{usd / 1e12:.2f} 兆美元" if usd >= 1e12 else f"{usd / 1e8:,.1f} 億美元"
 
 
-def icon(row):
+LOGO_ROOT = Path(__file__).resolve().parents[1] / "docs"
+# Generic per-kind logo folders so follow-up asset classes (stocks, ETFs, metals) plug in unchanged.
+LOGO_KINDS = {"crypto": "crypto"}
+
+
+def logo_path(row, logo_root=None):
+    """Site-relative path of a bundled local logo, or None when no file is shipped (text badge fallback)."""
+    folder = LOGO_KINDS.get(row["kind"])
+    key = row["key"]
+    if not folder or not re.fullmatch(r"[a-z0-9_-]+", key):
+        return None
+    rel = f"assets/logos/{folder}/{key}.svg"
+    return rel if ((logo_root or LOGO_ROOT) / rel).is_file() else None
+
+
+def icon(row, logo_root=None):
+    logo = logo_path(row, logo_root)
+    if logo:
+        # Same-origin static file; lazy + fixed size keeps the page lean and avoids layout shift.
+        return (f'<span class="rank-icon rank-logo" data-kind="{row["kind"]}" aria-hidden="true">'
+                f'<img src="../{logo}" alt="" loading="lazy" decoding="async" width="32" height="32"></span>')
     mark = MARKS.get(row["key"], row["symbol"].split(".")[0][:4])
-    return f'<span class="rank-icon" data-kind="{row["kind"]}" aria-hidden="true">{escape(mark)}</span>'
+    chars = min(len(mark), 5)
+    return (f'<span class="rank-icon" data-kind="{row["kind"]}" data-chars="{chars}" aria-hidden="true">'
+            f'{escape(mark)}</span>')
 
 
 def ranking(data):
