@@ -164,7 +164,7 @@ export function simulate(quotes, months, monthlyCents, mode = false) {
 
 // Same duration, forward-only monthly starts. Contributions cancel out of the
 // lump-minus-monthly return difference; use a prefix sum of inverse buy prices.
-export function rollingLumpGap(quotes, length, now = new Date().toISOString().slice(0, 7)) {
+export function rollingLumpGap(quotes, length, now = new Date().toISOString().slice(0, 7), dcaStyle = "monthly") {
   if (!Number.isSafeInteger(length) || length < 1) return null;
   const coverage = availableRanges([quotes], now).max;
   if (!coverage) return null;
@@ -184,7 +184,15 @@ export function rollingLumpGap(quotes, length, now = new Date().toISOString().sl
     const end = i + length - 1;
     const first = quotesByMonth[i].first, last = quotesByMonth[end].last;
     if (utc(first[0]) - all[i].start > 7 * DAY || all[end].after - DAY - utc(last[0]) > 7 * DAY) continue;
-    const gap = last[1] * (1 / first[1] - (prefix[end+1] - prefix[i]) / length);
+    let gap;
+    if (dcaStyle === "weekly") {
+      // Weekly buys follow each Monday's next quote, so reuse the simulation instead of month-start prices.
+      const window = all.slice(i, end + 1);
+      const lump = simulate(quotes, window, 10000, "lump"), weekly = simulate(quotes, window, 10000, true);
+      gap = lump.value / lump.paid - weekly.value / weekly.paid;
+    } else {
+      gap = last[1] * (1 / first[1] - (prefix[end+1] - prefix[i]) / length);
+    }
     gaps.push(Math.abs(gap) <= 1e-9 ? 0 : gap);
   }
   if (!gaps.length) return null;
@@ -239,44 +247,33 @@ export function rankComparison(search, known, currentMonth) {
   return {a, b, from, to, currency, includeDividends: dividends === "1"};
 }
 
-const STYLE_LABEL = { dca: "每月定投", lump: "單筆" };
+const STYLE_LABEL = { monthly: "每月定投", weekly: "每週定投", lump: "單筆" };
+const SIM_MODE = { monthly: false, weekly: true, lump: "lump" };
 const BUDGET_FMT = new Intl.NumberFormat("zh-TW", { maximumFractionDigits: 2 });
+const styleOf = value => (value === "weekly" || value === "lump") ? value : "monthly";
 
-/** Resolve comparison mode, per-side simulation settings, labels, chart cashflow mode, and rolling-stat eligibility. */
-export function resolveComparison({ mode, a, b, styleA = "dca", styleB = "dca", names = {} }) {
+/** Resolve per-side investment styles (monthly / weekly / lump), labels, chart cashflow mode, and rolling-stat eligibility. */
+export function resolveComparison({ a, b, styleA = "monthly", styleB = "monthly", names = {} }) {
   const labelFor = ticker => names[ticker] ?? ticker;
-  if (mode === "frequency") {
-    return {
-      mode: "frequency",
-      sameAsset: true,
-      sides: [
-        { ticker: a, simMode: false, style: "dca", label: labelFor(a) + " 每月" },
-        { ticker: a, simMode: true, style: "dca", label: labelFor(a) + " 每週" },
-      ],
-      differentCashflows: true,
-      hasLump: false,
-      bothLump: false,
-      showRolling: false,
-    };
-  }
-  const sA = styleA === "lump" ? "lump" : "dca";
-  const sB = styleB === "lump" ? "lump" : "dca";
+  const sA = styleOf(styleA);
+  const sB = styleOf(styleB);
   const sameAsset = a === b;
   if (sameAsset && sA === sB) {
     throw new Error("同一標的請選不同投入方式");
   }
   const differentCashflows = sA !== sB;
+  const hasLump = sA === "lump" || sB === "lump";
   return {
-    mode: "assets",
     sameAsset,
-    sides: [
-      { ticker: a, simMode: sA === "lump" ? "lump" : false, style: sA, label: labelFor(a) + " · " + STYLE_LABEL[sA] },
-      { ticker: b, simMode: sB === "lump" ? "lump" : false, style: sB, label: labelFor(b) + " · " + STYLE_LABEL[sB] },
-    ],
+    sides: [sA, sB].map((style, index) => {
+      const ticker = index === 0 ? a : b;
+      return { ticker, simMode: SIM_MODE[style], style, label: labelFor(ticker) + " · " + STYLE_LABEL[style] };
+    }),
     differentCashflows,
-    hasLump: sA === "lump" || sB === "lump",
+    hasLump,
     bothLump: sA === "lump" && sB === "lump",
-    showRolling: sameAsset && differentCashflows,
+    showRolling: sameAsset && differentCashflows && hasLump,
+    rollingStyle: sA === "lump" ? sB : sA,
   };
 }
 
@@ -293,15 +290,18 @@ export function buildChartLines(results, differentCashflows) {
 /** Map one-click comparison presets to form state. */
 export function presetState(preset, currentA) {
   if (preset === "same-lump") {
-    return { mode: "assets", a: currentA, b: currentA, styleA: "lump", styleB: "dca" };
+    return { a: currentA, b: currentA, styleA: "lump", styleB: "monthly" };
+  }
+  if (preset === "same-weekly") {
+    return { a: currentA, b: currentA, styleA: "monthly", styleB: "weekly" };
   }
   const [a, b] = preset;
-  return { mode: "assets", a, b, styleA: "dca", styleB: "dca" };
+  return { a, b, styleA: "monthly", styleB: "monthly" };
 }
 
 /** Format live lump-sum principal hint under the monthly budget field when either side uses lump sum. */
-export function formatLumpBudgetHint({ mode, styleA, styleB, budget, from, to, now = new Date().toISOString().slice(0, 7) }) {
-  if (mode !== "assets" || (styleA !== "lump" && styleB !== "lump")) return "";
+export function formatLumpBudgetHint({ styleA, styleB, budget, from, to, now = new Date().toISOString().slice(0, 7) }) {
+  if (styleA !== "lump" && styleB !== "lump") return "";
   if (!Number.isFinite(budget) || budget <= 0 || !from || !to) return "單筆本金 = 每月預算 × 月數";
   try {
     const months = monthWindow(from, to, now).length;
