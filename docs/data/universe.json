@@ -2,29 +2,6 @@
   "schema_version": 1,
   "assets": [
     {
-      "key": "btc",
-      "label": "BTC",
-      "symbol": "BTC-USD",
-      "category": "crypto",
-      "required": true,
-      "roles": [
-        "core",
-        "finance",
-        "sar"
-      ]
-    },
-    {
-      "key": "eth",
-      "label": "ETH",
-      "symbol": "ETH-USD",
-      "category": "crypto",
-      "required": true,
-      "roles": [
-        "finance",
-        "sar"
-      ]
-    },
-    {
       "key": "taiex",
       "label": "TAIEX",
       "symbol": "^TWII",
@@ -67,27 +44,6 @@
         "public_report",
         "finance",
         "sar"
-      ]
-    },
-    {
-      "key": "gold",
-      "label": "Gold",
-      "symbol": "GC=F",
-      "category": "macro",
-      "required": true,
-      "roles": [
-        "public_report",
-        "macro"
-      ]
-    },
-    {
-      "key": "silver",
-      "label": "Silver",
-      "symbol": "SI=F",
-      "category": "macro",
-      "required": false,
-      "roles": [
-        "macro"
       ]
     },
     {
@@ -358,46 +314,6 @@
       "required": false,
       "roles": [
         "sar"
-      ]
-    },
-    {
-      "key": "tw2330",
-      "label": "台積電",
-      "symbol": "2330.TW",
-      "category": "tw_equity",
-      "required": false,
-      "roles": [
-        "dca"
-      ]
-    },
-    {
-      "key": "tw2317",
-      "label": "鴻海",
-      "symbol": "2317.TW",
-      "category": "tw_equity",
-      "required": false,
-      "roles": [
-        "dca"
-      ]
-    },
-    {
-      "key": "tw2454",
-      "label": "聯發科",
-      "symbol": "2454.TW",
-      "category": "tw_equity",
-      "required": false,
-      "roles": [
-        "dca"
-      ]
-    },
-    {
-      "key": "tw2308",
-      "label": "台達電",
-      "symbol": "2308.TW",
-      "category": "tw_equity",
-      "required": false,
-      "roles": [
-        "dca"
       ]
     },
     {
@@ -885,6 +801,1722 @@
       ]
     },
     {
+      "key": "gold",
+      "label": "Gold",
+      "symbol": "GC=F",
+      "category": "macro",
+      "required": true,
+      "roles": [
+        "public_report",
+        "macro",
+        "metals",
+        "metal_future",
+        "dca"
+      ],
+      "metal_type": "future",
+      "dca_label": "黃金期貨（參考）"
+    },
+    {
+      "key": "silver",
+      "label": "Silver",
+      "symbol": "SI=F",
+      "category": "macro",
+      "required": false,
+      "roles": [
+        "macro",
+        "metals",
+        "metal_future",
+        "dca"
+      ],
+      "metal_type": "future",
+      "dca_label": "白銀期貨（參考）"
+    },
+    {
+      "key": "platinum",
+      "label": "鉑金期貨",
+      "symbol": "PL=F",
+      "category": "metal_future",
+      "required": false,
+      "roles": [
+        "metals",
+        "metal_future",
+        "dca"
+      ],
+      "metal_type": "future",
+      "dca_label": "鉑金期貨（參考）"
+    },
+    {
+      "key": "palladium",
+      "label": "鈀金期貨",
+      "symbol": "PA=F",
+      "category": "metal_future",
+      "required": false,
+      "roles": [
+        "metals",
+        "metal_future",
+        "dca"
+      ],
+      "metal_type": "future",
+      "dca_label": "鈀金期貨（參考）"
+    },
+    {
+      "key": "copper",
+      "label": "銅期貨",
+      "symbol": "HG=F",
+      "category": "metal_future",
+      "required": false,
+      "roles": [
+        "metals",
+        "metal_future",
+        "dca"
+      ],
+      "metal_type": "future",
+      "dca_label": "銅期貨（參考）"
+    },
+    {
+      "key": "gld",
+      "label": "SPDR 黃金信託",
+      "symbol": "GLD",
+      "category": "commodity_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion",
+        "metals"
+      ],
+      "metal_type": "etf"
+    },
+    {
+      "key": "slv",
+      "label": "iShares 白銀信託",
+      "symbol": "SLV",
+      "category": "commodity_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion",
+        "metals"
+      ],
+      "metal_type": "etf"
+    },
+    {
+      "key": "pplt",
+      "label": "abrdn 實體鉑金 ETF",
+      "symbol": "PPLT",
+      "category": "commodity_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "metals"
+      ],
+      "metal_type": "etf"
+    },
+    {
+      "key": "pall",
+      "label": "abrdn 實體鈀金 ETF",
+      "symbol": "PALL",
+      "category": "commodity_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "metals"
+      ],
+      "metal_type": "etf"
+    },
+    {
+      "key": "cper",
+      "label": "美國銅指數 ETF",
+      "symbol": "CPER",
+      "category": "commodity_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "metals"
+      ],
+      "metal_type": "etf"
+    },
+    {
+      "key": "btc",
+      "label": "BTC",
+      "name": "Bitcoin",
+      "symbol": "BTC-USD",
+      "coingecko_id": "bitcoin",
+      "category": "crypto",
+      "required": true,
+      "roles": [
+        "core",
+        "finance",
+        "sar",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "eth",
+      "label": "ETH",
+      "name": "Ethereum",
+      "symbol": "ETH-USD",
+      "coingecko_id": "ethereum",
+      "category": "crypto",
+      "required": true,
+      "roles": [
+        "finance",
+        "sar",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "bnb",
+      "label": "BNB",
+      "name": "BNB",
+      "symbol": "BNB-USD",
+      "coingecko_id": "binancecoin",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "xrp",
+      "label": "XRP",
+      "name": "XRP",
+      "symbol": "XRP-USD",
+      "coingecko_id": "ripple",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "sol",
+      "label": "SOL",
+      "name": "Solana",
+      "symbol": "SOL-USD",
+      "coingecko_id": "solana",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "trx",
+      "label": "TRX",
+      "name": "TRON",
+      "symbol": "TRX-USD",
+      "coingecko_id": "tron",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "hype",
+      "label": "HYPE",
+      "name": "Hyperliquid",
+      "symbol": "HYPE32196-USD",
+      "coingecko_id": "hyperliquid",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "zec",
+      "label": "ZEC",
+      "name": "Zcash",
+      "symbol": "ZEC-USD",
+      "coingecko_id": "zcash",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "leo",
+      "label": "LEO",
+      "name": "LEO Token",
+      "symbol": "LEO-USD",
+      "coingecko_id": "leo-token",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "doge",
+      "label": "DOGE",
+      "name": "Dogecoin",
+      "symbol": "DOGE-USD",
+      "coingecko_id": "dogecoin",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "xmr",
+      "label": "XMR",
+      "name": "Monero",
+      "symbol": "XMR-USD",
+      "coingecko_id": "monero",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "link",
+      "label": "LINK",
+      "name": "Chainlink",
+      "symbol": "LINK-USD",
+      "coingecko_id": "chainlink",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "wbt",
+      "label": "WBT",
+      "name": "WhiteBIT Coin",
+      "symbol": "WBT-USD",
+      "coingecko_id": "whitebit",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "ada",
+      "label": "ADA",
+      "name": "Cardano",
+      "symbol": "ADA-USD",
+      "coingecko_id": "cardano",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "xlm",
+      "label": "XLM",
+      "name": "Stellar",
+      "symbol": "XLM-USD",
+      "coingecko_id": "stellar",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "bch",
+      "label": "BCH",
+      "name": "Bitcoin Cash",
+      "symbol": "BCH-USD",
+      "coingecko_id": "bitcoin-cash",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "ltc",
+      "label": "LTC",
+      "name": "Litecoin",
+      "symbol": "LTC-USD",
+      "coingecko_id": "litecoin",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "cc",
+      "label": "CC",
+      "name": "Canton",
+      "symbol": "CC37263-USD",
+      "coingecko_id": "canton-network",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "near",
+      "label": "NEAR",
+      "name": "NEAR Protocol",
+      "symbol": "NEAR-USD",
+      "coingecko_id": "near",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "uni",
+      "label": "UNI",
+      "name": "Uniswap",
+      "symbol": "UNI7083-USD",
+      "coingecko_id": "uniswap",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "tw2330",
+      "label": "台積電",
+      "symbol": "2330.TW",
+      "code": "2330",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2454",
+      "label": "聯發科",
+      "symbol": "2454.TW",
+      "code": "2454",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2317",
+      "label": "鴻海",
+      "symbol": "2317.TW",
+      "code": "2317",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2308",
+      "label": "台達電",
+      "symbol": "2308.TW",
+      "code": "2308",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw3711",
+      "label": "日月光投控",
+      "symbol": "3711.TW",
+      "code": "3711",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2881",
+      "label": "富邦金",
+      "symbol": "2881.TW",
+      "code": "2881",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw1303",
+      "label": "南亞",
+      "symbol": "1303.TW",
+      "code": "1303",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2882",
+      "label": "國泰金",
+      "symbol": "2882.TW",
+      "code": "2882",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2383",
+      "label": "台光電",
+      "symbol": "2383.TW",
+      "code": "2383",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2412",
+      "label": "中華電",
+      "symbol": "2412.TW",
+      "code": "2412",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2382",
+      "label": "廣達",
+      "symbol": "2382.TW",
+      "code": "2382",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2303",
+      "label": "聯電",
+      "symbol": "2303.TW",
+      "code": "2303",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw3037",
+      "label": "欣興",
+      "symbol": "3037.TW",
+      "code": "3037",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2891",
+      "label": "中信金",
+      "symbol": "2891.TW",
+      "code": "2891",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2345",
+      "label": "智邦",
+      "symbol": "2345.TW",
+      "code": "2345",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2408",
+      "label": "南亞科",
+      "symbol": "2408.TW",
+      "code": "2408",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw3017",
+      "label": "奇鋐",
+      "symbol": "3017.TW",
+      "code": "3017",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw6669",
+      "label": "緯穎",
+      "symbol": "6669.TW",
+      "code": "6669",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw3443",
+      "label": "創意",
+      "symbol": "3443.TW",
+      "code": "3443",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2885",
+      "label": "元大金",
+      "symbol": "2885.TW",
+      "code": "2885",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw3653",
+      "label": "健策",
+      "symbol": "3653.TW",
+      "code": "3653",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2887",
+      "label": "台新新光金",
+      "symbol": "2887.TW",
+      "code": "2887",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2327",
+      "label": "國巨*",
+      "symbol": "2327.TW",
+      "code": "2327",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw6505",
+      "label": "台塑化",
+      "symbol": "6505.TW",
+      "code": "6505",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2395",
+      "label": "研華",
+      "symbol": "2395.TW",
+      "code": "2395",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2884",
+      "label": "玉山金",
+      "symbol": "2884.TW",
+      "code": "2884",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2886",
+      "label": "兆豐金",
+      "symbol": "2886.TW",
+      "code": "2886",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2357",
+      "label": "華碩",
+      "symbol": "2357.TW",
+      "code": "2357",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2059",
+      "label": "川湖",
+      "symbol": "2059.TW",
+      "code": "2059",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2603",
+      "label": "長榮",
+      "symbol": "2603.TW",
+      "code": "2603",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2890",
+      "label": "永豐金",
+      "symbol": "2890.TW",
+      "code": "2890",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw3008",
+      "label": "大立光",
+      "symbol": "3008.TW",
+      "code": "3008",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2880",
+      "label": "華南金",
+      "symbol": "2880.TW",
+      "code": "2880",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw6446",
+      "label": "藥華藥",
+      "symbol": "6446.TW",
+      "code": "6446",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw3231",
+      "label": "緯創",
+      "symbol": "3231.TW",
+      "code": "3231",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw7769",
+      "label": "鴻勁",
+      "symbol": "7769.TW",
+      "code": "7769",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw5274",
+      "label": "信驊",
+      "symbol": "5274.TWO",
+      "code": "5274",
+      "exchange": "TPEx",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2892",
+      "label": "第一金",
+      "symbol": "2892.TW",
+      "code": "2892",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2301",
+      "label": "光寶科",
+      "symbol": "2301.TW",
+      "code": "2301",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2344",
+      "label": "華邦電",
+      "symbol": "2344.TW",
+      "code": "2344",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw3045",
+      "label": "台灣大",
+      "symbol": "3045.TW",
+      "code": "3045",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2883",
+      "label": "凱基金",
+      "symbol": "2883.TW",
+      "code": "2883",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw1216",
+      "label": "統一",
+      "symbol": "1216.TW",
+      "code": "1216",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2360",
+      "label": "致茂",
+      "symbol": "2360.TW",
+      "code": "2360",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw5880",
+      "label": "合庫金",
+      "symbol": "5880.TW",
+      "code": "5880",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw3661",
+      "label": "世芯-KY",
+      "symbol": "3661.TW",
+      "code": "3661",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw4904",
+      "label": "遠傳",
+      "symbol": "4904.TW",
+      "code": "4904",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw1301",
+      "label": "台塑",
+      "symbol": "1301.TW",
+      "code": "1301",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2379",
+      "label": "瑞昱",
+      "symbol": "2379.TW",
+      "code": "2379",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2368",
+      "label": "金像電",
+      "symbol": "2368.TW",
+      "code": "2368",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw6223",
+      "label": "旺矽",
+      "symbol": "6223.TWO",
+      "code": "6223",
+      "exchange": "TPEx",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw8299",
+      "label": "群聯",
+      "symbol": "8299.TWO",
+      "code": "8299",
+      "exchange": "TPEx",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw1326",
+      "label": "台化",
+      "symbol": "1326.TW",
+      "code": "1326",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw4958",
+      "label": "臻鼎-KY",
+      "symbol": "4958.TW",
+      "code": "4958",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw8046",
+      "label": "南電",
+      "symbol": "8046.TW",
+      "code": "8046",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2207",
+      "label": "和泰車",
+      "symbol": "2207.TW",
+      "code": "2207",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw6488",
+      "label": "環球晶",
+      "symbol": "6488.TWO",
+      "code": "6488",
+      "exchange": "TPEx",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2801",
+      "label": "彰銀",
+      "symbol": "2801.TW",
+      "code": "2801",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw3529",
+      "label": "力旺",
+      "symbol": "3529.TWO",
+      "code": "3529",
+      "exchange": "TPEx",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2615",
+      "label": "萬海",
+      "symbol": "2615.TW",
+      "code": "2615",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw3044",
+      "label": "健鼎",
+      "symbol": "3044.TW",
+      "code": "3044",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2002",
+      "label": "中鋼",
+      "symbol": "2002.TW",
+      "code": "2002",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw3034",
+      "label": "聯詠",
+      "symbol": "3034.TW",
+      "code": "3034",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw3665",
+      "label": "貿聯-KY",
+      "symbol": "3665.TW",
+      "code": "3665",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw3036",
+      "label": "文曄",
+      "symbol": "3036.TW",
+      "code": "3036",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw3481",
+      "label": "群創",
+      "symbol": "3481.TW",
+      "code": "3481",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw5876",
+      "label": "上海商銀",
+      "symbol": "5876.TW",
+      "code": "5876",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw3105",
+      "label": "穩懋",
+      "symbol": "3105.TWO",
+      "code": "3105",
+      "exchange": "TPEx",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2618",
+      "label": "長榮航",
+      "symbol": "2618.TW",
+      "code": "2618",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw3293",
+      "label": "鈊象",
+      "symbol": "3293.TWO",
+      "code": "3293",
+      "exchange": "TPEx",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2313",
+      "label": "華通",
+      "symbol": "2313.TW",
+      "code": "2313",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw6770",
+      "label": "力積電",
+      "symbol": "6770.TW",
+      "code": "6770",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw5347",
+      "label": "世界",
+      "symbol": "5347.TWO",
+      "code": "5347",
+      "exchange": "TPEx",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw4938",
+      "label": "和碩",
+      "symbol": "4938.TW",
+      "code": "4938",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2449",
+      "label": "京元電子",
+      "symbol": "2449.TW",
+      "code": "2449",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw3189",
+      "label": "景碩",
+      "symbol": "3189.TW",
+      "code": "3189",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw1519",
+      "label": "華城",
+      "symbol": "1519.TW",
+      "code": "1519",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2912",
+      "label": "統一超",
+      "symbol": "2912.TW",
+      "code": "2912",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2609",
+      "label": "陽明",
+      "symbol": "2609.TW",
+      "code": "2609",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw1590",
+      "label": "亞德客-KY",
+      "symbol": "1590.TW",
+      "code": "1590",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw3533",
+      "label": "嘉澤",
+      "symbol": "3533.TW",
+      "code": "3533",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw7734",
+      "label": "印能科技",
+      "symbol": "7734.TWO",
+      "code": "7734",
+      "exchange": "TPEx",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw1101",
+      "label": "台泥",
+      "symbol": "1101.TW",
+      "code": "1101",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw6274",
+      "label": "台燿",
+      "symbol": "6274.TWO",
+      "code": "6274",
+      "exchange": "TPEx",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2404",
+      "label": "漢唐",
+      "symbol": "2404.TW",
+      "code": "2404",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2376",
+      "label": "技嘉",
+      "symbol": "2376.TW",
+      "code": "2376",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw6213",
+      "label": "聯茂",
+      "symbol": "6213.TW",
+      "code": "6213",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw8069",
+      "label": "元太",
+      "symbol": "8069.TWO",
+      "code": "8069",
+      "exchange": "TPEx",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2409",
+      "label": "友達",
+      "symbol": "2409.TW",
+      "code": "2409",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw5871",
+      "label": "中租-KY",
+      "symbol": "5871.TW",
+      "code": "5871",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2834",
+      "label": "臺企銀",
+      "symbol": "2834.TW",
+      "code": "2834",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw3081",
+      "label": "聯亞",
+      "symbol": "3081.TWO",
+      "code": "3081",
+      "exchange": "TPEx",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw1802",
+      "label": "台玻",
+      "symbol": "1802.TW",
+      "code": "1802",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw910322",
+      "label": "康師傅-DR",
+      "symbol": "910322.TW",
+      "code": "910322",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw3702",
+      "label": "大聯大",
+      "symbol": "3702.TW",
+      "code": "3702",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2356",
+      "label": "英業達",
+      "symbol": "2356.TW",
+      "code": "2356",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw6239",
+      "label": "力成",
+      "symbol": "6239.TW",
+      "code": "6239",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw2633",
+      "label": "台灣高鐵",
+      "symbol": "2633.TW",
+      "code": "2633",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw1402",
+      "label": "遠東新",
+      "symbol": "1402.TW",
+      "code": "1402",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
+      "key": "tw1504",
+      "label": "東元",
+      "symbol": "1504.TW",
+      "code": "1504",
+      "exchange": "TWSE",
+      "category": "tw_equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "tw_top100"
+      ]
+    },
+    {
       "key": "tw0051",
       "label": "元大中型100",
       "symbol": "0051.TW",
@@ -984,119 +2616,9 @@
       ]
     },
     {
-      "key": "tw2345",
-      "label": "智邦",
-      "symbol": "2345.TW",
-      "category": "tw_equity",
-      "required": false,
-      "roles": [
-        "dca",
-        "dca_expansion"
-      ]
-    },
-    {
-      "key": "tw2382",
-      "label": "廣達",
-      "symbol": "2382.TW",
-      "category": "tw_equity",
-      "required": false,
-      "roles": [
-        "dca",
-        "dca_expansion"
-      ]
-    },
-    {
-      "key": "tw2383",
-      "label": "台光電",
-      "symbol": "2383.TW",
-      "category": "tw_equity",
-      "required": false,
-      "roles": [
-        "dca",
-        "dca_expansion"
-      ]
-    },
-    {
-      "key": "tw2412",
-      "label": "中華電",
-      "symbol": "2412.TW",
-      "category": "tw_equity",
-      "required": false,
-      "roles": [
-        "dca",
-        "dca_expansion"
-      ]
-    },
-    {
       "key": "tw2474",
       "label": "可成",
       "symbol": "2474.TW",
-      "category": "tw_equity",
-      "required": false,
-      "roles": [
-        "dca",
-        "dca_expansion"
-      ]
-    },
-    {
-      "key": "tw2881",
-      "label": "富邦金",
-      "symbol": "2881.TW",
-      "category": "tw_equity",
-      "required": false,
-      "roles": [
-        "dca",
-        "dca_expansion"
-      ]
-    },
-    {
-      "key": "tw2882",
-      "label": "國泰金",
-      "symbol": "2882.TW",
-      "category": "tw_equity",
-      "required": false,
-      "roles": [
-        "dca",
-        "dca_expansion"
-      ]
-    },
-    {
-      "key": "tw2891",
-      "label": "中信金",
-      "symbol": "2891.TW",
-      "category": "tw_equity",
-      "required": false,
-      "roles": [
-        "dca",
-        "dca_expansion"
-      ]
-    },
-    {
-      "key": "tw3711",
-      "label": "日月光投控",
-      "symbol": "3711.TW",
-      "category": "tw_equity",
-      "required": false,
-      "roles": [
-        "dca",
-        "dca_expansion"
-      ]
-    },
-    {
-      "key": "tw5871",
-      "label": "中租-KY",
-      "symbol": "5871.TW",
-      "category": "tw_equity",
-      "required": false,
-      "roles": [
-        "dca",
-        "dca_expansion"
-      ]
-    },
-    {
-      "key": "tw5876",
-      "label": "上海商銀",
-      "symbol": "5876.TW",
       "category": "tw_equity",
       "required": false,
       "roles": [
@@ -1259,17 +2781,6 @@
       ]
     },
     {
-      "key": "ada",
-      "label": "ADA",
-      "symbol": "ADA-USD",
-      "category": "crypto",
-      "required": false,
-      "roles": [
-        "dca",
-        "dca_expansion"
-      ]
-    },
-    {
       "key": "adbe",
       "label": "ADBE",
       "symbol": "ADBE",
@@ -1325,28 +2836,6 @@
       ]
     },
     {
-      "key": "bch",
-      "label": "BCH",
-      "symbol": "BCH-USD",
-      "category": "crypto",
-      "required": false,
-      "roles": [
-        "dca",
-        "dca_expansion"
-      ]
-    },
-    {
-      "key": "bnb",
-      "label": "BNB",
-      "symbol": "BNB-USD",
-      "category": "crypto",
-      "required": false,
-      "roles": [
-        "dca",
-        "dca_expansion"
-      ]
-    },
-    {
       "key": "crm",
       "label": "CRM",
       "symbol": "CRM",
@@ -1362,28 +2851,6 @@
       "label": "CRWD",
       "symbol": "CRWD",
       "category": "equity",
-      "required": false,
-      "roles": [
-        "dca",
-        "dca_expansion"
-      ]
-    },
-    {
-      "key": "doge",
-      "label": "DOGE",
-      "symbol": "DOGE-USD",
-      "category": "crypto",
-      "required": false,
-      "roles": [
-        "dca",
-        "dca_expansion"
-      ]
-    },
-    {
-      "key": "gld",
-      "label": "SPDR 黃金信託",
-      "symbol": "GLD",
-      "category": "commodity_etf",
       "required": false,
       "roles": [
         "dca",
@@ -1428,17 +2895,6 @@
       "label": "KLAC",
       "symbol": "KLAC",
       "category": "equity",
-      "required": false,
-      "roles": [
-        "dca",
-        "dca_expansion"
-      ]
-    },
-    {
-      "key": "link",
-      "label": "LINK",
-      "symbol": "LINK-USD",
-      "category": "crypto",
       "required": false,
       "roles": [
         "dca",
@@ -1589,17 +3045,6 @@
       ]
     },
     {
-      "key": "slv",
-      "label": "iShares 白銀信託",
-      "symbol": "SLV",
-      "category": "commodity_etf",
-      "required": false,
-      "roles": [
-        "dca",
-        "dca_expansion"
-      ]
-    },
-    {
       "key": "smci",
       "label": "SMCI",
       "symbol": "SMCI",
@@ -1622,43 +3067,10 @@
       ]
     },
     {
-      "key": "sol",
-      "label": "SOL",
-      "symbol": "SOL-USD",
-      "category": "crypto",
-      "required": false,
-      "roles": [
-        "dca",
-        "dca_expansion"
-      ]
-    },
-    {
       "key": "tqqq",
       "label": "TQQQ",
       "symbol": "TQQQ",
       "category": "us_etf",
-      "required": false,
-      "roles": [
-        "dca",
-        "dca_expansion"
-      ]
-    },
-    {
-      "key": "trx",
-      "label": "TRX",
-      "symbol": "TRX-USD",
-      "category": "crypto",
-      "required": false,
-      "roles": [
-        "dca",
-        "dca_expansion"
-      ]
-    },
-    {
-      "key": "xrp",
-      "label": "XRP",
-      "symbol": "XRP-USD",
-      "category": "crypto",
       "required": false,
       "roles": [
         "dca",
