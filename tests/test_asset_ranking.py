@@ -37,3 +37,53 @@ class AssetRankingTests(unittest.TestCase):
         self.assertEqual(manifest["IVV"]["kind"], "etf")
         self.assertEqual(manifest["GC=F"]["kind"], "metal")
         self.assertEqual(manifest["SPCX"]["kind"], "stock")
+
+    def test_gold_wgc_stock_market_cap_and_silver_omitted(self):
+        import gzip, tempfile
+        from pathlib import Path
+        from scripts.asset_ranking_layout import (
+            TROY_OZ_PER_METRIC_TONNE,
+            WGC_GOLD_ABOVE_GROUND_TONNES,
+            gold_stock_row,
+        )
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with gzip.open(root / "GC_F.csv.gz", "wt", encoding="utf-8") as f:
+                f.write("Date,Open,High,Low,Close,Adj Close,Volume\n")
+                f.write("2026-12-04,3500,3510,3490,3500.0,3500.0,1000\n")
+            row = gold_stock_row(self.now, history_root=root)
+            self.assertIsNotNone(row)
+            self.assertEqual(row["key"], "gold")
+            self.assertEqual(row["kind"], "metal")
+            self.assertEqual(row["symbol"], "GC=F")
+            expected = WGC_GOLD_ABOVE_GROUND_TONNES * TROY_OZ_PER_METRIC_TONNE * 3500.0
+            self.assertAlmostEqual(row["size_usd"], expected, places=2)
+            self.assertIn("gold.org", row["source"])
+            # Stale close (>5 days old) must return None
+            self.assertIsNone(gold_stock_row(self.now.replace(day=20), history_root=root))
+
+    def test_coingecko_top20_crypto_ranking_excludes_stablecoins(self):
+        cg_payload = [
+            {"id": "bitcoin", "symbol": "btc", "name": "Bitcoin", "market_cap": 900_000_000_000, "last_updated": "2026-12-05T23:55:00Z"},
+            {"id": "tether", "symbol": "usdt", "name": "Tether", "market_cap": 170_000_000_000, "last_updated": "2026-12-05T23:55:00Z"},
+            {"id": "solana", "symbol": "sol", "name": "Solana", "market_cap": 35_000_000_000, "last_updated": "2026-12-05T23:55:00Z"},
+            {"id": "hyperliquid", "symbol": "hype", "name": "Hyperliquid", "market_cap": 15_000_000_000, "last_updated": "2026-12-05T23:55:00Z"},
+        ]
+        rows = calculate(self.now, [], [], cg_payload, self.fx)
+        keys = [r["key"] for r in rows]
+        self.assertEqual(keys, ["btc", "sol", "hype"])
+        self.assertNotIn("usdt", keys)
+        self.assertEqual(rows[1]["symbol"], "SOL")
+        self.assertEqual(rows[2]["symbol"], "HYPE")
+
+    def test_tpex_otc_stock_included_in_taiwan_top100_ranking(self):
+        tpex_shares = [{"Date": "1151205", "SecuritiesCompanyCode": "5274", "CompanyAbbreviation": "信驊", "IssueShares": "37,800,000"}]
+        tpex_trades = [{"Date": "1151204", "SecuritiesCompanyCode": "5274", "Close": "4,500.00"}]
+        rows = calculate(self.now, self.shares, self.trades, None, self.fx, tpex_shares=tpex_shares, tpex_trades=tpex_trades)
+        by_key = {r["key"]: r for r in rows}
+        self.assertIn("2330", by_key)
+        self.assertIn("5274", by_key)
+        self.assertEqual(by_key["5274"]["symbol"], "5274.TWO")
+        self.assertAlmostEqual(by_key["5274"]["size_usd"], 4500.0 * 37_800_000 / 30.0, places=2)
+

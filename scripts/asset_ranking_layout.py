@@ -1,7 +1,9 @@
 """A bounded, optional read-only size snapshot for the public watchlist."""
 from calendar import month_abbr
 from concurrent.futures import ThreadPoolExecutor
+import csv
 from datetime import date, datetime, timedelta, timezone
+import gzip
 from html import escape, unescape
 import json
 from math import isfinite
@@ -9,6 +11,7 @@ import os
 import re
 from pathlib import Path
 from runpy import run_path
+import time
 from urllib.error import URLError
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
@@ -16,39 +19,81 @@ from zoneinfo import ZoneInfo
 from mkdocs.structure.files import File
 
 HERE = Path(__file__).parent
+HISTORY = HERE.parent / "data" / "market_history"
 model = run_path(str(HERE / "observatory.py"))
 dates = run_path(str(HERE / "close_date_layout.py"))
 company = run_path(str(HERE / "company_shares.py"))
+universe = run_path(str(HERE / "market_universe.py"))
+
 SHARES = "https://openapi.twse.com.tw/v1/opendata/t187ap03_L"
 TRADES = "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL"
-CRYPTO = ("https://community-api.coinmetrics.io/v4/timeseries/asset-metrics"
-          "?assets=btc,eth&metrics=CapMrktCurUSD&frequency=1d&limit_per_asset=5&page_size=10")
+TPEX_SHARES = "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O"
+TPEX_TRADES = "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes"
+CRYPTO_FALLBACK = (
+    "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics"
+    "?assets=btc,eth&metrics=CapMrktCurUSD&frequency=1d&limit_per_asset=5&page_size=10"
+)
+COINGECKO_API = "https://api.coingecko.com/api/v3/coins/markets"
+
+# World Gold Council quarterly above-ground stock baseline.
+# Silver: no reliable current above-ground stock figure; intentionally omitted from ranking.
+# Platinum (PL=F), Palladium (PA=F), Copper (HG=F): daily price history only, not ranked by market cap.
+WGC_GOLD_ABOVE_GROUND_TONNES = 224_200
+TROY_OZ_PER_METRIC_TONNE = 32_150.7465686
+WGC_GOLD_QUARTER = "2026 Q3"
+WGC_GOLD_SOURCE = "https://www.gold.org/goldhub/data/how-much-gold"
+
 FUNDS = {
     "ivv": ("IVV", "iShares Core S&P 500 ETF", "https://www.ishares.com/us/products/239726/ishares-core-sp-500-etf-ivv"),
     "spy": ("SPY", "SPDR S&P 500 ETF Trust", "https://www.ssga.com/us/en/intermediary/etfs/spdr-sp-500-etf-trust-spy"),
 }
-WATCH = {"2330": "台積電", "2317": "鴻海", "2454": "聯發科", "2308": "台達電",
-         "btc": "Bitcoin", "eth": "Ethereum"}
+
+_TW100 = universe["tw_top100_registry"]()
+_CRYPTO20 = universe["crypto_top20_registry"]()
+
+TWSE_WATCH = {r["code"]: r["label"] for r in _TW100 if r.get("exchange") == "TWSE"}
+TPEX_WATCH = {r["code"]: r["label"] for r in _TW100 if r.get("exchange") == "TPEx"}
+CRYPTO_BY_CG_ID = {r["coingecko_id"]: r for r in _CRYPTO20 if r.get("coingecko_id")}
+CRYPTO_BY_KEY = {r["key"]: r for r in _CRYPTO20}
+
+WATCH = {
+    **TWSE_WATCH,
+    **TPEX_WATCH,
+    **{r["key"]: r.get("name", r["label"]) for r in _CRYPTO20},
+}
+CORE_WATCH = ("2330", "2317", "2454", "2308", "btc", "eth")
 KINDS = {"stock": "公司", "etf": "ETF", "crypto": "加密資產", "metal": "貴金屬"}
 MEASURES = {"stock": "普通股市值", "etf": "基金規模", "crypto": "流通市值", "metal": "存量估值"}
 MARKS = {"btc": "₿", "eth": "Ξ", "gold": "Au", "silver": "Ag"}
 BASE_WATCH = {"gold", "silver", "aapl", "nvda", "msft", "amzn", "spcx", "tsla", "meta"}
-ACTIONS = {"2330": "2330.TW", "2317": "2317.TW", "2454": "2454.TW", "2308": "2308.TW", "btc": "BTC", "eth": "ETH"}
+ACTIONS = {
+    **{r["code"]: r["symbol"] for r in _TW100},
+    **{r["key"]: r["label"] for r in _CRYPTO20},
+}
 
 
-def fetch_bytes(url, max_bytes=3_000_000):
-    try:
-        request = Request(url, headers={"User-Agent": "LarryKang Market Data Hub"})
-        with urlopen(request, timeout=8) as response:
-            buf = response.read(max_bytes + 1)
-        return buf if len(buf) <= max_bytes else b""
-    except (URLError, OSError, ValueError):
-        return b""
+def coingecko_url():
+    ids = ",".join(r["coingecko_id"] for r in _CRYPTO20 if r.get("coingecko_id"))
+    return f"{COINGECKO_API}?vs_currency=usd&ids={ids}&order=market_cap_desc&per_page=50&page=1&sparkline=false"
+
+
+def fetch_bytes(url, max_bytes=5_000_000, retries=3):
+    for attempt in range(retries):
+        try:
+            request = Request(url, headers={"User-Agent": "MarketRegimeWeekly contact@larrykang.com"})
+            with urlopen(request, timeout=15) as response:
+                buf = response.read(max_bytes + 1)
+            return buf if len(buf) <= max_bytes else b""
+        except (URLError, OSError, ValueError):
+            if attempt + 1 < retries:
+                time.sleep(0.8 * (attempt + 1))
+    return b""
 
 
 def get_data(url):
     try:
-        return json.loads(fetch_bytes(url))
+        raw = fetch_bytes(url)
+        return json.loads(raw) if raw else None
     except (ValueError, UnicodeError):
         return None
 
@@ -75,11 +120,51 @@ def fund_row(key, html, now):
         return None
     usd = number(amount)
     today = now.astimezone(dates["market_zone"]("SPY")).date()
-    if not usd or not (0 <= (today-stamp).days <= 5) or stamp >= dates["cutoff"]("SPY", now):
+    if not usd or not (0 <= (today - stamp).days <= 5) or stamp >= dates["cutoff"]("SPY", now):
         return None
     symbol, label, source = FUNDS[key]
-    return {"key":key, "label":label, "symbol":symbol, "kind":"etf", "size_usd":usd,
-            "value_date":str(stamp), "source":source}
+    return {"key": key, "label": label, "symbol": symbol, "kind": "etf", "size_usd": usd,
+            "value_date": str(stamp), "source": source}
+
+
+def gold_stock_row(now, history_root=HISTORY):
+    """Calculate Gold above-ground market cap using World Gold Council stock x GC=F close."""
+    path = history_root / "GC_F.csv.gz"
+    if not path.is_file():
+        return None
+    today = now.astimezone(dates["market_zone"]("GC=F")).date()
+    cutoff = dates["cutoff"]("GC=F", now)
+    points = {}
+    try:
+        with gzip.open(path, "rt", encoding="utf-8", newline="") as f:
+            for row in csv.DictReader(f):
+                day = date.fromisoformat(row["Date"])
+                if day >= cutoff:
+                    continue
+                close = number(row.get("Close"))
+                if close:
+                    points[day] = close
+    except (OSError, ValueError, KeyError, EOFError):
+        return None
+    if not points:
+        return None
+    last_day = max(points)
+    close = points[last_day]
+    if not (0 <= (today - last_day).days <= 5):
+        return None
+    size_usd = WGC_GOLD_ABOVE_GROUND_TONNES * TROY_OZ_PER_METRIC_TONNE * close
+    if not number(size_usd):
+        return None
+    return {
+        "key": "gold",
+        "label": "黃金（地上存量）",
+        "symbol": "GC=F",
+        "kind": "metal",
+        "size_usd": size_usd,
+        "value_date": last_day.isoformat(),
+        "stock_baseline": f"WGC {WGC_GOLD_QUARTER} · {WGC_GOLD_ABOVE_GROUND_TONNES:,} 噸",
+        "source": WGC_GOLD_SOURCE,
+    }
 
 
 def number(value):
@@ -109,33 +194,78 @@ def indexed(payload, field, allowed):
     return {k: v for k, v in rows.items() if k not in duplicates}
 
 
-def calculate(now, shares, trades, crypto, fx):
-    today_tw = now.astimezone(ZoneInfo("Asia/Taipei")).date()
-    today_utc = now.astimezone(timezone.utc).date()
-    morning_cutoff = dates["cutoff"]("BTC-USD", now)
-    stock_cutoff = dates["cutoff"]("^TWII", now)
-    s = indexed(shares, "公司代號", WATCH)
-    p = indexed(trades, "Code", WATCH)
+def _tw_rows(shares, trades, allowed, share_code_field, share_date_field, share_val_field,
+             trade_code_field, trade_date_field, trade_close_field, suffix, today_tw, stock_cutoff, fx):
+    s = indexed(shares, share_code_field, allowed)
+    p = indexed(trades, trade_code_field, allowed)
     rows = []
-    for key in (s.keys() & p.keys()) - {"btc", "eth"}:
+    for key in s.keys() & p.keys():
         try:
-            share_day, close_day = roc(s[key]["出表日期"]), roc(p[key]["Date"])
-            close, outstanding = number(p[key]["ClosingPrice"]), number(s[key]["已發行普通股數或TDR原股發行股數"])
-        except (ValueError, KeyError):
+            share_day = roc(s[key][share_date_field])
+            close_day = roc(p[key][trade_date_field])
+            close = number(p[key][trade_close_field])
+            outstanding = number(s[key][share_val_field])
+        except (ValueError, KeyError, TypeError):
             continue
-        if not close or not outstanding or not (0 <= (today_tw-share_day).days <= 7 and
-                0 <= (today_tw-close_day).days <= 5 and close_day < stock_cutoff):
+        if not close or not outstanding or not (
+            0 <= (today_tw - share_day).days <= 7
+            and 0 <= (today_tw - close_day).days <= 5
+            and close_day < stock_cutoff
+        ):
             continue
         # Date-only FX is used strictly before the share price date.
-        prior = [(d, v) for d, v in fx if 0 < (close_day-d).days <= 7 and number(v)]
+        prior = [(d, v) for d, v in fx if 0 < (close_day - d).days <= 7 and number(v)]
         if not prior:
             continue
         fx_day, rate = max(prior)
         usd = close * outstanding / rate
         if not number(usd):
             continue
-        rows.append({"key": key, "label": WATCH[key], "symbol": ACTIONS[key], "kind": "stock",
-                     "size_usd": usd, "value_date": str(close_day), "shares_date": str(share_day), "fx_date": str(fx_day)})
+        rows.append({
+            "key": key,
+            "label": allowed[key],
+            "symbol": f"{key}{suffix}",
+            "kind": "stock",
+            "size_usd": usd,
+            "value_date": str(close_day),
+            "shares_date": str(share_day),
+            "fx_date": str(fx_day),
+        })
+    return rows
+
+
+def _crypto_rows(crypto, today_utc, morning_cutoff):
+    rows = []
+    # CoinGecko /coins/markets list format (Top 20 non-stablecoin)
+    if isinstance(crypto, list):
+        seen = set()
+        for entry in crypto:
+            if not isinstance(entry, dict):
+                continue
+            cg_id = entry.get("id")
+            spec = CRYPTO_BY_CG_ID.get(cg_id)
+            if not spec or spec["key"] in seen:
+                continue
+            cap = number(entry.get("market_cap"))
+            raw_updated = entry.get("last_updated")
+            try:
+                point = date.fromisoformat(str(raw_updated)[:10])
+            except (TypeError, ValueError):
+                continue
+            if cap and 0 <= (today_utc - point).days <= 2:
+                seen.add(spec["key"])
+                rows.append({
+                    "key": spec["key"],
+                    "label": spec.get("name", spec["label"]),
+                    "symbol": spec["label"],
+                    "kind": "crypto",
+                    "size_usd": cap,
+                    "value_date": str(point),
+                    "source": "https://www.coingecko.com/",
+                })
+        return rows
+
+    # Coin Metrics Community API dict format (fallback & legacy compatibility)
     candidates = {}
     entries = crypto.get("data") if isinstance(crypto, dict) else None
     for row in entries if isinstance(entries, list) else []:
@@ -147,24 +277,59 @@ def calculate(now, shares, trades, crypto, fx):
             continue
         cap = number(row.get("CapMrktCurUSD"))
         # Respect source UTC observation dates; do not treat the current day as final.
-        if cap and point < morning_cutoff and (today_utc-point).days <= 2:
+        if cap and point < morning_cutoff and (today_utc - point).days <= 2:
             key = row["asset"]
             if key not in candidates or point > candidates[key][0]:
                 candidates[key] = point, cap
     for key, (point, cap) in candidates.items():
-        rows.append({"key": key, "label": WATCH[key], "symbol": ACTIONS[key], "kind": "crypto",
-                     "size_usd": cap, "value_date": str(point)})
+        spec = CRYPTO_BY_KEY.get(key, {"label": key.upper(), "name": WATCH.get(key, key.upper())})
+        rows.append({
+            "key": key,
+            "label": spec.get("name", spec["label"]),
+            "symbol": spec["label"],
+            "kind": "crypto",
+            "size_usd": cap,
+            "value_date": str(point),
+        })
+    return rows
+
+
+def calculate(now, shares, trades, crypto, fx, tpex_shares=None, tpex_trades=None):
+    today_tw = now.astimezone(ZoneInfo("Asia/Taipei")).date()
+    today_utc = now.astimezone(timezone.utc).date()
+    morning_cutoff = dates["cutoff"]("BTC-USD", now)
+    stock_cutoff = dates["cutoff"]("^TWII", now)
+    rows = []
+    rows.extend(_tw_rows(
+        shares, trades, TWSE_WATCH,
+        "公司代號", "出表日期", "已發行普通股數或TDR原股發行股數",
+        "Code", "Date", "ClosingPrice",
+        ".TW", today_tw, stock_cutoff, fx,
+    ))
+    if tpex_shares and tpex_trades:
+        rows.extend(_tw_rows(
+            tpex_shares, tpex_trades, TPEX_WATCH,
+            "SecuritiesCompanyCode", "Date", "IssueShares",
+            "SecuritiesCompanyCode", "Date", "Close",
+            ".TWO", today_tw, stock_cutoff, fx,
+        ))
+    rows.extend(_crypto_rows(crypto, today_utc, morning_cutoff))
     return sorted(rows, key=lambda row: (-row["size_usd"], row["key"]))
 
 
 def prepare(now, fetch=get_data):
-    with ThreadPoolExecutor(max_workers=1) as pool:
-        crypto_future = pool.submit(fetch, CRYPTO)
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        crypto_future = pool.submit(fetch, coingecko_url())
         # Do not open simultaneous connections to the same exchange host.
-        shares, trades = fetch(SHARES), fetch(TRADES)
+        twse_future = pool.submit(lambda: (fetch(SHARES), fetch(TRADES)))
+        tpex_future = pool.submit(lambda: (fetch(TPEX_SHARES), fetch(TPEX_TRADES)))
         crypto = crypto_future.result()
-    fx = model["prices"]("TWD_X", now.astimezone(ZoneInfo("Asia/Taipei")).date()+timedelta(days=1))
-    return calculate(now, shares, trades, crypto, fx)
+        if not isinstance(crypto, list) or not crypto:
+            crypto = fetch(CRYPTO_FALLBACK)
+        shares, trades = twse_future.result()
+        tpex_shares, tpex_trades = tpex_future.result()
+    fx = model["prices"]("TWD_X", now.astimezone(ZoneInfo("Asia/Taipei")).date() + timedelta(days=1))
+    return calculate(now, shares, trades, crypto, fx, tpex_shares=tpex_shares, tpex_trades=tpex_trades)
 
 
 def pending_rows():
@@ -177,10 +342,10 @@ def pending_rows():
         if key not in BASE_WATCH and "size_watchlist" not in item.get("roles", []):
             continue
         filename = symbol.replace("^", "_").replace("=", "_") + ".csv.gz"
-        out.append({"key":key, "symbol":symbol, "label":item["label"],
-                    "kind":"metal" if key in {"gold", "silver"} else "etf" if kind == "broad_etf" else "stock",
-                    "has_daily_history":(path / filename).is_file()})
-    return sorted(out, key=lambda r:(r["kind"], r["symbol"]))
+        out.append({"key": key, "symbol": symbol, "label": item["label"],
+                    "kind": "metal" if key in {"gold", "silver"} else "etf" if kind == "broad_etf" else "stock",
+                    "has_daily_history": (path / filename).is_file()})
+    return sorted(out, key=lambda r: (r["kind"], r["symbol"]))
 
 
 def issuer_stocks(now):
@@ -206,9 +371,12 @@ def on_files(files, config):
     global snapshot
     now = datetime.now(timezone.utc)
     rows = issuer_stocks(now)
+    gold = gold_stock_row(now)
+    if gold:
+        rows.append(gold)
     if os.environ.get("ASSET_RANKING_FETCH") == "1":
         with ThreadPoolExecutor(max_workers=2) as pool:
-            fund_jobs = {key:pool.submit(fetch_bytes, item[2], 5_000_000) for key, item in FUNDS.items()}
+            fund_jobs = {key: pool.submit(fetch_bytes, item[2], 5_000_000) for key, item in FUNDS.items()}
             rows += prepare(now)
             for key, job in fund_jobs.items():
                 row = fund_row(key, job.result().decode("utf-8", errors="replace"), now)
@@ -218,7 +386,7 @@ def on_files(files, config):
     present = {r["key"] for r in rows}
     snapshot = {"schema_version": 1, "generated_at": now.isoformat(), "currency": "USD", "rows": rows,
                 "pending": [r for r in pending_rows() if r["key"] not in present],
-                "omitted": [key for key in WATCH if key not in present]}
+                "omitted": [key for key in CORE_WATCH if key not in present]}
     files.append(File.generated(config, "data/asset-size.json",
                  content=json.dumps(snapshot, ensure_ascii=False, allow_nan=False) + "\n"))
     return files
@@ -239,7 +407,7 @@ def ranking(data):
     pending = data["pending"]
     chunks = ['<section class="rank-board" data-rank-board aria-label="美元規模排行">']
     tabs = "".join(f'<button type="button" data-rank-filter="{key}" aria-pressed="{str(key == "all").lower()}">{label}</button>'
-                   for key, label in {"all":"全部", **KINDS}.items())
+                   for key, label in {"all": "全部", **KINDS}.items())
     chunks.append(f'<div class="rank-filters" role="group" aria-label="篩選資產類別" hidden>{tabs}</div>')
     chunks.append('<p class="rank-meta" data-rank-meta role="status">已核實 <strong>' + str(len(rows)) +
                   '</strong> 個資產規模 · 美元由大到小</p>')
@@ -258,7 +426,7 @@ def ranking(data):
                       f'<small>{MEASURES[kind]} · <time datetime="{row["value_date"]}">{row["value_date"]}</time></small></div></li>')
     chunks.append('</ol>')
     chunks.append(f'<details class="rank-pending" data-rank-pending><summary>已列入觀察，規模待補 <span data-pending-number>{len(pending)}</span></summary>'
-                  '<p>以下不是規模名次。日線用原市場幣別；ETF 與貴金屬須另外驗證規模資料。</p><ul>')
+                  '<p>以下不是規模名次。日線用原市場幣別；ETF 與白銀須另外驗證規模資料。</p><ul>')
     for row in pending:
         message = "已有日線" if row["has_daily_history"] else "日線待確認"
         chunks.append(f'<li data-rank-pending-kind="{row["kind"]}">{icon(row)}<span><strong>{escape(row["label"])}</strong>'
@@ -271,13 +439,20 @@ def ranking_sources(data):
     items = []
     for row in data["rows"]:
         facts = []
+        if row.get("stock_baseline"):
+            facts.append(escape(str(row["stock_baseline"])))
         for key, label in (("shares_date", "股數基準日"), ("filed", "申報日"), ("fx_date", "匯率日期")):
             if row.get(key):
                 day = escape(str(row[key]))
                 facts.append(f'{label} <time datetime="{day}">{day}</time>')
         if row.get("source"):
             url = escape(row["source"], quote=True)
-            link = "發行商財報" if row["kind"] == "stock" else "基金發行商"
+            link = (
+                "世界黃金協會" if row["kind"] == "metal"
+                else "CoinGecko" if row["kind"] == "crypto"
+                else "發行商財報" if row["kind"] == "stock"
+                else "基金發行商"
+            )
             facts.append(f'<a href="{url}">{link}</a>')
         if facts:
             symbol = escape(row["symbol"])
