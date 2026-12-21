@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T19:59:36+08:00",
+  "generated_at": "2026-12-21T21:40:08+08:00",
   "source": "Yahoo Finance via yfinance; Coin Metrics (CC BY-NC 4.0) for BTC-USD 2010-07-18..2014-09-16; Coinbase Exchange fallback for missing BTC-USD daily bars; repository-cached",
   "assets": {
     "taiex": {
@@ -5337,7 +5337,7 @@
       "sma20": 25.282500171661376,
       "sma50": 25.657000007629396,
       "sma200": 25.975749998092653,
-      "rsi14": 45.17777953671444,
+      "rsi14": 45.177779536714425,
       "high_20d": 25.950000762939453,
       "drawdown_from_20d_high_pct": -3.468213870591652,
       "volume": 6231827.0
@@ -5805,7 +5805,7 @@
       "sma20": 27.737499904632568,
       "sma50": 27.399400024414064,
       "sma200": 27.599650058746338,
-      "rsi14": 43.88188284915747,
+      "rsi14": 43.88188284915748,
       "high_20d": 28.32999992370605,
       "drawdown_from_20d_high_pct": -3.353338388626348,
       "volume": 9439042.0
