@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -179,6 +180,7 @@ def update_market_data(
     full_rebuild: bool = False,
     group: str = "all",
     recover_btc: bool = False,
+    workers: int = 4,
 ) -> list[tuple[str, int, str]]:
     """Refresh the shared data universe without generating public reports."""
     updated: list[tuple[str, int, str]] = []
@@ -187,9 +189,12 @@ def update_market_data(
 
     if group not in ("all", *COLLECTION_GROUPS):
         raise ValueError(f"Unknown collection group: {group}")
-    for spec in DATA_ASSETS:
-        if group != "all" and collection_group(spec) != group:
-            continue
+    selected = [
+        spec for spec in DATA_ASSETS
+        if group == "all" or collection_group(spec) == group
+    ]
+
+    def _run_one(spec: dict):
         symbol = spec["symbol"]
         try:
             print(f"[update] {spec['label']} ({symbol})")
@@ -199,13 +204,26 @@ def update_market_data(
                 full_rebuild=full_rebuild,
             )
             latest = history.index[-1].date().isoformat()
-            updated.append((symbol, len(history), latest))
             print(f"[ok] {symbol}: rows={len(history)}, latest={latest}")
+            return (symbol, len(history), latest), None
         except Exception as exc:
             level = "required" if spec.get("required", False) else "optional"
             print(f"[warning] {symbol} ({level}) update failed: {exc}")
-            if spec.get("required", False):
-                required_failures.append(f"{symbol}: {exc}")
+            err = f"{symbol}: {exc}" if spec.get("required", False) else None
+            return None, err
+
+    max_workers = max(1, int(workers))
+    if max_workers == 1 or len(selected) <= 1:
+        results = [_run_one(spec) for spec in selected]
+    else:
+        with ThreadPoolExecutor(max_workers=min(max_workers, len(selected))) as pool:
+            results = list(pool.map(_run_one, selected))
+
+    for item, err in results:
+        if item is not None:
+            updated.append(item)
+        if err is not None:
+            required_failures.append(err)
 
     # Reuse an existing scheduled market run if the crypto slot missed a UTC close.
     # This is best effort and never broadens the normal scoped collection.
@@ -240,8 +258,9 @@ def main() -> None:
     )
     parser.add_argument("--group", choices=("all", *COLLECTION_GROUPS), default="all")
     parser.add_argument("--recover-btc", action="store_true", help="Catch up stale BTC on an existing US/TW run")
+    parser.add_argument("--workers", type=int, default=4, help="Bounded concurrent Yahoo fetch workers (default: 4)")
     args = parser.parse_args()
-    update_market_data(full_rebuild=args.full_rebuild, group=args.group, recover_btc=args.recover_btc)
+    update_market_data(full_rebuild=args.full_rebuild, group=args.group, recover_btc=args.recover_btc, workers=args.workers)
     snapshot = write_market_snapshot()
     universe = write_universe_manifest()
     print(f"[publish] snapshot={snapshot}")

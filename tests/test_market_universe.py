@@ -162,5 +162,30 @@ class Phase1UniverseRegistryTests(unittest.TestCase):
             self.assertIn("GC=F", refs_html)
 
 
+
+
+class Phase2UniverseRegistryTests(unittest.TestCase):
+    def test_us_sp500_ndx_registry_loads_and_expands_universe(self):
+        from scripts.market_universe import UNIVERSE_DIR, us_sp500_ndx_registry, collection_group
+
+        self.assertTrue((UNIVERSE_DIR / "us_sp500_ndx.json").is_file())
+        added = us_sp500_ndx_registry()
+        self.assertGreaterEqual(len(added), 450)
+        self.assertGreaterEqual(len(DATA_ASSETS), 700)
+
+        hub = {a["symbol"]: a for a in DATA_ASSETS}
+        # Yahoo hyphen formatting for share classes
+        for sym in ("BRK-B", "BF-B", "GOOG", "GOOGL", "FOX", "FOXA", "NWS", "NWSA"):
+            self.assertIn(sym, hub)
+            self.assertNotIn(".", sym)
+        for item in added:
+            self.assertIn(item["symbol"], hub)
+            self.assertEqual(item["category"], "equity")
+            self.assertFalse(item["required"])
+            self.assertEqual(collection_group(item), "us")
+            self.assertRegex(item.get("cik", ""), r"^\d{10}$")
+            self.assertIn("dca", item.get("roles", []))
+
+
 if __name__ == "__main__":
     unittest.main()

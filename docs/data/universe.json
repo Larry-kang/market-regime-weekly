@@ -112,7 +112,8 @@
       "roles": [
         "sar",
         "rotation"
-      ]
+      ],
+      "cik": "0001050446"
     },
     {
       "key": "bitu",
@@ -314,7 +315,8 @@
       "required": false,
       "roles": [
         "sar"
-      ]
+      ],
+      "cik": "0001181412"
     },
     {
       "key": "aapl",
@@ -324,7 +326,8 @@
       "required": false,
       "roles": [
         "dca"
-      ]
+      ],
+      "cik": "0000320193"
     },
     {
       "key": "msft",
@@ -334,7 +337,8 @@
       "required": false,
       "roles": [
         "dca"
-      ]
+      ],
+      "cik": "0000789019"
     },
     {
       "key": "googl",
@@ -344,7 +348,8 @@
       "required": false,
       "roles": [
         "dca"
-      ]
+      ],
+      "cik": "0001652044"
     },
     {
       "key": "amzn",
@@ -354,7 +359,8 @@
       "required": false,
       "roles": [
         "dca"
-      ]
+      ],
+      "cik": "0001018724"
     },
     {
       "key": "meta",
@@ -364,7 +370,8 @@
       "required": false,
       "roles": [
         "dca"
-      ]
+      ],
+      "cik": "0001326801"
     },
     {
       "key": "nvda",
@@ -375,7 +382,8 @@
       "roles": [
         "sar",
         "technology"
-      ]
+      ],
+      "cik": "0001045810"
     },
     {
       "key": "tsm",
@@ -386,7 +394,8 @@
       "roles": [
         "sar",
         "technology"
-      ]
+      ],
+      "cik": "0001046179"
     },
     {
       "key": "tsla",
@@ -397,7 +406,8 @@
       "roles": [
         "sar",
         "technology"
-      ]
+      ],
+      "cik": "0001318605"
     },
     {
       "key": "smh",
@@ -418,7 +428,8 @@
       "required": false,
       "roles": [
         "size_watchlist"
-      ]
+      ],
+      "cik": "0001652044"
     },
     {
       "key": "aramco",
@@ -448,7 +459,8 @@
       "required": false,
       "roles": [
         "size_watchlist"
-      ]
+      ],
+      "cik": "0001730168"
     },
     {
       "key": "voo",
@@ -468,7 +480,8 @@
       "required": false,
       "roles": [
         "size_watchlist"
-      ]
+      ],
+      "cik": "0000059478"
     },
     {
       "key": "brkb",
@@ -478,7 +491,8 @@
       "required": false,
       "roles": [
         "size_watchlist"
-      ]
+      ],
+      "cik": "0001067983"
     },
     {
       "key": "wmt",
@@ -488,7 +502,8 @@
       "required": false,
       "roles": [
         "size_watchlist"
-      ]
+      ],
+      "cik": "0000104169"
     },
     {
       "key": "samsung",
@@ -508,7 +523,8 @@
       "required": false,
       "roles": [
         "size_watchlist"
-      ]
+      ],
+      "cik": "0000019617"
     },
     {
       "key": "mu",
@@ -518,7 +534,8 @@
       "required": false,
       "roles": [
         "size_watchlist"
-      ]
+      ],
+      "cik": "0000723125"
     },
     {
       "key": "visa",
@@ -528,7 +545,8 @@
       "required": false,
       "roles": [
         "size_watchlist"
-      ]
+      ],
+      "cik": "0001403161"
     },
     {
       "key": "amd",
@@ -538,7 +556,8 @@
       "required": false,
       "roles": [
         "size_watchlist"
-      ]
+      ],
+      "cik": "0000002488"
     },
     {
       "key": "skhynix",
@@ -558,7 +577,8 @@
       "required": false,
       "roles": [
         "size_watchlist"
-      ]
+      ],
+      "cik": "0002115436"
     },
     {
       "key": "jnj",
@@ -568,7 +588,8 @@
       "required": false,
       "roles": [
         "size_watchlist"
-      ]
+      ],
+      "cik": "0000200406"
     },
     {
       "key": "spy",
@@ -588,7 +609,8 @@
       "required": false,
       "roles": [
         "size_watchlist"
-      ]
+      ],
+      "cik": "0001141391"
     },
     {
       "key": "ivv",
@@ -608,7 +630,8 @@
       "required": false,
       "roles": [
         "size_watchlist"
-      ]
+      ],
+      "cik": "0001551152"
     },
     {
       "key": "asml",
@@ -638,7 +661,8 @@
       "required": false,
       "roles": [
         "size_watchlist"
-      ]
+      ],
+      "cik": "0000909832"
     },
     {
       "key": "vxus",
@@ -658,7 +682,8 @@
       "required": false,
       "roles": [
         "size_watchlist"
-      ]
+      ],
+      "cik": "0000858877"
     },
     {
       "key": "pltr",
@@ -668,7 +693,8 @@
       "required": false,
       "roles": [
         "size_watchlist"
-      ]
+      ],
+      "cik": "0001321655"
     },
     {
       "key": "cxmt",
@@ -688,7 +714,8 @@
       "required": false,
       "roles": [
         "size_watchlist"
-      ]
+      ],
+      "cik": "0000093410"
     },
     {
       "key": "ko",
@@ -698,7 +725,8 @@
       "required": false,
       "roles": [
         "size_watchlist"
-      ]
+      ],
+      "cik": "0000021344"
     },
     {
       "key": "abc",
@@ -718,7 +746,8 @@
       "required": false,
       "roles": [
         "size_watchlist"
-      ]
+      ],
+      "cik": "0000080424"
     },
     {
       "key": "roche",
@@ -748,7 +777,8 @@
       "required": false,
       "roles": [
         "size_watchlist"
-      ]
+      ],
+      "cik": "0001327567"
     },
     {
       "key": "orsted",
@@ -768,7 +798,8 @@
       "required": false,
       "roles": [
         "size_watchlist"
-      ]
+      ],
+      "cik": "0000310158"
     },
     {
       "key": "hd",
@@ -778,7 +809,8 @@
       "required": false,
       "roles": [
         "size_watchlist"
-      ]
+      ],
+      "cik": "0000354950"
     },
     {
       "key": "bnd",
@@ -2558,7 +2590,8 @@
       "roles": [
         "dca",
         "dca_expansion"
-      ]
+      ],
+      "cik": "0000753308"
     },
     {
       "key": "cat",
@@ -2569,7 +2602,8 @@
       "roles": [
         "dca",
         "dca_expansion"
-      ]
+      ],
+      "cik": "0000018230"
     },
     {
       "key": "unh",
@@ -2580,7 +2614,8 @@
       "roles": [
         "dca",
         "dca_expansion"
-      ]
+      ],
+      "cik": "0000731766"
     },
     {
       "key": "bac",
@@ -2591,7 +2626,8 @@
       "roles": [
         "dca",
         "dca_expansion"
-      ]
+      ],
+      "cik": "0000070858"
     },
     {
       "key": "unp",
@@ -2602,7 +2638,8 @@
       "roles": [
         "dca",
         "dca_expansion"
-      ]
+      ],
+      "cik": "0000100885"
     },
     {
       "key": "pfe",
@@ -2613,7 +2650,8 @@
       "roles": [
         "dca",
         "dca_expansion"
-      ]
+      ],
+      "cik": "0000078003"
     },
     {
       "key": "tw2474",
@@ -2789,7 +2827,8 @@
       "roles": [
         "dca",
         "dca_expansion"
-      ]
+      ],
+      "cik": "0000796343"
     },
     {
       "key": "amat",
@@ -2800,7 +2839,8 @@
       "roles": [
         "dca",
         "dca_expansion"
-      ]
+      ],
+      "cik": "0000006951"
     },
     {
       "key": "anet",
@@ -2811,7 +2851,8 @@
       "roles": [
         "dca",
         "dca_expansion"
-      ]
+      ],
+      "cik": "0001596532"
     },
     {
       "key": "arm",
@@ -2822,7 +2863,8 @@
       "roles": [
         "dca",
         "dca_expansion"
-      ]
+      ],
+      "cik": "0001973239"
     },
     {
       "key": "asml_us",
@@ -2833,7 +2875,8 @@
       "roles": [
         "dca",
         "dca_expansion"
-      ]
+      ],
+      "cik": "0000937966"
     },
     {
       "key": "crm",
@@ -2844,7 +2887,8 @@
       "roles": [
         "dca",
         "dca_expansion"
-      ]
+      ],
+      "cik": "0001108524"
     },
     {
       "key": "crwd",
@@ -2855,7 +2899,8 @@
       "roles": [
         "dca",
         "dca_expansion"
-      ]
+      ],
+      "cik": "0001535527"
     },
     {
       "key": "ispy",
@@ -2899,7 +2944,8 @@
       "roles": [
         "dca",
         "dca_expansion"
-      ]
+      ],
+      "cik": "0000319201"
     },
     {
       "key": "lrcx",
@@ -2910,7 +2956,8 @@
       "roles": [
         "dca",
         "dca_expansion"
-      ]
+      ],
+      "cik": "0000707549"
     },
     {
       "key": "mags",
@@ -2943,7 +2990,8 @@
       "roles": [
         "dca",
         "dca_expansion"
-      ]
+      ],
+      "cik": "0001835632"
     },
     {
       "key": "nflx",
@@ -2954,7 +3002,8 @@
       "roles": [
         "dca",
         "dca_expansion"
-      ]
+      ],
+      "cik": "0001065280"
     },
     {
       "key": "now",
@@ -2965,7 +3014,8 @@
       "roles": [
         "dca",
         "dca_expansion"
-      ]
+      ],
+      "cik": "0001373715"
     },
     {
       "key": "ntsd",
@@ -2987,7 +3037,8 @@
       "roles": [
         "dca",
         "dca_expansion"
-      ]
+      ],
+      "cik": "0001341439"
     },
     {
       "key": "pff",
@@ -3042,7 +3093,8 @@
       "roles": [
         "dca",
         "dca_expansion"
-      ]
+      ],
+      "cik": "0001594805"
     },
     {
       "key": "smci",
@@ -3053,7 +3105,8 @@
       "roles": [
         "dca",
         "dca_expansion"
-      ]
+      ],
+      "cik": "0001375365"
     },
     {
       "key": "snow",
@@ -3064,7 +3117,8 @@
       "roles": [
         "dca",
         "dca_expansion"
-      ]
+      ],
+      "cik": "0001640147"
     },
     {
       "key": "tqqq",
@@ -3086,6 +3140,7059 @@
       "roles": [
         "dca",
         "dca_expansion"
+      ]
+    },
+    {
+      "key": "a",
+      "label": "Agilent Technologies",
+      "symbol": "A",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001090872",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "abnb",
+      "label": "Airbnb",
+      "symbol": "ABNB",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001559720",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "abt",
+      "label": "Abbott Laboratories",
+      "symbol": "ABT",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000001800",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "acgl",
+      "label": "Arch Capital Group",
+      "symbol": "ACGL",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000947484",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "acn",
+      "label": "Accenture",
+      "symbol": "ACN",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001467373",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "adi",
+      "label": "Analog Devices",
+      "symbol": "ADI",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000006281",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "adm",
+      "label": "Archer Daniels Midland",
+      "symbol": "ADM",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000007084",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "adp",
+      "label": "Automatic Data Processing",
+      "symbol": "ADP",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000008670",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "adsk",
+      "label": "Autodesk",
+      "symbol": "ADSK",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000769397",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "aee",
+      "label": "Ameren",
+      "symbol": "AEE",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001002910",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "aep",
+      "label": "American Electric Power",
+      "symbol": "AEP",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000004904",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "afl",
+      "label": "Aflac",
+      "symbol": "AFL",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000004977",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "aig",
+      "label": "American International Group",
+      "symbol": "AIG",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000005272",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "aiz",
+      "label": "Assurant",
+      "symbol": "AIZ",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001267238",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ajg",
+      "label": "Arthur J. Gallagher & Co.",
+      "symbol": "AJG",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000354190",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "akam",
+      "label": "Akamai Technologies",
+      "symbol": "AKAM",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001086222",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "alab",
+      "label": "Astera Labs, Inc. Common Stock",
+      "symbol": "ALAB",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001736297",
+      "indices": [
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "alb",
+      "label": "Albemarle Corporation",
+      "symbol": "ALB",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000915913",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "algn",
+      "label": "Align Technology",
+      "symbol": "ALGN",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001097149",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "all",
+      "label": "Allstate",
+      "symbol": "ALL",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000899051",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "alle",
+      "label": "Allegion",
+      "symbol": "ALLE",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001579241",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "alny",
+      "label": "Alnylam Pharmaceuticals, Inc.",
+      "symbol": "ALNY",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001178670",
+      "indices": [
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "amcr",
+      "label": "Amcor",
+      "symbol": "AMCR",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001748790",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ame",
+      "label": "Ametek",
+      "symbol": "AME",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001037868",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "amgn",
+      "label": "Amgen",
+      "symbol": "AMGN",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000318154",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "amp",
+      "label": "Ameriprise Financial",
+      "symbol": "AMP",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000820027",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "amt",
+      "label": "American Tower",
+      "symbol": "AMT",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001053507",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "aon",
+      "label": "Aon plc",
+      "symbol": "AON",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000315293",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "aos",
+      "label": "A. O. Smith",
+      "symbol": "AOS",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000091142",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "apa",
+      "label": "APA Corporation",
+      "symbol": "APA",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001841666",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "apd",
+      "label": "Air Products",
+      "symbol": "APD",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000002969",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "aph",
+      "label": "Amphenol",
+      "symbol": "APH",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000820313",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "apo",
+      "label": "Apollo Global Management",
+      "symbol": "APO",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001858681",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "app",
+      "label": "AppLovin",
+      "symbol": "APP",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001751008",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "aptv",
+      "label": "Aptiv",
+      "symbol": "APTV",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001521332",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "are",
+      "label": "Alexandria Real Estate Equities",
+      "symbol": "ARE",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001035443",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ares",
+      "label": "Ares Management",
+      "symbol": "ARES",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001176948",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ato",
+      "label": "Atmos Energy",
+      "symbol": "ATO",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000731802",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "avy",
+      "label": "Avery Dennison",
+      "symbol": "AVY",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000008818",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "awk",
+      "label": "American Water Works",
+      "symbol": "AWK",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001410636",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "axon",
+      "label": "Axon Enterprise",
+      "symbol": "AXON",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001069183",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "axp",
+      "label": "American Express",
+      "symbol": "AXP",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000004962",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "azo",
+      "label": "AutoZone",
+      "symbol": "AZO",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000866787",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ba",
+      "label": "Boeing",
+      "symbol": "BA",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000012927",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ball",
+      "label": "Ball Corporation",
+      "symbol": "BALL",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000009389",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "bax",
+      "label": "Baxter International",
+      "symbol": "BAX",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000010456",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "bby",
+      "label": "Best Buy",
+      "symbol": "BBY",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000764478",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "bdx",
+      "label": "Becton Dickinson",
+      "symbol": "BDX",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000010795",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "be",
+      "label": "Bloom Energy",
+      "symbol": "BE",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001664703",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ben",
+      "label": "Franklin Resources",
+      "symbol": "BEN",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000038777",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "bf_b",
+      "label": "Brown–Forman",
+      "symbol": "BF-B",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000014693",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "bg",
+      "label": "Bunge Global",
+      "symbol": "BG",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001996862",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "biib",
+      "label": "Biogen",
+      "symbol": "BIIB",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000875045",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "bkng",
+      "label": "Booking Holdings",
+      "symbol": "BKNG",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001075531",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "bkr",
+      "label": "Baker Hughes",
+      "symbol": "BKR",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001701605",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "blk",
+      "label": "BlackRock",
+      "symbol": "BLK",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0002012383",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "bmy",
+      "label": "Bristol Myers Squibb",
+      "symbol": "BMY",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000014272",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "bny",
+      "label": "BNY Mellon",
+      "symbol": "BNY",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001390777",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "br",
+      "label": "Broadridge Financial Solutions",
+      "symbol": "BR",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001383312",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "bro",
+      "label": "Brown & Brown",
+      "symbol": "BRO",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000079282",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "bsx",
+      "label": "Boston Scientific",
+      "symbol": "BSX",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000885725",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "bx",
+      "label": "Blackstone Inc.",
+      "symbol": "BX",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001393818",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "bxp",
+      "label": "BXP, Inc.",
+      "symbol": "BXP",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001037540",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "c",
+      "label": "Citigroup",
+      "symbol": "C",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000831001",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "cah",
+      "label": "Cardinal Health",
+      "symbol": "CAH",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000721371",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "carr",
+      "label": "Carrier Global",
+      "symbol": "CARR",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001783180",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "casy",
+      "label": "Casey's",
+      "symbol": "CASY",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000726958",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "cb",
+      "label": "Chubb Limited",
+      "symbol": "CB",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000896159",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "cboe",
+      "label": "Cboe Global Markets",
+      "symbol": "CBOE",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001374310",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "cbre",
+      "label": "CBRE Group",
+      "symbol": "CBRE",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001138118",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ccep",
+      "label": "Coca-Cola Europacific Partners plc Ordinary Shares",
+      "symbol": "CCEP",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001650107",
+      "indices": [
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "cci",
+      "label": "Crown Castle",
+      "symbol": "CCI",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001051470",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ccl",
+      "label": "Carnival Corporation",
+      "symbol": "CCL",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000815097",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "cdns",
+      "label": "Cadence Design Systems",
+      "symbol": "CDNS",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000813672",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "cdw",
+      "label": "CDW Corporation",
+      "symbol": "CDW",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001402057",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ceg",
+      "label": "Constellation Energy",
+      "symbol": "CEG",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001868275",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "cf",
+      "label": "CF Industries",
+      "symbol": "CF",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001324404",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "cfg",
+      "label": "Citizens Financial Group",
+      "symbol": "CFG",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000759944",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "chd",
+      "label": "Church & Dwight",
+      "symbol": "CHD",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000313927",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "chrw",
+      "label": "C.H. Robinson",
+      "symbol": "CHRW",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001043277",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "chtr",
+      "label": "Charter Communications",
+      "symbol": "CHTR",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001091667",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ci",
+      "label": "Cigna",
+      "symbol": "CI",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001739940",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "cien",
+      "label": "Ciena",
+      "symbol": "CIEN",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000936395",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "cinf",
+      "label": "Cincinnati Financial",
+      "symbol": "CINF",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000020286",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "cl",
+      "label": "Colgate-Palmolive",
+      "symbol": "CL",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000021665",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "clx",
+      "label": "Clorox",
+      "symbol": "CLX",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000021076",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "cmcsa",
+      "label": "Comcast",
+      "symbol": "CMCSA",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001166691",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "cme",
+      "label": "CME Group",
+      "symbol": "CME",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001156375",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "cmg",
+      "label": "Chipotle Mexican Grill",
+      "symbol": "CMG",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001058090",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "cmi",
+      "label": "Cummins",
+      "symbol": "CMI",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000026172",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "cms",
+      "label": "CMS Energy",
+      "symbol": "CMS",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000811156",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "cnc",
+      "label": "Centene Corporation",
+      "symbol": "CNC",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001071739",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "cnp",
+      "label": "CenterPoint Energy",
+      "symbol": "CNP",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001130310",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "cof",
+      "label": "Capital One",
+      "symbol": "COF",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000927628",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "cohr",
+      "label": "Coherent Corp.",
+      "symbol": "COHR",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000820318",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "coin",
+      "label": "Coinbase",
+      "symbol": "COIN",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001679788",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "coo",
+      "label": "Cooper Companies (The)",
+      "symbol": "COO",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000711404",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "cop",
+      "label": "ConocoPhillips",
+      "symbol": "COP",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001163165",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "cor",
+      "label": "Cencora",
+      "symbol": "COR",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001140859",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "cpay",
+      "label": "Corpay",
+      "symbol": "CPAY",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001175454",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "cprt",
+      "label": "Copart",
+      "symbol": "CPRT",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000900075",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "cpt",
+      "label": "Camden Property Trust",
+      "symbol": "CPT",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000906345",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "crh",
+      "label": "CRH plc",
+      "symbol": "CRH",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000849395",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "crl",
+      "label": "Charles River Laboratories",
+      "symbol": "CRL",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001100682",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "crwv",
+      "label": "CoreWeave, Inc. Class A Common Stock",
+      "symbol": "CRWV",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001769628",
+      "indices": [
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "csgp",
+      "label": "CoStar Group",
+      "symbol": "CSGP",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001057352",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "csx",
+      "label": "CSX Corporation",
+      "symbol": "CSX",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000277948",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "ctas",
+      "label": "Cintas",
+      "symbol": "CTAS",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000723254",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "ctsh",
+      "label": "Cognizant",
+      "symbol": "CTSH",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001058290",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "cvna",
+      "label": "Carvana",
+      "symbol": "CVNA",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001690820",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "cvs",
+      "label": "CVS Health",
+      "symbol": "CVS",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000064803",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "d",
+      "label": "Dominion Energy",
+      "symbol": "D",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000715957",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "dal",
+      "label": "Delta Air Lines",
+      "symbol": "DAL",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000027904",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "dash",
+      "label": "DoorDash",
+      "symbol": "DASH",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001792789",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "dd",
+      "label": "DuPont",
+      "symbol": "DD",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001666700",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ddog",
+      "label": "Datadog",
+      "symbol": "DDOG",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001561550",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "de",
+      "label": "Deere & Company",
+      "symbol": "DE",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000315189",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "deck",
+      "label": "Deckers Brands",
+      "symbol": "DECK",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000910521",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "dell",
+      "label": "Dell Technologies",
+      "symbol": "DELL",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001571996",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "dg",
+      "label": "Dollar General",
+      "symbol": "DG",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000029534",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "dgx",
+      "label": "Quest Diagnostics",
+      "symbol": "DGX",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001022079",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "dhi",
+      "label": "D. R. Horton",
+      "symbol": "DHI",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000882184",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "dhr",
+      "label": "Danaher Corporation",
+      "symbol": "DHR",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000313616",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "dis",
+      "label": "Walt Disney Company (The)",
+      "symbol": "DIS",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001744489",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "dlr",
+      "label": "Digital Realty",
+      "symbol": "DLR",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001297996",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "dltr",
+      "label": "Dollar Tree",
+      "symbol": "DLTR",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000935703",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "doc",
+      "label": "Healthpeak Properties",
+      "symbol": "DOC",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000765880",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "dov",
+      "label": "Dover Corporation",
+      "symbol": "DOV",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000029905",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "dow",
+      "label": "Dow Inc.",
+      "symbol": "DOW",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001751788",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "dpz",
+      "label": "Domino's",
+      "symbol": "DPZ",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001286681",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "dri",
+      "label": "Darden Restaurants",
+      "symbol": "DRI",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000940944",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "dte",
+      "label": "DTE Energy",
+      "symbol": "DTE",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000936340",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "duk",
+      "label": "Duke Energy",
+      "symbol": "DUK",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001326160",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "dva",
+      "label": "DaVita",
+      "symbol": "DVA",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000927066",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "dvn",
+      "label": "Devon Energy",
+      "symbol": "DVN",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001090012",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "dxcm",
+      "label": "Dexcom",
+      "symbol": "DXCM",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001093557",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "ebay",
+      "label": "eBay Inc.",
+      "symbol": "EBAY",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001065088",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "echo",
+      "label": "EchoStar",
+      "symbol": "ECHO",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001415404",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ecl",
+      "label": "Ecolab",
+      "symbol": "ECL",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000031462",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ed",
+      "label": "Consolidated Edison",
+      "symbol": "ED",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001047862",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "efx",
+      "label": "Equifax",
+      "symbol": "EFX",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000033185",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "eg",
+      "label": "Everest Group",
+      "symbol": "EG",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001095073",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "eix",
+      "label": "Edison International",
+      "symbol": "EIX",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000827052",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "el",
+      "label": "Estée Lauder Companies (The)",
+      "symbol": "EL",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001001250",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "elv",
+      "label": "Elevance Health",
+      "symbol": "ELV",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001156039",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "eme",
+      "label": "Emcor",
+      "symbol": "EME",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000105634",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "emr",
+      "label": "Emerson Electric",
+      "symbol": "EMR",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000032604",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "eog",
+      "label": "EOG Resources",
+      "symbol": "EOG",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000821189",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "eqix",
+      "label": "Equinix",
+      "symbol": "EQIX",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001101239",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "eqt",
+      "label": "EQT Corporation",
+      "symbol": "EQT",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000033213",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "erie",
+      "label": "Erie Indemnity",
+      "symbol": "ERIE",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000922621",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "es",
+      "label": "Eversource Energy",
+      "symbol": "ES",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000072741",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ess",
+      "label": "Essex Property Trust",
+      "symbol": "ESS",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000920522",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "etn",
+      "label": "Eaton Corporation",
+      "symbol": "ETN",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001551182",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "etr",
+      "label": "Entergy",
+      "symbol": "ETR",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000065984",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "evrg",
+      "label": "Evergy",
+      "symbol": "EVRG",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001711269",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ew",
+      "label": "Edwards Lifesciences",
+      "symbol": "EW",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001099800",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "exc",
+      "label": "Exelon",
+      "symbol": "EXC",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001109357",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "exe",
+      "label": "Expand Energy",
+      "symbol": "EXE",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000895126",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "expd",
+      "label": "Expeditors International",
+      "symbol": "EXPD",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000746515",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "expe",
+      "label": "Expedia Group",
+      "symbol": "EXPE",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001324424",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "exr",
+      "label": "Extra Space Storage",
+      "symbol": "EXR",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001289490",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "f",
+      "label": "Ford Motor Company",
+      "symbol": "F",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000037996",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "fang",
+      "label": "Diamondback Energy",
+      "symbol": "FANG",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001539838",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "fast",
+      "label": "Fastenal",
+      "symbol": "FAST",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000815556",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "fcx",
+      "label": "Freeport-McMoRan",
+      "symbol": "FCX",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000831259",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "fds",
+      "label": "FactSet",
+      "symbol": "FDS",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001013237",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "fdx",
+      "label": "FedEx",
+      "symbol": "FDX",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001048911",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "fdxf",
+      "label": "FedEx Freight",
+      "symbol": "FDXF",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0002082247",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "fe",
+      "label": "FirstEnergy",
+      "symbol": "FE",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001031296",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "fer",
+      "label": "Ferrovial N.V. Ordinary Shares",
+      "symbol": "FER",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001468522",
+      "indices": [
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "ferg",
+      "label": "Ferguson Enterprises",
+      "symbol": "FERG",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0002011641",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ffiv",
+      "label": "F5, Inc.",
+      "symbol": "FFIV",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001048695",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "fico",
+      "label": "Fair Isaac",
+      "symbol": "FICO",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000814547",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "fis",
+      "label": "Fidelity National Information Services",
+      "symbol": "FIS",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001136893",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "fisv",
+      "label": "Fiserv",
+      "symbol": "FISV",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000798354",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "fitb",
+      "label": "Fifth Third Bancorp",
+      "symbol": "FITB",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000035527",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "fix",
+      "label": "Comfort Systems USA",
+      "symbol": "FIX",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001035983",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "flex",
+      "label": "Flex Ltd.",
+      "symbol": "FLEX",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000866374",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "fox",
+      "label": "Fox Corporation (Class B)",
+      "symbol": "FOX",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001754301",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "foxa",
+      "label": "Fox Corporation (Class A)",
+      "symbol": "FOXA",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001754301",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "frt",
+      "label": "Federal Realty Investment Trust",
+      "symbol": "FRT",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000034903",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "fslr",
+      "label": "First Solar",
+      "symbol": "FSLR",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001274494",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ftnt",
+      "label": "Fortinet",
+      "symbol": "FTNT",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001262039",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "ftv",
+      "label": "Fortive",
+      "symbol": "FTV",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001659166",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "gd",
+      "label": "General Dynamics",
+      "symbol": "GD",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000040533",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "gddy",
+      "label": "GoDaddy",
+      "symbol": "GDDY",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001609711",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ge",
+      "label": "GE Aerospace",
+      "symbol": "GE",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000040545",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "gehc",
+      "label": "GE HealthCare",
+      "symbol": "GEHC",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001932393",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "gen",
+      "label": "Gen Digital",
+      "symbol": "GEN",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000849399",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "gev",
+      "label": "GE Vernova",
+      "symbol": "GEV",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001996810",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "gild",
+      "label": "Gilead Sciences",
+      "symbol": "GILD",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000882095",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "gis",
+      "label": "General Mills",
+      "symbol": "GIS",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000040704",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "gl",
+      "label": "Globe Life",
+      "symbol": "GL",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000320335",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "glw",
+      "label": "Corning Inc.",
+      "symbol": "GLW",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000024741",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "gm",
+      "label": "General Motors",
+      "symbol": "GM",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001467858",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "gnrc",
+      "label": "Generac",
+      "symbol": "GNRC",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001474735",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "gpc",
+      "label": "Genuine Parts Company",
+      "symbol": "GPC",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000040987",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "gpn",
+      "label": "Global Payments",
+      "symbol": "GPN",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001123360",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "grmn",
+      "label": "Garmin",
+      "symbol": "GRMN",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001121788",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "gs",
+      "label": "Goldman Sachs",
+      "symbol": "GS",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000886982",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "gww",
+      "label": "W. W. Grainger",
+      "symbol": "GWW",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000277135",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "hal",
+      "label": "Halliburton",
+      "symbol": "HAL",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000045012",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "has",
+      "label": "Hasbro",
+      "symbol": "HAS",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000046080",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "hban",
+      "label": "Huntington Bancshares",
+      "symbol": "HBAN",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000049196",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "hca",
+      "label": "HCA Healthcare",
+      "symbol": "HCA",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000860730",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "hig",
+      "label": "Hartford (The)",
+      "symbol": "HIG",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000874766",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "hii",
+      "label": "Huntington Ingalls Industries",
+      "symbol": "HII",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001501585",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "hlt",
+      "label": "Hilton Worldwide",
+      "symbol": "HLT",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001585689",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "hon",
+      "label": "Honeywell Technologies",
+      "symbol": "HON",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000773840",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "hona",
+      "label": "Honeywell Aerospace",
+      "symbol": "HONA",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0002089271",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "hood",
+      "label": "Robinhood Markets",
+      "symbol": "HOOD",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001783879",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "hpe",
+      "label": "Hewlett Packard Enterprise",
+      "symbol": "HPE",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001645590",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "hpq",
+      "label": "HP Inc.",
+      "symbol": "HPQ",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000047217",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "hrl",
+      "label": "Hormel Foods",
+      "symbol": "HRL",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000048465",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "hsic",
+      "label": "Henry Schein",
+      "symbol": "HSIC",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001000228",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "hst",
+      "label": "Host Hotels & Resorts",
+      "symbol": "HST",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001070750",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "hsy",
+      "label": "Hershey Company (The)",
+      "symbol": "HSY",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000047111",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "hubb",
+      "label": "Hubbell Incorporated",
+      "symbol": "HUBB",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000048898",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "hum",
+      "label": "Humana",
+      "symbol": "HUM",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000049071",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "hwm",
+      "label": "Howmet Aerospace",
+      "symbol": "HWM",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000004281",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ibkr",
+      "label": "Interactive Brokers",
+      "symbol": "IBKR",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001381197",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ibm",
+      "label": "IBM",
+      "symbol": "IBM",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000051143",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ice",
+      "label": "Intercontinental Exchange",
+      "symbol": "ICE",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001571949",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "idxx",
+      "label": "Idexx Laboratories",
+      "symbol": "IDXX",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000874716",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "iex",
+      "label": "IDEX Corporation",
+      "symbol": "IEX",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000832101",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "iff",
+      "label": "International Flavors & Fragrances",
+      "symbol": "IFF",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000051253",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ilmn",
+      "label": "Illumina, Inc.",
+      "symbol": "ILMN",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001110803",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "incy",
+      "label": "Incyte",
+      "symbol": "INCY",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000879169",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "intc",
+      "label": "Intel",
+      "symbol": "INTC",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000050863",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "intu",
+      "label": "Intuit",
+      "symbol": "INTU",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000896878",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "invh",
+      "label": "Invitation Homes",
+      "symbol": "INVH",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001687229",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ip",
+      "label": "International Paper",
+      "symbol": "IP",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000051434",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "iqv",
+      "label": "IQVIA",
+      "symbol": "IQV",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001478242",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ir",
+      "label": "Ingersoll Rand",
+      "symbol": "IR",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001699150",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "irm",
+      "label": "Iron Mountain",
+      "symbol": "IRM",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001020569",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "isrg",
+      "label": "Intuitive Surgical",
+      "symbol": "ISRG",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001035267",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "it",
+      "label": "Gartner",
+      "symbol": "IT",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000749251",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "itw",
+      "label": "Illinois Tool Works",
+      "symbol": "ITW",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000049826",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ivz",
+      "label": "Invesco",
+      "symbol": "IVZ",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000914208",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "j",
+      "label": "Jacobs Solutions",
+      "symbol": "J",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000052988",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "jbht",
+      "label": "J.B. Hunt",
+      "symbol": "JBHT",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000728535",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "jbl",
+      "label": "Jabil",
+      "symbol": "JBL",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000898293",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "jci",
+      "label": "Johnson Controls",
+      "symbol": "JCI",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000833444",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "jkhy",
+      "label": "Jack Henry & Associates",
+      "symbol": "JKHY",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000779152",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "kdp",
+      "label": "Keurig Dr Pepper",
+      "symbol": "KDP",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001418135",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "key",
+      "label": "KeyCorp",
+      "symbol": "KEY",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000091576",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "keys",
+      "label": "Keysight Technologies",
+      "symbol": "KEYS",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001601046",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "khc",
+      "label": "Kraft Heinz",
+      "symbol": "KHC",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001637459",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "kim",
+      "label": "Kimco Realty",
+      "symbol": "KIM",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000879101",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "kkr",
+      "label": "KKR & Co.",
+      "symbol": "KKR",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001404912",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "kmb",
+      "label": "Kimberly-Clark",
+      "symbol": "KMB",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000055785",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "kmi",
+      "label": "Kinder Morgan",
+      "symbol": "KMI",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001506307",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "kr",
+      "label": "Kroger",
+      "symbol": "KR",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000056873",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "l",
+      "label": "Loews Corporation",
+      "symbol": "L",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000060086",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ldos",
+      "label": "Leidos",
+      "symbol": "LDOS",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001336920",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "len",
+      "label": "Lennar",
+      "symbol": "LEN",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000920760",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "lh",
+      "label": "Labcorp",
+      "symbol": "LH",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000920148",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "lhx",
+      "label": "L3Harris",
+      "symbol": "LHX",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000202058",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "lii",
+      "label": "Lennox International",
+      "symbol": "LII",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001069202",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "lin",
+      "label": "Linde plc",
+      "symbol": "LIN",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001707925",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "lite",
+      "label": "Lumentum",
+      "symbol": "LITE",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001633978",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "lmt",
+      "label": "Lockheed Martin",
+      "symbol": "LMT",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000936468",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "lnt",
+      "label": "Alliant Energy",
+      "symbol": "LNT",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000352541",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "low",
+      "label": "Lowe's",
+      "symbol": "LOW",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000060667",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "lulu",
+      "label": "Lululemon Athletica",
+      "symbol": "LULU",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001397187",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "luv",
+      "label": "Southwest Airlines",
+      "symbol": "LUV",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000092380",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "lvs",
+      "label": "Las Vegas Sands",
+      "symbol": "LVS",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001300514",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "lyb",
+      "label": "LyondellBasell",
+      "symbol": "LYB",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001489393",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "lyv",
+      "label": "Live Nation Entertainment",
+      "symbol": "LYV",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001335258",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "maa",
+      "label": "Mid-America Apartment Communities",
+      "symbol": "MAA",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000912595",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "mar",
+      "label": "Marriott International",
+      "symbol": "MAR",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001048286",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "mas",
+      "label": "Masco",
+      "symbol": "MAS",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000062996",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "mcd",
+      "label": "McDonald's",
+      "symbol": "MCD",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000063908",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "mchp",
+      "label": "Microchip Technology",
+      "symbol": "MCHP",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000827054",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "mck",
+      "label": "McKesson",
+      "symbol": "MCK",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000927653",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "mco",
+      "label": "Moody's Corporation",
+      "symbol": "MCO",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001059556",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "mdlz",
+      "label": "Mondelez International",
+      "symbol": "MDLZ",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001103982",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "mdt",
+      "label": "Medtronic",
+      "symbol": "MDT",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001613103",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "meli",
+      "label": "Mercado Libre, Inc",
+      "symbol": "MELI",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001099590",
+      "indices": [
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "met",
+      "label": "MetLife",
+      "symbol": "MET",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001099219",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "mgm",
+      "label": "MGM Resorts",
+      "symbol": "MGM",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000789570",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "mkc",
+      "label": "McCormick & Company",
+      "symbol": "MKC",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000063754",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "mlm",
+      "label": "Martin Marietta Materials",
+      "symbol": "MLM",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000916076",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "mmm",
+      "label": "3M",
+      "symbol": "MMM",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000066740",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "mnst",
+      "label": "Monster Beverage",
+      "symbol": "MNST",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000865752",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "mo",
+      "label": "Altria",
+      "symbol": "MO",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000764180",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "mos",
+      "label": "Mosaic Company (The)",
+      "symbol": "MOS",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001285785",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "mpc",
+      "label": "Marathon Petroleum",
+      "symbol": "MPC",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001510295",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "mpwr",
+      "label": "Monolithic Power Systems",
+      "symbol": "MPWR",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001280452",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "mrna",
+      "label": "Moderna",
+      "symbol": "MRNA",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001682852",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "mrsh",
+      "label": "Marsh McLennan",
+      "symbol": "MRSH",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000062709",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ms",
+      "label": "Morgan Stanley",
+      "symbol": "MS",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000895421",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "msci",
+      "label": "MSCI",
+      "symbol": "MSCI",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001408198",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "msi",
+      "label": "Motorola Solutions",
+      "symbol": "MSI",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000068505",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "mtb",
+      "label": "M&T Bank",
+      "symbol": "MTB",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000036270",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "mtd",
+      "label": "Mettler Toledo",
+      "symbol": "MTD",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001037646",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "nbis",
+      "label": "Nebius Group N.V. Class A Ordinary Shares",
+      "symbol": "NBIS",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001513845",
+      "indices": [
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "nclh",
+      "label": "Norwegian Cruise Line Holdings",
+      "symbol": "NCLH",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001513761",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ndaq",
+      "label": "Nasdaq, Inc.",
+      "symbol": "NDAQ",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001120193",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ndsn",
+      "label": "Nordson Corporation",
+      "symbol": "NDSN",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000072331",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "nem",
+      "label": "Newmont",
+      "symbol": "NEM",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001164727",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ni",
+      "label": "NiSource",
+      "symbol": "NI",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001111711",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "nke",
+      "label": "Nike, Inc.",
+      "symbol": "NKE",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000320187",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "noc",
+      "label": "Northrop Grumman",
+      "symbol": "NOC",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001133421",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "nrg",
+      "label": "NRG Energy",
+      "symbol": "NRG",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001013871",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "nsc",
+      "label": "Norfolk Southern",
+      "symbol": "NSC",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000702165",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ntap",
+      "label": "NetApp",
+      "symbol": "NTAP",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001002047",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ntrs",
+      "label": "Northern Trust",
+      "symbol": "NTRS",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000073124",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "nue",
+      "label": "Nucor",
+      "symbol": "NUE",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000073309",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "nvr",
+      "label": "NVR, Inc.",
+      "symbol": "NVR",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000906163",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "nws",
+      "label": "News Corp (Class B)",
+      "symbol": "NWS",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001564708",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "nwsa",
+      "label": "News Corp (Class A)",
+      "symbol": "NWSA",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001564708",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "nxpi",
+      "label": "NXP Semiconductors",
+      "symbol": "NXPI",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001413447",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "o",
+      "label": "Realty Income",
+      "symbol": "O",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000726728",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "odfl",
+      "label": "Old Dominion",
+      "symbol": "ODFL",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000878927",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "oke",
+      "label": "Oneok",
+      "symbol": "OKE",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001039684",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "okta",
+      "label": "Okta, Inc.",
+      "symbol": "OKTA",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001660134",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "omc",
+      "label": "Omnicom Group",
+      "symbol": "OMC",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000029989",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "on",
+      "label": "ON Semiconductor",
+      "symbol": "ON",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001097864",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "orly",
+      "label": "O'Reilly Automotive",
+      "symbol": "ORLY",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000898173",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "otis",
+      "label": "Otis Worldwide",
+      "symbol": "OTIS",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001781335",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "oxy",
+      "label": "Occidental Petroleum",
+      "symbol": "OXY",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000797468",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "p",
+      "label": "Everpure",
+      "symbol": "P",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001474432",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "payx",
+      "label": "Paychex",
+      "symbol": "PAYX",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000723531",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "pcar",
+      "label": "Paccar",
+      "symbol": "PCAR",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000075362",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "pcg",
+      "label": "PG&E Corporation",
+      "symbol": "PCG",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001004980",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "pdd",
+      "label": "PDD Holdings Inc. American Depositary Shares",
+      "symbol": "PDD",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001737806",
+      "indices": [
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "peg",
+      "label": "Public Service Enterprise Group",
+      "symbol": "PEG",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000788784",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "pep",
+      "label": "PepsiCo",
+      "symbol": "PEP",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000077476",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "pfg",
+      "label": "Principal Financial Group",
+      "symbol": "PFG",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001126328",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "pgr",
+      "label": "Progressive Corporation",
+      "symbol": "PGR",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000080661",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ph",
+      "label": "Parker Hannifin",
+      "symbol": "PH",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000076334",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "phm",
+      "label": "PulteGroup",
+      "symbol": "PHM",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000822416",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "pkg",
+      "label": "Packaging Corporation of America",
+      "symbol": "PKG",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000075677",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "pld",
+      "label": "Prologis",
+      "symbol": "PLD",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001045609",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "pm",
+      "label": "Philip Morris International",
+      "symbol": "PM",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001413329",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "pnc",
+      "label": "PNC Financial Services",
+      "symbol": "PNC",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000713676",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "pnr",
+      "label": "Pentair",
+      "symbol": "PNR",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000077360",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "pnw",
+      "label": "Pinnacle West Capital",
+      "symbol": "PNW",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000764622",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "podd",
+      "label": "Insulet Corporation",
+      "symbol": "PODD",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001145197",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ppg",
+      "label": "PPG Industries",
+      "symbol": "PPG",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000079879",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ppl",
+      "label": "PPL Corporation",
+      "symbol": "PPL",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000922224",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "pru",
+      "label": "Prudential Financial",
+      "symbol": "PRU",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001137774",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "psa",
+      "label": "Public Storage",
+      "symbol": "PSA",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001393311",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "psx",
+      "label": "Phillips 66",
+      "symbol": "PSX",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001534701",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ptc",
+      "label": "PTC Inc.",
+      "symbol": "PTC",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000857005",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "pwr",
+      "label": "Quanta Services",
+      "symbol": "PWR",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001050915",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "pypl",
+      "label": "PayPal",
+      "symbol": "PYPL",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001633917",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "q",
+      "label": "Qnity Electronics",
+      "symbol": "Q",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0002058873",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "qcom",
+      "label": "Qualcomm",
+      "symbol": "QCOM",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000804328",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "rcl",
+      "label": "Royal Caribbean Group",
+      "symbol": "RCL",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000884887",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "rddt",
+      "label": "Reddit",
+      "symbol": "RDDT",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001713445",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "reg",
+      "label": "Regency Centers",
+      "symbol": "REG",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000910606",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "regn",
+      "label": "Regeneron Pharmaceuticals",
+      "symbol": "REGN",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000872589",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "rf",
+      "label": "Regions Financial Corporation",
+      "symbol": "RF",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001281761",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "rjf",
+      "label": "Raymond James Financial",
+      "symbol": "RJF",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000720005",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "rklb",
+      "label": "Rocket Lab Corporation Common Stock",
+      "symbol": "RKLB",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001819994",
+      "indices": [
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "rkt",
+      "label": "Rocket Companies",
+      "symbol": "RKT",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001805284",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "rl",
+      "label": "Ralph Lauren Corporation",
+      "symbol": "RL",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001037038",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "rmd",
+      "label": "ResMed",
+      "symbol": "RMD",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000943819",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "rok",
+      "label": "Rockwell Automation",
+      "symbol": "ROK",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001024478",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "rol",
+      "label": "Rollins, Inc.",
+      "symbol": "ROL",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000084839",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "rop",
+      "label": "Roper Technologies",
+      "symbol": "ROP",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000882835",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "rost",
+      "label": "Ross Stores",
+      "symbol": "ROST",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000745732",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "rsg",
+      "label": "Republic Services",
+      "symbol": "RSG",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001060391",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "rtx",
+      "label": "RTX Corporation",
+      "symbol": "RTX",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000101829",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "rvty",
+      "label": "Revvity",
+      "symbol": "RVTY",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000031791",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "sbac",
+      "label": "SBA Communications",
+      "symbol": "SBAC",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001034054",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "sbux",
+      "label": "Starbucks",
+      "symbol": "SBUX",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000829224",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "schw",
+      "label": "Charles Schwab Corporation",
+      "symbol": "SCHW",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000316709",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "shw",
+      "label": "Sherwin-Williams",
+      "symbol": "SHW",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000089800",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "sjm",
+      "label": "J.M. Smucker Company (The)",
+      "symbol": "SJM",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000091419",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "skyd",
+      "label": "Skydance",
+      "symbol": "SKYD",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0002041610",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "slb",
+      "label": "Schlumberger",
+      "symbol": "SLB",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000087347",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "sn",
+      "label": "SharkNinja",
+      "symbol": "SN",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001957132",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "sna",
+      "label": "Snap-on",
+      "symbol": "SNA",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000091440",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "sndk",
+      "label": "Sandisk",
+      "symbol": "SNDK",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0002023554",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "snps",
+      "label": "Synopsys",
+      "symbol": "SNPS",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000883241",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "so",
+      "label": "Southern Company",
+      "symbol": "SO",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000092122",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "solv",
+      "label": "Solventum",
+      "symbol": "SOLV",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001964738",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "spg",
+      "label": "Simon Property Group",
+      "symbol": "SPG",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001063761",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "spgi",
+      "label": "S&P Global",
+      "symbol": "SPGI",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000064040",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "sre",
+      "label": "Sempra",
+      "symbol": "SRE",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001032208",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ste",
+      "label": "Steris",
+      "symbol": "STE",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001757898",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "stld",
+      "label": "Steel Dynamics",
+      "symbol": "STLD",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001022671",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "stt",
+      "label": "State Street Corporation",
+      "symbol": "STT",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000093751",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "stx",
+      "label": "Seagate Technology",
+      "symbol": "STX",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001137789",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "stz",
+      "label": "Constellation Brands",
+      "symbol": "STZ",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000016918",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "sw",
+      "label": "Smurfit Westrock",
+      "symbol": "SW",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0002005951",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "swk",
+      "label": "Stanley Black & Decker",
+      "symbol": "SWK",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000093556",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "swks",
+      "label": "Skyworks Solutions",
+      "symbol": "SWKS",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000004127",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "syf",
+      "label": "Synchrony Financial",
+      "symbol": "SYF",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001601712",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "syk",
+      "label": "Stryker Corporation",
+      "symbol": "SYK",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000310764",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "syy",
+      "label": "Sysco",
+      "symbol": "SYY",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000096021",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "t",
+      "label": "AT&T",
+      "symbol": "T",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000732717",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "tdg",
+      "label": "TransDigm Group",
+      "symbol": "TDG",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001260221",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "tdy",
+      "label": "Teledyne Technologies",
+      "symbol": "TDY",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001094285",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "tel",
+      "label": "TE Connectivity",
+      "symbol": "TEL",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001385157",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ter",
+      "label": "Teradyne",
+      "symbol": "TER",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000097210",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "tfc",
+      "label": "Truist Financial",
+      "symbol": "TFC",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000092230",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "tgt",
+      "label": "Target Corporation",
+      "symbol": "TGT",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000027419",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "tjx",
+      "label": "TJX Companies",
+      "symbol": "TJX",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000109198",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "tko",
+      "label": "TKO Group Holdings",
+      "symbol": "TKO",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001973266",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "tmo",
+      "label": "Thermo Fisher Scientific",
+      "symbol": "TMO",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000097745",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "tmus",
+      "label": "T-Mobile US",
+      "symbol": "TMUS",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001283699",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "tpl",
+      "label": "Texas Pacific Land Corporation",
+      "symbol": "TPL",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001811074",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "tpr",
+      "label": "Tapestry, Inc.",
+      "symbol": "TPR",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001116132",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "trgp",
+      "label": "Targa Resources",
+      "symbol": "TRGP",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001389170",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "tri",
+      "label": "Thomson Reuters Corporation Common Shares",
+      "symbol": "TRI",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001075124",
+      "indices": [
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "trmb",
+      "label": "Trimble Inc.",
+      "symbol": "TRMB",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000864749",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "trow",
+      "label": "T. Rowe Price",
+      "symbol": "TROW",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001113169",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "trv",
+      "label": "Travelers Companies (The)",
+      "symbol": "TRV",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000086312",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "tsco",
+      "label": "Tractor Supply",
+      "symbol": "TSCO",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000916365",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "tsn",
+      "label": "Tyson Foods",
+      "symbol": "TSN",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000100493",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "tt",
+      "label": "Trane Technologies",
+      "symbol": "TT",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001466258",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ttwo",
+      "label": "Take-Two Interactive",
+      "symbol": "TTWO",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000946581",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "twlo",
+      "label": "Twilio",
+      "symbol": "TWLO",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001447669",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "txn",
+      "label": "Texas Instruments",
+      "symbol": "TXN",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000097476",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "txt",
+      "label": "Textron",
+      "symbol": "TXT",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000217346",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "tyl",
+      "label": "Tyler Technologies",
+      "symbol": "TYL",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000860731",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ual",
+      "label": "United Airlines Holdings",
+      "symbol": "UAL",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000100517",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "uber",
+      "label": "Uber",
+      "symbol": "UBER",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001543151",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "udr",
+      "label": "UDR, Inc.",
+      "symbol": "UDR",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000074208",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "uhs",
+      "label": "Universal Health Services",
+      "symbol": "UHS",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000352915",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ulta",
+      "label": "Ulta Beauty",
+      "symbol": "ULTA",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001403568",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "ups",
+      "label": "United Parcel Service",
+      "symbol": "UPS",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001090727",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "uri",
+      "label": "United Rentals",
+      "symbol": "URI",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001067701",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "usb",
+      "label": "U.S. Bancorp",
+      "symbol": "USB",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000036104",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "veev",
+      "label": "Veeva Systems",
+      "symbol": "VEEV",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001393052",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "vici",
+      "label": "Vici Properties",
+      "symbol": "VICI",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001705696",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "vlo",
+      "label": "Valero Energy",
+      "symbol": "VLO",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001035002",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "vlto",
+      "label": "Veralto",
+      "symbol": "VLTO",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001967680",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "vmc",
+      "label": "Vulcan Materials Company",
+      "symbol": "VMC",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001396009",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "vmrk",
+      "label": "Vivmark Residential",
+      "symbol": "VMRK",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000906107",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "vrsk",
+      "label": "Verisk Analytics",
+      "symbol": "VRSK",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001442145",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "vrsn",
+      "label": "Verisign",
+      "symbol": "VRSN",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001014473",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "vrt",
+      "label": "Vertiv",
+      "symbol": "VRT",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001674101",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "vrtx",
+      "label": "Vertex Pharmaceuticals",
+      "symbol": "VRTX",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000875320",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "vst",
+      "label": "Vistra Corp.",
+      "symbol": "VST",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001692819",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "vtr",
+      "label": "Ventas",
+      "symbol": "VTR",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000740260",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "vtrs",
+      "label": "Viatris",
+      "symbol": "VTRS",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001792044",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "vylr",
+      "label": "Vylor",
+      "symbol": "VYLR",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0002128626",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "vz",
+      "label": "Verizon",
+      "symbol": "VZ",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000732712",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "wab",
+      "label": "Wabtec",
+      "symbol": "WAB",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000943452",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "wat",
+      "label": "Waters Corporation",
+      "symbol": "WAT",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001000697",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "wday",
+      "label": "Workday, Inc.",
+      "symbol": "WDAY",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001327811",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "wdc",
+      "label": "Western Digital",
+      "symbol": "WDC",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000106040",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "wec",
+      "label": "WEC Energy Group",
+      "symbol": "WEC",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000783325",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "well",
+      "label": "Welltower",
+      "symbol": "WELL",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000766704",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "wfc",
+      "label": "Wells Fargo",
+      "symbol": "WFC",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000072971",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "wm",
+      "label": "Waste Management",
+      "symbol": "WM",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000823768",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "wmb",
+      "label": "Williams Companies",
+      "symbol": "WMB",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000107263",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "wrb",
+      "label": "W. R. Berkley Corporation",
+      "symbol": "WRB",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000011544",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "wsm",
+      "label": "Williams-Sonoma, Inc.",
+      "symbol": "WSM",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000719955",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "wst",
+      "label": "West Pharmaceutical Services",
+      "symbol": "WST",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000105770",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "wtw",
+      "label": "Willis Towers Watson",
+      "symbol": "WTW",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001140536",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "wy",
+      "label": "Weyerhaeuser",
+      "symbol": "WY",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000106535",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "wynn",
+      "label": "Wynn Resorts",
+      "symbol": "WYNN",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001174922",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "xel",
+      "label": "Xcel Energy",
+      "symbol": "XEL",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000072903",
+      "indices": [
+        "sp500",
+        "nasdaq100"
+      ]
+    },
+    {
+      "key": "xyl",
+      "label": "Xylem Inc.",
+      "symbol": "XYL",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001524472",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "xyz",
+      "label": "Block, Inc.",
+      "symbol": "XYZ",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001512673",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "yum",
+      "label": "Yum! Brands",
+      "symbol": "YUM",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001041061",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "zbh",
+      "label": "Zimmer Biomet",
+      "symbol": "ZBH",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001136869",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "zbra",
+      "label": "Zebra Technologies",
+      "symbol": "ZBRA",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0000877212",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "key": "zts",
+      "label": "Zoetis",
+      "symbol": "ZTS",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca",
+        "us_sp500_ndx"
+      ],
+      "cik": "0001555280",
+      "indices": [
+        "sp500"
       ]
     }
   ],

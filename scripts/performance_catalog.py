@@ -7,6 +7,9 @@ here (including other share classes and non-Taiwan/US listings of otherwise
 tracked companies) are excluded.
 """
 
+import json
+from pathlib import Path
+
 __all__ = ["CATALOG", "classify"]
 
 
@@ -38,7 +41,8 @@ _US_STOCK_SYMBOLS = (
 
 # TSM and ARM are US-listed depositary receipts.  ASML's US listing is a
 # registry share rather than a literal ADR, so it remains a plain stock.
-_US_ADR_SYMBOLS = frozenset({"TSM", "ARM"})
+_US_ADR_SYMBOLS = frozenset({"TSM", "ARM", "PDD"})
+_US_SECONDARY_SHARE_CLASSES = frozenset({"GOOG", "FOX", "NWS"})
 
 _US_BROAD_ETF_SYMBOLS = ("QQQ", "VTI", "VOO", "SPY", "IVV")
 _US_FOREIGN_ETF_SYMBOLS = ("VXUS",)
@@ -99,6 +103,19 @@ def _build_catalog():
     for symbol in _US_STOCK_SYMBOLS:
         subtype = "adr" if symbol in _US_ADR_SYMBOLS else "stock"
         _add(catalog, symbol, "us", "stock", subtype)
+
+    sp_ndx_path = Path(__file__).resolve().parents[1] / "data" / "universe" / "us_sp500_ndx.json"
+    if sp_ndx_path.is_file():
+        payload = json.loads(sp_ndx_path.read_text(encoding="utf-8"))
+        for row in payload.get("assets", []):
+            symbol = row.get("symbol")
+            if (
+                isinstance(symbol, str)
+                and symbol not in catalog
+                and symbol not in _US_SECONDARY_SHARE_CLASSES
+            ):
+                subtype = "adr" if symbol in _US_ADR_SYMBOLS else "stock"
+                _add(catalog, symbol, "us", "stock", subtype)
 
     for subtype, symbols in (
         ("broad", _US_BROAD_ETF_SYMBOLS),

@@ -20,7 +20,7 @@ class PerformanceCatalogTests(unittest.TestCase):
 
         result = classify(manifest)
 
-        self.assertEqual(len(result), 114)
+        self.assertEqual(len(result), 578)
         self.assertEqual(len({row["symbol"] for row in result}), len(result))
         for row in result:
             self.assertEqual(
@@ -82,6 +82,16 @@ class PerformanceCatalogTests(unittest.TestCase):
         result = classify(rows("NTSD", "IBIT", "GLD", "SLV", "BTCI", "BITU", "BITX", "GOOG"))
 
         self.assertEqual(result, [])
+
+    def test_sp500_ndx_primary_us_stocks_included_and_secondary_classes_excluded(self):
+        result = by_symbol(classify(rows("FOXA", "FOX", "NWSA", "NWS", "JPM", "LIN", "BKNG", "INTU", "PDD")))
+        for primary in ("FOXA", "NWSA", "JPM", "LIN", "BKNG", "INTU", "PDD"):
+            self.assertIn(primary, result)
+            self.assertEqual(result[primary]["market"], "us")
+            self.assertEqual(result[primary]["group"], "stock")
+        self.assertEqual(result["PDD"]["subtype"], "adr")
+        for secondary in ("FOX", "NWS"):
+            self.assertNotIn(secondary, result)
 
     def test_googl_included_goog_excluded(self):
         result = by_symbol(classify(rows("GOOG", "GOOGL")))
