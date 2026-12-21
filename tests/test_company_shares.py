@@ -60,3 +60,15 @@ class CompanySharesTests(unittest.TestCase):
         self.assertEqual(apple['shares_date'], '2026-10-23')
         self.assertEqual(apple['filed'], '2026-11-03')
         self.assertAlmostEqual(apple['size_usd'] / 14532182000, 352.27, places=2)
+
+    def test_default_sec_user_agent_is_sec_compliant(self):
+        import re
+        from unittest.mock import patch
+        from scripts.company_shares import sec_user_agent
+        with patch.dict("os.environ", {}, clear=True):
+            ua = sec_user_agent()
+        # SEC EDGAR requires a real contact email in User-Agent (and rejects GitHub URLs / noreply)
+        self.assertRegex(ua, r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+        self.assertNotIn("users.noreply.github.com", ua)
+        self.assertNotIn("http://", ua)
+        self.assertNotIn("https://", ua)

@@ -96,12 +96,16 @@ def merge_snapshot(old, new):
     return out
 
 
+DEFAULT_USER_AGENT = "MarketRegimeWeekly contact@larrykang.com"
+
+
+def sec_user_agent():
+    return (os.getenv("SEC_USER_AGENT") or DEFAULT_USER_AGENT).strip()
+
+
 def fetch_concept(cik):
     url = f"{SEC}/CIK{cik}/dei/{TAG}.json"
-    ua = os.getenv("SEC_USER_AGENT") or (
-        "LarryKang Market Data Hub (https://github.com/Larry-kang/market-regime-weekly/issues)"
-    )
-    with urlopen(Request(url, headers={"User-Agent": ua}), timeout=20) as response:
+    with urlopen(Request(url, headers={"User-Agent": sec_user_agent()}), timeout=20) as response:
         return json.loads(response.read(2_000_001))
 
 
