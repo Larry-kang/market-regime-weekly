@@ -95,11 +95,10 @@ function install(root) {
   const incomingRank = rankComparison(window.location.search, options, new Date().toISOString().slice(0, 7));
   let requestedRankPeriod = incomingRank;
   if (incomingRank) {
-    f.mode.value = "assets";
     f.assetA.value = incomingRank.a;
     f.assetB.value = incomingRank.b;
-    f.styleA.value = "dca";
-    f.styleB.value = "dca";
+    f.styleA.value = "monthly";
+    f.styleB.value = "monthly";
     f.currency.value = incomingRank.currency;
     f.includeDividends.checked = incomingRank.includeDividends;
     f.budget.value = savedBudget[incomingRank.currency];
@@ -148,7 +147,6 @@ function install(root) {
   function updateLumpHint() {
     if (!lumpHint) return;
     const text = formatLumpBudgetHint({
-      mode: f.mode.value,
       styleA: f.styleA.value,
       styleB: f.styleB.value,
       budget: f.budget.valueAsNumber,
@@ -164,7 +162,6 @@ function install(root) {
       field.value = "";
       field.dispatchEvent(new Event("input"));
     }
-    f.mode.value = state.mode;
     f.assetA.value = state.a;
     f.assetB.value = state.b;
     f.styleA.value = state.styleA;
@@ -177,9 +174,9 @@ function install(root) {
     shortcut.disabled = !options.has(a) || !options.has(b);
     shortcut.addEventListener("click", () => applyPreset(presetState([a, b], f.assetA.value)));
   }
-  const sameLumpBtn = root.querySelector("[data-same-lump]");
-  if (sameLumpBtn) {
-    sameLumpBtn.addEventListener("click", () => applyPreset(presetState("same-lump", f.assetA.value)));
+  for (const [selector, preset] of [["[data-same-lump]", "same-lump"], ["[data-same-weekly]", "same-weekly"]]) {
+    const button = root.querySelector(selector);
+    if (button) button.addEventListener("click", () => applyPreset(presetState(preset, f.assetA.value)));
   }
   let active = "1y", ranges = {}, data = null, revision = 0;
   const setRange = range => { f.from.value = range.from; f.to.value = range.to; updateLumpHint(); };
@@ -242,12 +239,13 @@ function install(root) {
       const rolling = root.querySelector("[data-rolling]");
       rolling.hidden = !plan.showRolling;
       if (plan.showRolling) {
-        const stats = rollingLumpGap(histories[0], months.length, currentMonth());
+        const stats = rollingLumpGap(histories[0], months.length, currentMonth(), plan.rollingStyle);
+        const dcaName = plan.rollingStyle === "weekly" ? "每週定投" : "每月定投";
         rolling.querySelector("p").textContent = !stats || stats.count < 2
           ? "同長度的可用歷史視窗不足兩組，暫不顯示統計。"
           : "以目前 " + months.length + " 個月長度，在共同的連續歷史裡每月換一次起點（" +
             stats.count + " 組）。單筆領先 " + pct.format(stats.wins / stats.count) + "，平手 " +
-            pct.format(stats.ties / stats.count) + "。單筆相對定投的報酬差中位數 " +
+            pct.format(stats.ties / stats.count) + "。單筆相對" + dcaName + "的報酬差中位數 " +
             pp.format(stats.median * 100) + " 個百分點，最差 " + pp.format(stats.worst * 100) +
             " 個百分點。視窗會重疊，不代表未來勝率。";
       }
@@ -266,16 +264,8 @@ function install(root) {
   }
   async function refresh(showResult = false) {
     const token = ++revision;
-    const mode = f.mode.value, freq = mode === "frequency";
-    const a = f.assetA.value, b = freq ? a : f.assetB.value;
+    const a = f.assetA.value, b = f.assetB.value;
     const styleA = f.styleA.value, styleB = f.styleB.value;
-    root.querySelector("[data-second]").hidden = freq;
-    root.querySelector("[data-first-label]").textContent = freq ? "標的" : "標的 A";
-    f.assetB.disabled = freq;
-    for (const group of root.querySelectorAll("[data-style-group]")) {
-      group.hidden = freq;
-      for (const radio of group.querySelectorAll("input")) radio.disabled = freq;
-    }
     updateLumpHint();
     data = null;
     ranges = {};
@@ -285,7 +275,7 @@ function install(root) {
     coverage.textContent = "正在確認所選標的有資料的月份。";
     setStatus("");
     try {
-      const plan = resolveComparison({ mode, a, b, styleA, styleB, names });
+      const plan = resolveComparison({ a, b, styleA, styleB, names });
       const currency = f.currency.value;
       const tickers = [...new Set(plan.sides.map(s => s.ticker))];
       if (tickers.some(ticker=>!options.has(ticker))) throw new Error("請選擇可試算的標的。");
@@ -348,7 +338,7 @@ function install(root) {
       void refresh();
       return;
     }
-    if (["mode", "assetA", "assetB", "styleA", "styleB", "includeDividends"].includes(event.target.name)) {
+    if (["assetA", "assetB", "styleA", "styleB", "includeDividends"].includes(event.target.name)) {
       void refresh();
       return;
     }
