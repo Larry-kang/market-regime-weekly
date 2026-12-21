@@ -422,8 +422,9 @@ def size(usd):
 
 
 LOGO_ROOT = Path(__file__).resolve().parents[1] / "docs"
-# Generic per-kind logo folders so follow-up asset classes (stocks, ETFs, metals) plug in unchanged.
-LOGO_KINDS = {"crypto": "crypto"}
+# Generic per-kind logo folders for all ranked and pending asset classes.
+LOGO_KINDS = {"crypto": "crypto", "stock": "stock", "etf": "etf", "metal": "metal"}
+LOGO_EXTS = ("svg", "webp")
 
 
 def logo_path(row, logo_root=None):
@@ -432,8 +433,12 @@ def logo_path(row, logo_root=None):
     key = row["key"]
     if not folder or not re.fullmatch(r"[a-z0-9_-]+", key):
         return None
-    rel = f"assets/logos/{folder}/{key}.svg"
-    return rel if ((logo_root or LOGO_ROOT) / rel).is_file() else None
+    root = logo_root or LOGO_ROOT
+    for ext in LOGO_EXTS:
+        rel = f"assets/logos/{folder}/{key}.{ext}"
+        if (root / rel).is_file():
+            return rel
+    return None
 
 
 def icon(row, logo_root=None):

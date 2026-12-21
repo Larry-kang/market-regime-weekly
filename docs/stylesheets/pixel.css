@@ -28,7 +28,7 @@ html[data-theme="pixel"] .md-typeset :is(h1,h2,h3) time {
 
 /* Square corners everywhere the pixel style applies. */
 html[data-theme="pixel"] .md-typeset :is(.report-entry,.report-summary,.thread-card,.data-scroll,.daily-card,.phase-empty,.phase-changes details,
-  .close-date-panel,.rank-list li,.report-freshness,.thread-badge,.phase-chip,.rank-filters button),
+  .close-date-panel,.rank-list li,.rank-icon,.rank-logo img,.report-freshness,.thread-badge,.phase-chip,.rank-filters button),
 html[data-theme="pixel"] .md-typeset .report-tool-link,
 html[data-theme="pixel"] .md-typeset :is(.asset-switch,.page-trail,.report-pager) a,
 html[data-theme="pixel"] .md-header .md-search__form,
