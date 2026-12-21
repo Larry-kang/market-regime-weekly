@@ -1,6 +1,7 @@
 """Verify local routes, anchors and static assets in the built MkDocs site."""
 from html.parser import HTMLParser
 import json
+import re
 import struct
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
@@ -68,13 +69,26 @@ def audit_manifest(root):
     return []
 
 
+def audit_hidden_ui(root):
+    """Heading pilcrow anchors (.headerlink) and edit/view page buttons must not render on any page."""
+    problems = []
+    for filename in sorted(root.rglob("*.html")):
+        text = filename.read_text(encoding="utf-8")
+        name = filename.relative_to(root).as_posix()
+        if re.search(r'class="[^"]*\bheaderlink\b', text):
+            problems.append(f"{name}: heading anchor (.headerlink) is rendered")
+        if re.search(r'class="[^"]*\bmd-content__button\b', text):
+            problems.append(f"{name}: edit/view page button (.md-content__button) is rendered")
+    return problems
+
+
 def audit(root):
     pages = {}
     for filename in sorted(root.rglob("*.html")):
         parsed = Page()
         parsed.feed(filename.read_text(encoding="utf-8"))
         pages[filename.relative_to(root).as_posix()] = parsed
-    errors = audit_manifest(root)
+    errors = audit_manifest(root) + audit_hidden_ui(root)
     for name, page in pages.items():
         route = ("/" + name).removesuffix("index.html")
         if name != "404.html" and (
