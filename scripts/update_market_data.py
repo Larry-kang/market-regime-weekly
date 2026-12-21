@@ -4,10 +4,12 @@ import argparse
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import holidays
 import pandas as pd
 
 try:
     from .btc_close_fallback import (BTC_SYMBOL, download_coinbase_btc_daily, merge_btc_gap, missing_recent_closes)
+    from .btc_coinmetrics import (COINMETRICS_BTC_START, download_coinmetrics_btc_daily, splice_coinmetrics_btc)
     from .crypto_close import UTC_DAILY_SYMBOLS, utc_daily_date
     from .equity_close import completed_daily_history
     from .generate_site import (
@@ -22,8 +24,10 @@ try:
     )
     from .market_snapshot import write_market_snapshot, write_universe_manifest
     from .market_universe import COLLECTION_GROUPS, DATA_ASSETS, collection_group
+    from .performance_calendar import TW_SPECIAL_CLOSURES
 except ImportError:  # pragma: no cover - direct script execution
     from btc_close_fallback import (BTC_SYMBOL, download_coinbase_btc_daily, merge_btc_gap, missing_recent_closes)
+    from btc_coinmetrics import (COINMETRICS_BTC_START, download_coinmetrics_btc_daily, splice_coinmetrics_btc)
     from crypto_close import UTC_DAILY_SYMBOLS, utc_daily_date
     from equity_close import completed_daily_history
     from generate_site import (
@@ -38,13 +42,66 @@ except ImportError:  # pragma: no cover - direct script execution
     )
     from market_snapshot import write_market_snapshot, write_universe_manifest
     from market_universe import COLLECTION_GROUPS, DATA_ASSETS, collection_group
+    from performance_calendar import TW_SPECIAL_CLOSURES
+
+
+def is_tw_etf(symbol: str) -> bool:
+    return symbol.endswith((".TW", ".TWO")) and symbol.split(".", 1)[0].startswith("00")
+
+
+def clean_tw_etf_zero_volume(
+    symbol: str,
+    df: pd.DataFrame,
+) -> pd.DataFrame:
+    """Remove synthetic zero-volume padding rows from TW ETF histories.
+
+    1. Drops all leading zero-volume rows strictly before the first positive-volume
+       bar (e.g. Yahoo 2008 padding on 0056/0051/0052 and pre-IPO NAV rows on 006208).
+    2. Drops interior flat-OHLC zero-volume rows on non-trading days (weekends,
+       official Taiwan holidays, and verified TW_SPECIAL_CLOSURES), while preserving
+       valid TWSE trading sessions (including split suspensions and Yahoo volume=0
+       glitches on open sessions).
+    """
+    if not is_tw_etf(symbol) or df.empty or "Volume" not in df.columns:
+        return df
+
+    cleaned = df.sort_index()
+    vol = pd.to_numeric(cleaned["Volume"], errors="coerce").fillna(0.0)
+    pos_mask = vol > 0
+    if pos_mask.any():
+        first_pos = cleaned.index[pos_mask][0]
+        cleaned = cleaned.loc[cleaned.index >= first_pos]
+
+    if not cleaned.empty:
+        years = sorted({int(d.year) for d in cleaned.index})
+        tw_holidays = holidays.country_holidays("TW", years=years)
+        vol = pd.to_numeric(cleaned["Volume"], errors="coerce").fillna(0.0)
+        flat_ohlc = (
+            cleaned["Open"].eq(cleaned["High"])
+            & cleaned["High"].eq(cleaned["Low"])
+            & cleaned["Low"].eq(cleaned["Close"])
+        ) if {"Open", "High", "Low", "Close"}.issubset(cleaned.columns) else pd.Series(True, index=cleaned.index)
+        non_trading = pd.Series(
+            [
+                d.weekday() >= 5
+                or d.date() in tw_holidays
+                or d.date().isoformat() in TW_SPECIAL_CLOSURES
+                for d in cleaned.index
+            ],
+            index=cleaned.index,
+        )
+        drop_mask = (vol <= 0) & flat_ohlc & non_trading
+        if drop_mask.any():
+            cleaned = cleaned.loc[~drop_mask]
+
+    return cleaned
 
 
 def refresh_market_history(
     symbol: str,
     cache_dir: Path = HISTORY_DIR,
     full_rebuild: bool = False,
-    period: str = "10y",
+    period: str = "max",
     retries: int = 3,
     cache_lookback_days: int = CACHE_LOOKBACK_DAYS,
 ) -> pd.DataFrame:
@@ -84,9 +141,18 @@ def refresh_market_history(
     # The cache contains verified closes only. A provider gap must not replace
     # the last confirmed close or block publishing other markets.
     combined = completed_daily_history(symbol, _normalize_history(pd.concat([cached, fresh])), as_of)
+    if is_tw_etf(symbol) and not combined.empty:
+        combined = clean_tw_etf_zero_volume(symbol, combined)
     if combined.empty:
         raise RuntimeError(f"{symbol}: no completed daily bars")
     if symbol == BTC_SYMBOL:
+        if full_rebuild and combined.index[0].date() > COINMETRICS_BTC_START:
+            try:
+                cm = download_coinmetrics_btc_daily()
+                combined = splice_coinmetrics_btc(combined, cm)
+                print(f"[splice] {symbol}: prepended {len(cm)} Coin Metrics rows (2010-07-18..2014-09-16)")
+            except (OSError, ValueError, TypeError) as exc:
+                print(f"[warning] {symbol}: Coin Metrics splice skipped: {exc}")
         expected = utc_daily_date(as_of) - timedelta(days=1)
         missing = missing_recent_closes(combined, expected)
         if not missing.empty:

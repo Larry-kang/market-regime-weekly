@@ -281,7 +281,7 @@ def _download_market_history(
 
 def fetch_market_history(
     symbol: str,
-    period: str = "10y",
+    period: str = "max",
     retries: int = 3,
     cache_dir: Path = HISTORY_DIR,
     cache_lookback_days: int = CACHE_LOOKBACK_DAYS,
@@ -308,7 +308,7 @@ def fetch_market_history(
     return combined
 
 
-def fetch_close_series(symbol: str, period: str = "10y", retries: int = 3) -> pd.Series:
+def fetch_close_series(symbol: str, period: str = "max", retries: int = 3) -> pd.Series:
     """Backward-compatible close-only accessor used by external callers."""
     return fetch_market_history(symbol, period=period, retries=retries)["Close"].astype(float)
 
@@ -704,6 +704,8 @@ date: {report_date}
 - **風險重點**：{spec['risk']}
 - **標的特性**：{spec['summary']}
 """
+    if spec.get("key") == "btc":
+        body += "\n## 資料來源\n- 2010/07/18–2014/09/16 的 BTC 價格採用 Coin Metrics 美元參考價（CC BY-NC 4.0，僅供非商業研究展示，不代表當時實際成交價）；2014/09/17 起接軌 Yahoo Finance 日線。\n"
     return body
 
 
