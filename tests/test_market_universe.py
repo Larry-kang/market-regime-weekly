@@ -187,5 +187,27 @@ class Phase2UniverseRegistryTests(unittest.TestCase):
             self.assertIn("dca", item.get("roles", []))
 
 
+
+class GlobalEtfsRegistryTests(unittest.TestCase):
+    def test_global_etfs_registry_adds_14_popular_etfs(self):
+        from scripts.market_universe import UNIVERSE_DIR, collection_group, global_etfs_registry
+
+        self.assertTrue((UNIVERSE_DIR / "global_etfs.json").is_file())
+        added = global_etfs_registry()
+        expected = {
+            "VT", "VEA", "VWO", "VUG", "VTV", "VIG",
+            "AGG", "TLT", "SGOV", "FBTC", "ETHA", "SOXX", "XLK", "XLF",
+        }
+        symbols = {item["symbol"] for item in added}
+        self.assertEqual(symbols, expected)
+        hub = {a["symbol"]: a for a in DATA_ASSETS}
+        for sym in expected:
+            self.assertIn(sym, hub)
+            self.assertEqual(collection_group(hub[sym]), "us")
+            self.assertIn("dca", hub[sym].get("roles", []))
+            self.assertIn("size_watchlist", hub[sym].get("roles", []))
+            self.assertFalse(hub[sym]["required"])
+
+
 if __name__ == "__main__":
     unittest.main()

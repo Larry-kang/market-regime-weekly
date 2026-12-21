@@ -15,6 +15,7 @@ REGISTRY_FILES = (
     "tw_top100.json",
     "dca_expansion.json",
     "us_sp500_ndx.json",
+    "global_etfs.json",
 )
 
 
@@ -67,6 +68,10 @@ def tw_top100_registry() -> list[dict]:
 
 def us_sp500_ndx_registry() -> list[dict]:
     return _read_registry("us_sp500_ndx.json")
+
+
+def global_etfs_registry() -> list[dict]:
+    return _read_registry("global_etfs.json")
 
 
 # Shared end-of-day market-data universe.
