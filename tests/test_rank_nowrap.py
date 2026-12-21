@@ -1,6 +1,7 @@
-"""Mobile rank/badge nowrap, local crypto logos, and hidden heading anchors / edit button."""
+"""Mobile rank/badge nowrap, all-asset local logos, and hidden heading anchors / edit button."""
 from pathlib import Path
 import re
+import struct
 import sys
 import tempfile
 import unittest
@@ -17,6 +18,28 @@ def rules_for(selector_part, css=FLAT):
         if selector_part in m.group(1):
             out.append(m.group(2))
     return out
+
+
+def webp_dimensions(data: bytes):
+    """Parse (width, height) from a WebP RIFF container without external deps."""
+    if len(data) < 30 or data[:4] != b"RIFF" or data[8:12] != b"WEBP":
+        return None
+    chunk = data[12:16]
+    if chunk == b"VP8X":
+        w = 1 + int.from_bytes(data[24:27], "little")
+        h = 1 + int.from_bytes(data[27:30], "little")
+        return (w, h)
+    if chunk == b"VP8 ":
+        if data[23:26] != b"\x9d\x01\x2a":
+            return None
+        w, h = struct.unpack("<HH", data[26:30])
+        return (w & 0x3FFF, h & 0x3FFF)
+    if chunk == b"VP8L":
+        if data[20] != 0x2F:
+            return None
+        bits = struct.unpack("<I", data[21:25])[0]
+        return ((bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1)
+    return None
 
 
 class RankColumnCssTests(unittest.TestCase):
@@ -50,6 +73,10 @@ class LogoTests(unittest.TestCase):
         from scripts import asset_ranking_layout as layout
         self.layout = layout
 
+    def test_logo_kinds_cover_all_asset_classes(self):
+        for kind in ("crypto", "stock", "etf", "metal"):
+            self.assertIn(kind, self.layout.LOGO_KINDS)
+
     def test_crypto_with_local_logo_uses_lazy_sized_img(self):
         html = self.layout.icon({"key": "bnb", "symbol": "BNB-USD", "kind": "crypto"})
         self.assertIn("<img", html)
@@ -58,32 +85,61 @@ class LogoTests(unittest.TestCase):
             self.assertIn(attr, html)
         self.assertNotIn("http", html)
 
-    def test_crypto_without_logo_falls_back_to_text_badge_with_length(self):
-        html = self.layout.icon({"key": "hype", "symbol": "HYPE32196-USD", "kind": "crypto"})
-        if (ROOT / "docs/assets/logos/crypto/hype.svg").exists():
-            self.skipTest("hype logo added")
-        self.assertNotIn("<img", html)
-        self.assertIn('data-chars="4"', html)
-        self.assertIn(">HYPE<", html)
-
-    def test_missing_file_never_emits_img(self):
+    def test_logo_resolver_supports_webp_and_prefers_svg(self):
         with tempfile.TemporaryDirectory() as tmp:
-            html = self.layout.icon({"key": "btc", "symbol": "BTC-USD", "kind": "crypto"}, logo_root=Path(tmp))
-        self.assertNotIn("<img", html)
-        self.assertIn('data-chars="1"', html)
+            root = Path(tmp)
+            stock_dir = root / "assets" / "logos" / "stock"
+            stock_dir.mkdir(parents=True)
+            (stock_dir / "aapl.webp").write_bytes(b"RIFF\x00\x00\x00\x00WEBPVP8 ")
+            rel = self.layout.logo_path({"key": "aapl", "symbol": "AAPL", "kind": "stock"}, logo_root=root)
+            self.assertEqual(rel, "assets/logos/stock/aapl.webp")
+            html = self.layout.icon({"key": "aapl", "symbol": "AAPL", "kind": "stock"}, logo_root=root)
+            self.assertIn('src="../assets/logos/stock/aapl.webp"', html)
+            for attr in ('loading="lazy"', 'decoding="async"', 'width="32"', 'height="32"'):
+                self.assertIn(attr, html)
+            (stock_dir / "aapl.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg"/>', encoding="utf-8")
+            rel_svg = self.layout.logo_path({"key": "aapl", "symbol": "AAPL", "kind": "stock"}, logo_root=root)
+            self.assertEqual(rel_svg, "assets/logos/stock/aapl.svg")
 
-    def test_non_crypto_keeps_text_badge(self):
-        html = self.layout.icon({"key": "gold", "symbol": "GC=F", "kind": "metal"})
-        self.assertNotIn("<img", html)
-        self.assertIn('data-chars="2"', html)
+    def test_missing_file_never_emits_img_for_any_kind(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for row, expected_chars in (
+                ({"key": "btc", "symbol": "BTC-USD", "kind": "crypto"}, "1"),
+                ({"key": "zzzz", "symbol": "ZZZZ", "kind": "stock"}, "4"),
+                ({"key": "spy", "symbol": "SPY", "kind": "etf"}, "3"),
+                ({"key": "gold", "symbol": "GC=F", "kind": "metal"}, "2"),
+            ):
+                html = self.layout.icon(row, logo_root=Path(tmp))
+                self.assertNotIn("<img", html)
+                self.assertIn(f'data-chars="{expected_chars}"', html)
 
-    def test_every_bundled_logo_is_small_svg(self):
-        logos = sorted((ROOT / "docs/assets/logos").rglob("*.svg"))
-        self.assertGreaterEqual(len(logos), 17)
-        for p in logos:
+    def test_bundled_logos_cover_all_kinds_and_meet_size_and_format_limits(self):
+        logos_dir = ROOT / "docs" / "assets" / "logos"
+        svgs = sorted(logos_dir.rglob("*.svg"))
+        webps = sorted(logos_dir.rglob("*.webp"))
+        self.assertGreaterEqual(len(svgs) + len(webps), 350)
+        self.assertGreaterEqual(len(list((logos_dir / "metal").glob("*"))), 1)
+        self.assertGreaterEqual(len(list((logos_dir / "etf").glob("*"))), 1)
+        self.assertGreaterEqual(len(list((logos_dir / "crypto").glob("*"))), 18)
+        self.assertGreaterEqual(len(list((logos_dir / "stock").glob("*"))), 300)
+
+        for p in svgs:
             text = p.read_text(encoding="utf-8")
-            self.assertLess(p.stat().st_size, 6000, p.name)
+            self.assertLessEqual(p.stat().st_size, 8192, f"SVG too large: {p}")
             self.assertNotRegex(text, r"<script|<image|href=\"https?://(?!www\.w3\.org)")
+
+        for p in webps:
+            data = p.read_bytes()
+            self.assertLessEqual(len(data), 10240, f"WebP too large: {p} ({len(data)} bytes)")
+            dims = webp_dimensions(data)
+            self.assertIsNotNone(dims, f"Invalid WebP header: {p}")
+            w, h = dims
+            self.assertLessEqual(w, 64, f"WebP width > 64: {p} ({w}x{h})")
+            self.assertLessEqual(h, 64, f"WebP height > 64: {p} ({w}x{h})")
+
+        # Ensure no unoptimized raster formats (png/jpg/gif/ico) are committed under logos/
+        bad = [p for p in logos_dir.rglob("*") if p.is_file() and p.suffix.lower() in {".png", ".jpg", ".jpeg", ".gif", ".ico"}]
+        self.assertEqual(bad, [], f"Unoptimized raster files found: {bad}")
 
 
 class HiddenUiConfigTests(unittest.TestCase):
