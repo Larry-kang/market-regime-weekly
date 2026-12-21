@@ -77,11 +77,11 @@ def coingecko_url():
     return f"{COINGECKO_API}?vs_currency=usd&ids={ids}&order=market_cap_desc&per_page=50&page=1&sparkline=false"
 
 
-def fetch_bytes(url, max_bytes=5_000_000, retries=3):
+def fetch_bytes(url, max_bytes=15_000_000, retries=4):
     for attempt in range(retries):
         try:
             request = Request(url, headers={"User-Agent": "MarketRegimeWeekly contact@larrykang.com"})
-            with urlopen(request, timeout=15) as response:
+            with urlopen(request, timeout=25) as response:
                 buf = response.read(max_bytes + 1)
             return buf if len(buf) <= max_bytes else b""
         except (URLError, OSError, ValueError):
