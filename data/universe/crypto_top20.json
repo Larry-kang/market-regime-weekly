@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "group": "crypto_top20",
+  "assets": [
+    {
+      "key": "btc",
+      "label": "BTC",
+      "name": "Bitcoin",
+      "symbol": "BTC-USD",
+      "coingecko_id": "bitcoin",
+      "category": "crypto",
+      "required": true,
+      "roles": [
+        "core",
+        "finance",
+        "sar",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "eth",
+      "label": "ETH",
+      "name": "Ethereum",
+      "symbol": "ETH-USD",
+      "coingecko_id": "ethereum",
+      "category": "crypto",
+      "required": true,
+      "roles": [
+        "finance",
+        "sar",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "bnb",
+      "label": "BNB",
+      "name": "BNB",
+      "symbol": "BNB-USD",
+      "coingecko_id": "binancecoin",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "xrp",
+      "label": "XRP",
+      "name": "XRP",
+      "symbol": "XRP-USD",
+      "coingecko_id": "ripple",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "sol",
+      "label": "SOL",
+      "name": "Solana",
+      "symbol": "SOL-USD",
+      "coingecko_id": "solana",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "trx",
+      "label": "TRX",
+      "name": "TRON",
+      "symbol": "TRX-USD",
+      "coingecko_id": "tron",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "hype",
+      "label": "HYPE",
+      "name": "Hyperliquid",
+      "symbol": "HYPE32196-USD",
+      "coingecko_id": "hyperliquid",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "zec",
+      "label": "ZEC",
+      "name": "Zcash",
+      "symbol": "ZEC-USD",
+      "coingecko_id": "zcash",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "leo",
+      "label": "LEO",
+      "name": "LEO Token",
+      "symbol": "LEO-USD",
+      "coingecko_id": "leo-token",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "doge",
+      "label": "DOGE",
+      "name": "Dogecoin",
+      "symbol": "DOGE-USD",
+      "coingecko_id": "dogecoin",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "xmr",
+      "label": "XMR",
+      "name": "Monero",
+      "symbol": "XMR-USD",
+      "coingecko_id": "monero",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "link",
+      "label": "LINK",
+      "name": "Chainlink",
+      "symbol": "LINK-USD",
+      "coingecko_id": "chainlink",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "wbt",
+      "label": "WBT",
+      "name": "WhiteBIT Coin",
+      "symbol": "WBT-USD",
+      "coingecko_id": "whitebit",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "ada",
+      "label": "ADA",
+      "name": "Cardano",
+      "symbol": "ADA-USD",
+      "coingecko_id": "cardano",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "xlm",
+      "label": "XLM",
+      "name": "Stellar",
+      "symbol": "XLM-USD",
+      "coingecko_id": "stellar",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "bch",
+      "label": "BCH",
+      "name": "Bitcoin Cash",
+      "symbol": "BCH-USD",
+      "coingecko_id": "bitcoin-cash",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "ltc",
+      "label": "LTC",
+      "name": "Litecoin",
+      "symbol": "LTC-USD",
+      "coingecko_id": "litecoin",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "cc",
+      "label": "CC",
+      "name": "Canton",
+      "symbol": "CC37263-USD",
+      "coingecko_id": "canton-network",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "near",
+      "label": "NEAR",
+      "name": "NEAR Protocol",
+      "symbol": "NEAR-USD",
+      "coingecko_id": "near",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "crypto_top20"
+      ]
+    },
+    {
+      "key": "uni",
+      "label": "UNI",
+      "name": "Uniswap",
+      "symbol": "UNI7083-USD",
+      "coingecko_id": "uniswap",
+      "category": "crypto",
+      "required": false,
+      "roles": [
+        "dca",
+        "crypto_top20"
+      ]
+    }
+  ]
+}

@@ -6,12 +6,13 @@
 
 ## 資料來源與算法
 
-- **台股普通股**：證交所公布的收盤價 × 普通股發行股數，再用收盤日前最近可用的 USD/TWD 歷史匯率換算。股數與收盤可能不是同一天，股數基準日見下方來源明細。台積電股票和 ADR 不重複列入。
+- **貴金屬（黃金）**：採用世界黃金協會（World Gold Council）季度地上存量估計（224,200 公噸，換算每公噸 32,150.7466 金衡盎司）× 本站已採集之黃金期貨（`GC=F`）最新收盤價。白銀因尚無穩定更新的現行存量基準，暫列「規模待補」；鉑（`PL=F`）、鈀（`PA=F`）、銅（`HG=F`）僅提供日線價格，不列入規模排行。
+- **台股普通股（上市＋上櫃前 100 大）**：證交所（TWSE）與櫃買中心（TPEx）公布的收盤價 × 普通股發行股數，再用收盤日前最近可用的 USD/TWD 歷史匯率換算。股數與收盤可能不是同一天，股數基準日見下方來源明細。台積電股票和 ADR 不重複列入。
 - **美股**：已收盤的價格 × 經核實的流通在外普通股數，不用含息還原價。股數以 SEC 申報為準，與價格日期分開；股數超過 120 天、拆股後股數基礎尚未更新或行情過舊時，暫停排名。
 - **ETF**：從發行商讀 IVV 基金淨資產、SPY 資產管理規模（AUM）；兩者依來源日期公開。
-- **加密資產**：Coin Metrics 公布的美元流通市值（CapMrktCurUSD）。保留來源的 UTC 日期，不使用未完成日線。
-- 股票休市日沿用最近交易日。不同市場資料不保證同時間；缺值或過舊就不排名，沒有補零。金銀需可驗證的現貨與存量估計，不能用期貨價格代替。缺規模就留在「規模待補」。
+- **加密資產（前 20 大，排除穩定幣與代幣化／封裝資產）**：採用 CoinGecko 公布的美元流通市值（市場即時口徑，附 UTC 更新日期）；若 CoinGecko 暫時無法連線，則以 Coin Metrics Community Data 作為 BTC／ETH 的備援來源。
+- 股票休市日沿用最近交易日。不同市場資料不保證同時間；缺值或過舊就不排名，沒有補零。缺規模就留在「規模待補」。
 
-資料來源：[證交所上市公司基本資料](https://data.gov.tw/dataset/18419)、[證交所個股日成交資訊](https://data.gov.tw/dataset/11549)、本站已採集的 USD/TWD，以及 [Coin Metrics Community Data](https://docs.coinmetrics.io/packages/coin-metrics-community-data)（[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)，用於非商業研究展示）。
+資料來源：[World Gold Council](https://www.gold.org/goldhub/data/how-much-gold)、[證交所上市公司基本資料](https://data.gov.tw/dataset/18419)、[證交所個股日成交資訊](https://data.gov.tw/dataset/11549)、[櫃買中心上櫃公司基本資料與收盤行情](https://www.tpex.org.tw/openapi/)、本站已採集的 USD/TWD，以及 [CoinGecko](https://www.coingecko.com/)（備援：[Coin Metrics Community Data](https://docs.coinmetrics.io/packages/coin-metrics-community-data)，[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)）。
 
 {{ asset-ranking-sources }}

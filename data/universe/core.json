@@ -1,0 +1,805 @@
+{
+  "schema_version": 1,
+  "group": "core",
+  "assets": [
+    {
+      "key": "taiex",
+      "label": "TAIEX",
+      "symbol": "^TWII",
+      "category": "benchmark",
+      "required": true,
+      "roles": [
+        "public_report",
+        "stock"
+      ]
+    },
+    {
+      "key": "sp500",
+      "label": "S&P 500",
+      "symbol": "^GSPC",
+      "category": "benchmark",
+      "required": true,
+      "roles": [
+        "public_report",
+        "macro"
+      ]
+    },
+    {
+      "key": "nasdaq100",
+      "label": "Nasdaq 100",
+      "symbol": "^NDX",
+      "category": "benchmark",
+      "required": false,
+      "roles": [
+        "stock",
+        "sar"
+      ]
+    },
+    {
+      "key": "qqq",
+      "label": "QQQ",
+      "symbol": "QQQ",
+      "category": "benchmark_etf",
+      "required": true,
+      "roles": [
+        "public_report",
+        "finance",
+        "sar"
+      ]
+    },
+    {
+      "key": "us10y",
+      "label": "US 10Y",
+      "symbol": "^TNX",
+      "category": "macro",
+      "required": true,
+      "roles": [
+        "public_report",
+        "macro"
+      ]
+    },
+    {
+      "key": "dxy",
+      "label": "DXY",
+      "symbol": "DX-Y.NYB",
+      "category": "macro",
+      "required": true,
+      "roles": [
+        "public_report",
+        "macro"
+      ]
+    },
+    {
+      "key": "vix",
+      "label": "VIX",
+      "symbol": "^VIX",
+      "category": "macro",
+      "required": true,
+      "roles": [
+        "public_report",
+        "macro",
+        "risk"
+      ]
+    },
+    {
+      "key": "usd_twd",
+      "label": "USD/TWD",
+      "symbol": "TWD=X",
+      "category": "fx",
+      "required": true,
+      "roles": [
+        "finance",
+        "sar"
+      ]
+    },
+    {
+      "key": "ibit",
+      "label": "IBIT",
+      "symbol": "IBIT",
+      "category": "btc_equity",
+      "required": true,
+      "roles": [
+        "finance",
+        "sar",
+        "position"
+      ]
+    },
+    {
+      "key": "mstr",
+      "label": "MSTR",
+      "symbol": "MSTR",
+      "category": "btc_equity",
+      "required": true,
+      "roles": [
+        "sar",
+        "rotation"
+      ]
+    },
+    {
+      "key": "bitu",
+      "label": "BITU",
+      "symbol": "BITU",
+      "category": "btc_leverage",
+      "required": false,
+      "roles": [
+        "sar",
+        "tactical"
+      ]
+    },
+    {
+      "key": "bitx",
+      "label": "BITX",
+      "symbol": "BITX",
+      "category": "btc_leverage",
+      "required": false,
+      "roles": [
+        "sar",
+        "tactical"
+      ]
+    },
+    {
+      "key": "btci",
+      "label": "BTCI",
+      "symbol": "BTCI",
+      "category": "btc_income",
+      "required": false,
+      "roles": [
+        "sar",
+        "income"
+      ]
+    },
+    {
+      "key": "strc",
+      "label": "STRC",
+      "symbol": "STRC",
+      "category": "strategy_security",
+      "required": false,
+      "roles": [
+        "sar",
+        "income"
+      ]
+    },
+    {
+      "key": "strd",
+      "label": "STRD",
+      "symbol": "STRD",
+      "category": "strategy_security",
+      "required": false,
+      "roles": [
+        "sar",
+        "income"
+      ]
+    },
+    {
+      "key": "strf",
+      "label": "STRF",
+      "symbol": "STRF",
+      "category": "strategy_security",
+      "required": false,
+      "roles": [
+        "sar",
+        "income"
+      ]
+    },
+    {
+      "key": "strk",
+      "label": "STRK",
+      "symbol": "STRK",
+      "category": "strategy_security",
+      "required": false,
+      "roles": [
+        "sar",
+        "income"
+      ]
+    },
+    {
+      "key": "tw0050",
+      "label": "0050",
+      "symbol": "0050.TW",
+      "category": "tw_etf",
+      "required": true,
+      "roles": [
+        "finance",
+        "sar",
+        "benchmark"
+      ]
+    },
+    {
+      "key": "tw0056",
+      "label": "0056",
+      "symbol": "0056.TW",
+      "category": "tw_etf",
+      "required": false,
+      "roles": [
+        "finance",
+        "income"
+      ]
+    },
+    {
+      "key": "tw00713",
+      "label": "00713",
+      "symbol": "00713.TW",
+      "category": "tw_etf",
+      "required": true,
+      "roles": [
+        "finance",
+        "sar",
+        "position"
+      ]
+    },
+    {
+      "key": "tw00878",
+      "label": "00878",
+      "symbol": "00878.TW",
+      "category": "tw_etf",
+      "required": false,
+      "roles": [
+        "finance",
+        "income"
+      ]
+    },
+    {
+      "key": "tw00662",
+      "label": "00662",
+      "symbol": "00662.TW",
+      "category": "tw_etf",
+      "required": true,
+      "roles": [
+        "finance",
+        "sar",
+        "position"
+      ]
+    },
+    {
+      "key": "tw00670l",
+      "label": "00670L",
+      "symbol": "00670L.TW",
+      "category": "tw_leveraged_etf",
+      "required": true,
+      "roles": [
+        "finance",
+        "sar",
+        "position"
+      ]
+    },
+    {
+      "key": "tw00685l",
+      "label": "00685L",
+      "symbol": "00685L.TW",
+      "category": "tw_leveraged_etf",
+      "required": true,
+      "roles": [
+        "finance",
+        "sar",
+        "position"
+      ]
+    },
+    {
+      "key": "boxx",
+      "label": "BOXX",
+      "symbol": "BOXX",
+      "category": "cash_etf",
+      "required": false,
+      "roles": [
+        "finance",
+        "liquidity"
+      ]
+    },
+    {
+      "key": "qqqi",
+      "label": "QQQI",
+      "symbol": "QQQI",
+      "category": "income_etf",
+      "required": false,
+      "roles": [
+        "sar",
+        "income"
+      ]
+    },
+    {
+      "key": "spyi",
+      "label": "SPYI",
+      "symbol": "SPYI",
+      "category": "income_etf",
+      "required": false,
+      "roles": [
+        "sar",
+        "income"
+      ]
+    },
+    {
+      "key": "spcx",
+      "label": "SpaceX",
+      "symbol": "SPCX",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "sar"
+      ]
+    },
+    {
+      "key": "aapl",
+      "label": "Apple",
+      "symbol": "AAPL",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca"
+      ]
+    },
+    {
+      "key": "msft",
+      "label": "Microsoft",
+      "symbol": "MSFT",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca"
+      ]
+    },
+    {
+      "key": "googl",
+      "label": "Alphabet A",
+      "symbol": "GOOGL",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca"
+      ]
+    },
+    {
+      "key": "amzn",
+      "label": "Amazon",
+      "symbol": "AMZN",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca"
+      ]
+    },
+    {
+      "key": "meta",
+      "label": "Meta",
+      "symbol": "META",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "dca"
+      ]
+    },
+    {
+      "key": "nvda",
+      "label": "NVDA",
+      "symbol": "NVDA",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "sar",
+        "technology"
+      ]
+    },
+    {
+      "key": "tsm",
+      "label": "TSMC ADR",
+      "symbol": "TSM",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "sar",
+        "technology"
+      ]
+    },
+    {
+      "key": "tsla",
+      "label": "TSLA",
+      "symbol": "TSLA",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "sar",
+        "technology"
+      ]
+    },
+    {
+      "key": "smh",
+      "label": "SMH",
+      "symbol": "SMH",
+      "category": "sector_etf",
+      "required": false,
+      "roles": [
+        "sar",
+        "semiconductor"
+      ]
+    },
+    {
+      "key": "goog",
+      "label": "Alphabet C",
+      "symbol": "GOOG",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "aramco",
+      "label": "Saudi Aramco",
+      "symbol": "2222.SR",
+      "category": "intl_equity",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "vti",
+      "label": "Vanguard Total Stock Market ETF",
+      "symbol": "VTI",
+      "category": "broad_etf",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "avgo",
+      "label": "Broadcom",
+      "symbol": "AVGO",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "voo",
+      "label": "Vanguard S&P 500 ETF",
+      "symbol": "VOO",
+      "category": "broad_etf",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "lly",
+      "label": "Eli Lilly",
+      "symbol": "LLY",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "brkb",
+      "label": "Berkshire Hathaway B",
+      "symbol": "BRK-B",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "wmt",
+      "label": "Walmart",
+      "symbol": "WMT",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "samsung",
+      "label": "Samsung Electronics",
+      "symbol": "005930.KS",
+      "category": "intl_equity",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "jpm",
+      "label": "JPMorgan Chase",
+      "symbol": "JPM",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "mu",
+      "label": "Micron Technology",
+      "symbol": "MU",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "visa",
+      "label": "Visa",
+      "symbol": "V",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "amd",
+      "label": "AMD",
+      "symbol": "AMD",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "skhynix",
+      "label": "SK hynix",
+      "symbol": "000660.KS",
+      "category": "intl_equity",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "xom",
+      "label": "Exxon Mobil",
+      "symbol": "XOM",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "jnj",
+      "label": "Johnson & Johnson",
+      "symbol": "JNJ",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "spy",
+      "label": "SPDR S&P 500 ETF Trust",
+      "symbol": "SPY",
+      "category": "broad_etf",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "ma",
+      "label": "Mastercard",
+      "symbol": "MA",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "ivv",
+      "label": "iShares Core S&P 500 ETF",
+      "symbol": "IVV",
+      "category": "broad_etf",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "abbv",
+      "label": "AbbVie",
+      "symbol": "ABBV",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "asml",
+      "label": "ASML（阿姆斯特丹）",
+      "symbol": "ASML.AS",
+      "category": "intl_equity",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "ccb",
+      "label": "中國建設銀行 A 股",
+      "symbol": "601939.SS",
+      "category": "intl_equity",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "cost",
+      "label": "Costco",
+      "symbol": "COST",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "vxus",
+      "label": "Vanguard Total International Stock ETF",
+      "symbol": "VXUS",
+      "category": "broad_etf",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "csco",
+      "label": "Cisco",
+      "symbol": "CSCO",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "pltr",
+      "label": "Palantir",
+      "symbol": "PLTR",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "cxmt",
+      "label": "長鑫科技",
+      "symbol": "688825.SS",
+      "category": "intl_equity",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "cvx",
+      "label": "Chevron",
+      "symbol": "CVX",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "ko",
+      "label": "Coca-Cola",
+      "symbol": "KO",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "abc",
+      "label": "中國農業銀行 A 股",
+      "symbol": "601288.SS",
+      "category": "intl_equity",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "pg",
+      "label": "Procter & Gamble",
+      "symbol": "PG",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "roche",
+      "label": "Roche",
+      "symbol": "RO.SW",
+      "category": "intl_equity",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "tencent",
+      "label": "騰訊",
+      "symbol": "0700.HK",
+      "category": "intl_equity",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "panw",
+      "label": "Palo Alto Networks",
+      "symbol": "PANW",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "orsted",
+      "label": "Ørsted",
+      "symbol": "ORSTED.CO",
+      "category": "intl_equity",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "mrk",
+      "label": "Merck",
+      "symbol": "MRK",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "hd",
+      "label": "Home Depot",
+      "symbol": "HD",
+      "category": "equity",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "bnd",
+      "label": "Vanguard Total Bond Market ETF",
+      "symbol": "BND",
+      "category": "broad_etf",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "icbc",
+      "label": "中國工商銀行 H 股",
+      "symbol": "1398.HK",
+      "category": "intl_equity",
+      "required": false,
+      "roles": [
+        "size_watchlist"
+      ]
+    }
+  ]
+}

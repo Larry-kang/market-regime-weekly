@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "group": "metals",
+  "assets": [
+    {
+      "key": "gold",
+      "label": "Gold",
+      "symbol": "GC=F",
+      "category": "macro",
+      "required": true,
+      "roles": [
+        "public_report",
+        "macro",
+        "metals",
+        "metal_future",
+        "dca"
+      ],
+      "metal_type": "future",
+      "dca_label": "黃金期貨（參考）"
+    },
+    {
+      "key": "silver",
+      "label": "Silver",
+      "symbol": "SI=F",
+      "category": "macro",
+      "required": false,
+      "roles": [
+        "macro",
+        "metals",
+        "metal_future",
+        "dca"
+      ],
+      "metal_type": "future",
+      "dca_label": "白銀期貨（參考）"
+    },
+    {
+      "key": "platinum",
+      "label": "鉑金期貨",
+      "symbol": "PL=F",
+      "category": "metal_future",
+      "required": false,
+      "roles": [
+        "metals",
+        "metal_future",
+        "dca"
+      ],
+      "metal_type": "future",
+      "dca_label": "鉑金期貨（參考）"
+    },
+    {
+      "key": "palladium",
+      "label": "鈀金期貨",
+      "symbol": "PA=F",
+      "category": "metal_future",
+      "required": false,
+      "roles": [
+        "metals",
+        "metal_future",
+        "dca"
+      ],
+      "metal_type": "future",
+      "dca_label": "鈀金期貨（參考）"
+    },
+    {
+      "key": "copper",
+      "label": "銅期貨",
+      "symbol": "HG=F",
+      "category": "metal_future",
+      "required": false,
+      "roles": [
+        "metals",
+        "metal_future",
+        "dca"
+      ],
+      "metal_type": "future",
+      "dca_label": "銅期貨（參考）"
+    },
+    {
+      "key": "gld",
+      "label": "SPDR 黃金信託",
+      "symbol": "GLD",
+      "category": "commodity_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion",
+        "metals"
+      ],
+      "metal_type": "etf"
+    },
+    {
+      "key": "slv",
+      "label": "iShares 白銀信託",
+      "symbol": "SLV",
+      "category": "commodity_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "dca_expansion",
+        "metals"
+      ],
+      "metal_type": "etf"
+    },
+    {
+      "key": "pplt",
+      "label": "abrdn 實體鉑金 ETF",
+      "symbol": "PPLT",
+      "category": "commodity_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "metals"
+      ],
+      "metal_type": "etf"
+    },
+    {
+      "key": "pall",
+      "label": "abrdn 實體鈀金 ETF",
+      "symbol": "PALL",
+      "category": "commodity_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "metals"
+      ],
+      "metal_type": "etf"
+    },
+    {
+      "key": "cper",
+      "label": "美國銅指數 ETF",
+      "symbol": "CPER",
+      "category": "commodity_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "metals"
+      ],
+      "metal_type": "etf"
+    }
+  ]
+}
