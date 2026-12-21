@@ -86,4 +86,3 @@ class AssetRankingTests(unittest.TestCase):
         self.assertIn("5274", by_key)
         self.assertEqual(by_key["5274"]["symbol"], "5274.TWO")
         self.assertAlmostEqual(by_key["5274"]["size_usd"], 4500.0 * 37_800_000 / 30.0, places=2)
-
