@@ -20,7 +20,7 @@ class PerformanceCatalogTests(unittest.TestCase):
 
         result = classify(manifest)
 
-        self.assertEqual(len(result), 578)
+        self.assertEqual(len(result), 590)
         self.assertEqual(len({row["symbol"] for row in result}), len(result))
         for row in result:
             self.assertEqual(
@@ -79,7 +79,7 @@ class PerformanceCatalogTests(unittest.TestCase):
         self.assertEqual(result["TQQQ"]["subtype"], "daily_3x")
 
     def test_excluded_mixed_commodity_and_crypto_products(self):
-        result = classify(rows("NTSD", "IBIT", "GLD", "SLV", "BTCI", "BITU", "BITX", "GOOG"))
+        result = classify(rows("NTSD", "IBIT", "FBTC", "ETHA", "GLD", "SLV", "BTCI", "BITU", "BITX", "GOOG"))
 
         self.assertEqual(result, [])
 
@@ -238,6 +238,24 @@ class PerformanceCatalogTests(unittest.TestCase):
 
     def test_empty_input(self):
         self.assertEqual(classify([]), [])
+
+
+    def test_global_etf_expansion_non_crypto_etfs_classified(self):
+        result = by_symbol(
+            classify(
+                rows("VT", "VEA", "VWO", "VUG", "VTV", "VIG", "AGG", "TLT", "SGOV", "SOXX", "XLK", "XLF")
+            )
+        )
+        self.assertEqual(len(result), 12)
+        for sym, subtype in {
+            "VT": "broad", "VUG": "broad", "VTV": "broad", "VIG": "broad",
+            "VEA": "foreign", "VWO": "foreign",
+            "AGG": "bonds", "TLT": "bonds", "SGOV": "bonds",
+            "SOXX": "sector", "XLK": "sector", "XLF": "sector",
+        }.items():
+            self.assertEqual(result[sym]["market"], "us")
+            self.assertEqual(result[sym]["group"], "etf")
+            self.assertEqual(result[sym]["subtype"], subtype)
 
 
 if __name__ == "__main__":

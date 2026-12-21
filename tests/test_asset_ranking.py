@@ -107,3 +107,40 @@ class AssetRankingTests(unittest.TestCase):
         self.assertIn("NWSA", syms)
         for excluded in ("GOOG", "FOX", "NWS", "TSM"):
             self.assertNotIn(excluded, syms)
+
+    def test_all_69_etfs_accounted_for_and_strategy_securities_never_etf(self):
+        from scripts.asset_ranking_layout import on_files, ranking
+        from scripts.etf_aum import ALL_ETF_SET, NON_ETF_EXCLUDED
+        import scripts.asset_ranking_layout as arl
+        import os
+        from unittest.mock import patch
+
+        class DummyConfig(dict):
+            pass
+
+        files = []
+        with patch.dict(os.environ, {"ASSET_RANKING_FETCH": "0"}):
+            with patch.object(arl.File, "generated", side_effect=lambda cfg, uri, content: (uri, content)):
+                on_files(files, DummyConfig())
+
+        snap = arl.snapshot
+        etf_rows = [r for r in snap["rows"] if r["kind"] == "etf"]
+        etf_pending = [r for r in snap["pending"] if r["kind"] == "etf"]
+        all_etf_syms = {r["symbol"] for r in etf_rows} | {r["symbol"] for r in etf_pending}
+
+        self.assertEqual(len(etf_rows) + len(etf_pending), 69)
+        self.assertEqual(all_etf_syms, ALL_ETF_SET)
+        # Offline build with committed data/etf-aum.json should rank all 69 ETFs
+        self.assertGreaterEqual(len(etf_rows), 65)
+
+        # Strict exclusion: MSTR, STRC, STRD, STRF, STRK must NEVER be classified as etf
+        for non_etf in NON_ETF_EXCLUDED:
+            self.assertNotIn(non_etf, all_etf_syms)
+
+        html = ranking(snap)
+        import re
+        etf_li_blocks = re.findall(r'<li data-rank-(?:pending-)?kind="etf">.*?</li>', html)
+        self.assertEqual(len(etf_li_blocks), 69)
+        for non_etf in NON_ETF_EXCLUDED:
+            for block in etf_li_blocks:
+                self.assertNotIn(f">{non_etf} ·", block)

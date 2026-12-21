@@ -1,0 +1,159 @@
+{
+  "description": "Popular global and US ETFs added for full 69-ETF ranking, DCA, and performance coverage.",
+  "assets": [
+    {
+      "key": "vt",
+      "label": "Vanguard 全世界股票 ETF",
+      "symbol": "VT",
+      "category": "broad_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "vea",
+      "label": "Vanguard 成熟市場 ETF",
+      "symbol": "VEA",
+      "category": "broad_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "vwo",
+      "label": "Vanguard 新興市場 ETF",
+      "symbol": "VWO",
+      "category": "broad_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "vug",
+      "label": "Vanguard 成長股 ETF",
+      "symbol": "VUG",
+      "category": "broad_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "vtv",
+      "label": "Vanguard 價值股 ETF",
+      "symbol": "VTV",
+      "category": "broad_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "vig",
+      "label": "Vanguard 股利成長 ETF",
+      "symbol": "VIG",
+      "category": "broad_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "agg",
+      "label": "iShares 美國綜合債券 ETF",
+      "symbol": "AGG",
+      "category": "broad_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "tlt",
+      "label": "iShares 20年期以上美國公債 ETF",
+      "symbol": "TLT",
+      "category": "broad_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "sgov",
+      "label": "iShares 0-3月美國國庫券 ETF",
+      "symbol": "SGOV",
+      "category": "broad_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "fbtc",
+      "label": "Fidelity 比特幣現貨 ETF",
+      "symbol": "FBTC",
+      "category": "us_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "etha",
+      "label": "iShares 以太幣現貨 ETF",
+      "symbol": "ETHA",
+      "category": "us_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "soxx",
+      "label": "iShares 半導體 ETF",
+      "symbol": "SOXX",
+      "category": "sector_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "xlk",
+      "label": "SPDR 科技類股 ETF",
+      "symbol": "XLK",
+      "category": "sector_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "size_watchlist"
+      ]
+    },
+    {
+      "key": "xlf",
+      "label": "SPDR 金融類股 ETF",
+      "symbol": "XLF",
+      "category": "sector_etf",
+      "required": false,
+      "roles": [
+        "dca",
+        "size_watchlist"
+      ]
+    }
+  ]
+}

@@ -23,6 +23,7 @@ HISTORY = HERE.parent / "data" / "market_history"
 model = run_path(str(HERE / "observatory.py"))
 dates = run_path(str(HERE / "close_date_layout.py"))
 company = run_path(str(HERE / "company_shares.py"))
+etf_aum = run_path(str(HERE / "etf_aum.py"))
 universe = run_path(str(HERE / "market_universe.py"))
 
 SHARES = "https://openapi.twse.com.tw/v1/opendata/t187ap03_L"
@@ -349,17 +350,19 @@ def pending_rows():
     sec_pending = snap.get("pending", {}) if isinstance(snap, dict) else {}
     out = []
     seen = set()
+    etf_symbols = etf_aum["ALL_ETF_SET"]
     for item in assets:
         key, symbol, kind = item["key"], item["symbol"], item["category"]
         in_sec_pending = symbol in sec_pending
-        if key not in BASE_WATCH and "size_watchlist" not in item.get("roles", []) and not in_sec_pending:
+        is_etf = symbol in etf_symbols
+        if key not in BASE_WATCH and "size_watchlist" not in item.get("roles", []) and not in_sec_pending and not is_etf:
             continue
         if key in seen:
             continue
         seen.add(key)
         filename = symbol.replace("^", "_").replace("=", "_") + ".csv.gz"
         entry = {"key": key, "symbol": symbol, "label": item["label"],
-                 "kind": "metal" if key in {"gold", "silver"} else "etf" if kind == "broad_etf" else "stock",
+                 "kind": "metal" if key in {"gold", "silver"} else "etf" if is_etf else "stock",
                  "has_daily_history": (path / filename).is_file()}
         if in_sec_pending:
             entry["reason"] = PENDING_REASON_ZH.get(sec_pending[symbol], "SEC 股數待補")
@@ -395,22 +398,30 @@ def issuer_stocks(now):
 def on_files(files, config):
     global snapshot
     now = datetime.now(timezone.utc)
+    live = os.environ.get("ASSET_RANKING_FETCH") == "1"
     rows = issuer_stocks(now)
     gold = gold_stock_row(now)
     if gold:
         rows.append(gold)
-    if os.environ.get("ASSET_RANKING_FETCH") == "1":
+    if live:
         with ThreadPoolExecutor(max_workers=2) as pool:
-            fund_jobs = {key: pool.submit(fetch_bytes, item[2], 5_000_000) for key, item in FUNDS.items()}
+            etf_future = pool.submit(etf_aum["resolve_etf_rows"], now, live_fetch=True)
             rows += prepare(now)
-            for key, job in fund_jobs.items():
-                row = fund_row(key, job.result().decode("utf-8", errors="replace"), now)
-                if row:
-                    rows.append(row)
+            etf_rows, etf_pending = etf_future.result()
+            rows += etf_rows
+    else:
+        etf_rows, etf_pending = etf_aum["resolve_etf_rows"](now, live_fetch=False)
+        rows += etf_rows
     rows.sort(key=lambda row: (-row["size_usd"], row["key"]))
     present = {r["key"] for r in rows}
+    etf_pending_by_key = {r["key"]: r for r in etf_pending}
+    merged_pending = []
+    for r in pending_rows():
+        if r["key"] in present:
+            continue
+        merged_pending.append(etf_pending_by_key.get(r["key"], r))
     snapshot = {"schema_version": 1, "generated_at": now.isoformat(), "currency": "USD", "rows": rows,
-                "pending": [r for r in pending_rows() if r["key"] not in present],
+                "pending": merged_pending,
                 "omitted": [key for key in CORE_WATCH if key not in present]}
     files.append(File.generated(config, "data/asset-size.json",
                  content=json.dumps(snapshot, ensure_ascii=False, allow_nan=False) + "\n"))
@@ -500,7 +511,7 @@ def ranking_sources(data):
                 facts.append(f'{label} <time datetime="{day}">{day}</time>')
         if row.get("source"):
             url = escape(row["source"], quote=True)
-            link = (
+            link = row.get("source_label") or (
                 "世界黃金協會" if row["kind"] == "metal"
                 else "CoinGecko" if row["kind"] == "crypto"
                 else "發行商財報" if row["kind"] == "stock"

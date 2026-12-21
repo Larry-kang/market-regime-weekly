@@ -160,5 +160,25 @@ class HiddenUiConfigTests(unittest.TestCase):
         self.assertEqual(len(found), 2)
 
 
+    def test_etf_logos_bundled_optimized_and_valid(self):
+        from pathlib import Path
+        etf_dir = Path(__file__).resolve().parents[1] / "docs" / "assets" / "logos" / "etf"
+        files = sorted(p for p in etf_dir.iterdir() if p.is_file() and p.suffix in {".webp", ".svg"})
+        self.assertGreaterEqual(len(files), 45, f"Expected >=45 bundled ETF logos, found {len(files)}")
+        keys = {p.stem for p in files}
+        for required_key in ("spy", "voo", "ivv", "vti", "qqq", "vt", "ibit", "gld", "tw0050", "tw0056", "tw00878", "tw00679b"):
+            self.assertIn(required_key, keys, f"Missing ETF logo for {required_key}")
+        for p in files:
+            data = p.read_bytes()
+            if p.suffix == ".webp":
+                self.assertEqual(data[:4], b"RIFF", f"Invalid WebP header: {p.name}")
+                self.assertEqual(data[8:12], b"WEBP", f"Invalid WebP header: {p.name}")
+                self.assertLessEqual(len(data), 10_240, f"WebP >10KB: {p.name}")
+            else:
+                text = data.decode("utf-8")
+                self.assertIn("<svg", text)
+                self.assertLessEqual(len(data), 8_192, f"SVG >8KB: {p.name}")
+
+
 if __name__ == "__main__":
     unittest.main()
