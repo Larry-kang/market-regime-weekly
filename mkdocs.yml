@@ -104,6 +104,7 @@ hooks:
   - scripts/performance_ranking_layout.py
   - scripts/asset_ranking_layout.py
   - scripts/rwd_preview_layout.py
+  - scripts/cache_bust.py
 
 plugins:
   - search
