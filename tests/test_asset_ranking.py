@@ -86,3 +86,24 @@ class AssetRankingTests(unittest.TestCase):
         self.assertIn("5274", by_key)
         self.assertEqual(by_key["5274"]["symbol"], "5274.TWO")
         self.assertAlmostEqual(by_key["5274"]["size_usd"], 4500.0 * 37_800_000 / 30.0, places=2)
+
+    def test_dedup_excludes_secondary_share_classes_and_tsm_adr(self):
+        from scripts.asset_ranking_layout import company, issuer_stocks
+        from unittest.mock import patch
+        # Even if a snapshot contains GOOG, FOX, NWS, or TSM, issuer_stocks must not emit them
+        fixture = {
+            s: [dict(shares=1_000_000_000, as_of="2026-10-23", filed="2026-11-03", source="https://www.sec.gov/")]
+            for s in ("AAPL", "GOOGL", "GOOG", "FOXA", "FOX", "NWSA", "NWS", "TSM")
+        }
+        with patch.dict(company, {
+            "price_basis": lambda *_: [(date(2026, 12, 9), 100.0, 0)],
+            "load_json": lambda *_: {"schema_version": 1, "issuers": fixture},
+        }):
+            rows = issuer_stocks(datetime(2026, 12, 11, 8, tzinfo=timezone.utc))
+        syms = {r["symbol"] for r in rows}
+        self.assertIn("AAPL", syms)
+        self.assertIn("GOOGL", syms)
+        self.assertIn("FOXA", syms)
+        self.assertIn("NWSA", syms)
+        for excluded in ("GOOG", "FOX", "NWS", "TSM"):
+            self.assertNotIn(excluded, syms)

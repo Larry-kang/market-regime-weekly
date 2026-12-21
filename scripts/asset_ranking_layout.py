@@ -332,19 +332,38 @@ def prepare(now, fetch=get_data):
     return calculate(now, shares, trades, crypto, fx, tpex_shares=tpex_shares, tpex_trades=tpex_trades)
 
 
+PENDING_REASON_ZH = {
+    "sec_concept_unavailable": "SEC 20-F 外國發行人／無單一總股數申報",
+    "sec_multiclass_or_ambiguous": "SEC 多股別／無單一合計總股數",
+    "sec_multiclass_unequal_ratio": "SEC 多股別非 1:1 權益比例（待另驗證）",
+    "sec_stale_or_no_recent_10k_10q": "SEC 近期無 10-K/10-Q 股數申報",
+    "sec_fetch_error": "SEC 資料暫時無法取得",
+}
+
+
 def pending_rows():
     manifest = HERE.parent / "docs/data/universe.json"
     path = HERE.parent / "data/market_history"
     assets = json.loads(manifest.read_text(encoding="utf-8"))["assets"]
+    snap = company["load_json"](company["SNAPSHOT"])
+    sec_pending = snap.get("pending", {}) if isinstance(snap, dict) else {}
     out = []
+    seen = set()
     for item in assets:
         key, symbol, kind = item["key"], item["symbol"], item["category"]
-        if key not in BASE_WATCH and "size_watchlist" not in item.get("roles", []):
+        in_sec_pending = symbol in sec_pending
+        if key not in BASE_WATCH and "size_watchlist" not in item.get("roles", []) and not in_sec_pending:
             continue
+        if key in seen:
+            continue
+        seen.add(key)
         filename = symbol.replace("^", "_").replace("=", "_") + ".csv.gz"
-        out.append({"key": key, "symbol": symbol, "label": item["label"],
-                    "kind": "metal" if key in {"gold", "silver"} else "etf" if kind == "broad_etf" else "stock",
-                    "has_daily_history": (path / filename).is_file()})
+        entry = {"key": key, "symbol": symbol, "label": item["label"],
+                 "kind": "metal" if key in {"gold", "silver"} else "etf" if kind == "broad_etf" else "stock",
+                 "has_daily_history": (path / filename).is_file()}
+        if in_sec_pending:
+            entry["reason"] = PENDING_REASON_ZH.get(sec_pending[symbol], "SEC 股數待補")
+        out.append(entry)
     return sorted(out, key=lambda r: (r["kind"], r["symbol"]))
 
 
@@ -354,8 +373,13 @@ def issuer_stocks(now):
     snapshot = company["load_json"](company["SNAPSHOT"])
     if snapshot.get("schema_version") != 1:
         return []
+    dup_classes = company.get("DUPLICATE_SHARE_CLASSES", {})
+    cross_excluded = company.get("CROSS_LISTED_EXCLUDED", {})
     rows = []
-    for symbol, (label, _) in company["ISSUERS"].items():
+    seen_ciks = set()
+    for symbol, (label, cik) in company["ISSUERS"].items():
+        if symbol in dup_classes or symbol in cross_excluded or cik in seen_ciks:
+            continue
         facts = snapshot.get("issuers", {}).get(symbol, [])
         verified = snapshot.get("split_verified_through", {}).get(symbol, "")
         try:
@@ -363,7 +387,8 @@ def issuer_stocks(now):
         except (ValueError, TypeError, KeyError, OverflowError):
             continue
         if row:
-            rows.append({"key": symbol.lower(), "label": label, "symbol": symbol, "kind": "stock", **row})
+            seen_ciks.add(cik)
+            rows.append({"key": symbol.lower().replace("-", "_"), "label": label, "symbol": symbol, "kind": "stock", **row})
     return rows
 
 
@@ -428,7 +453,8 @@ def ranking(data):
     chunks.append(f'<details class="rank-pending" data-rank-pending><summary>已列入觀察，規模待補 <span data-pending-number>{len(pending)}</span></summary>'
                   '<p>以下不是規模名次。日線用原市場幣別；ETF 與白銀須另外驗證規模資料。</p><ul>')
     for row in pending:
-        message = "已有日線" if row["has_daily_history"] else "日線待確認"
+        base_msg = "已有日線" if row["has_daily_history"] else "日線待確認"
+        message = f'{base_msg} · {row["reason"]}' if row.get("reason") else base_msg
         chunks.append(f'<li data-rank-pending-kind="{row["kind"]}">{icon(row)}<span><strong>{escape(row["label"])}</strong>'
                       f'<small>{escape(row["symbol"])} · {KINDS[row["kind"]]} · {message}</small></span></li>')
     chunks.append('</ul></details></section>')
