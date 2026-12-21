@@ -1,6 +1,6 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {availableRanges, monthWindow, parseQuotes, rollingLumpGap, searchAssets, simulate} from "../docs/assets/dca-core.js";
+import {availableRanges, buildChartLines, formatLumpBudgetHint, monthWindow, parseQuotes, presetState, rankComparison, resolveComparison, rollingLumpGap, searchAssets, simulate} from "../docs/assets/dca-core.js";
 const june = monthWindow("2026-06","2026-06","2026-07");
 const quotes=[["2026-06-01",100],["2026-06-08",80],["2026-06-15",100],["2026-06-22",100],["2026-06-29",100],["2026-06-30",100]];
 
@@ -152,4 +152,129 @@ test("asset search keeps a selection that already matches, an unmatched term, an
   const all=searchAssets(assets,"","BTC-USD");
   assert.equal(all.matches.length,4);
   assert.equal(all.selected,"BTC-USD");
+});
+
+test("resolveComparison allows independent A/B investment styles and formats card titles", () => {
+  const names = { "0050.TW": "元大台灣50", QQQ: "Invesco QQQ" };
+  const bothDca = resolveComparison({ mode: "assets", a: "0050.TW", b: "QQQ", styleA: "dca", styleB: "dca", names });
+  assert.equal(bothDca.differentCashflows, false);
+  assert.equal(bothDca.hasLump, false);
+  assert.equal(bothDca.showRolling, false);
+  assert.deepEqual(bothDca.sides.map(s => [s.ticker, s.simMode, s.label]), [
+    ["0050.TW", false, "元大台灣50 · 每月定投"],
+    ["QQQ", false, "Invesco QQQ · 每月定投"],
+  ]);
+
+  const bothLump = resolveComparison({ mode: "assets", a: "0050.TW", b: "QQQ", styleA: "lump", styleB: "lump", names });
+  assert.equal(bothLump.differentCashflows, false);
+  assert.equal(bothLump.hasLump, true);
+  assert.equal(bothLump.bothLump, true);
+  assert.equal(bothLump.showRolling, false);
+  assert.deepEqual(bothLump.sides.map(s => [s.ticker, s.simMode, s.label]), [
+    ["0050.TW", "lump", "元大台灣50 · 單筆"],
+    ["QQQ", "lump", "Invesco QQQ · 單筆"],
+  ]);
+});
+
+test("resolveComparison allows same asset with different styles and enables rolling stats", () => {
+  const names = { "0050.TW": "元大台灣50" };
+  const sameMixed = resolveComparison({ mode: "assets", a: "0050.TW", b: "0050.TW", styleA: "lump", styleB: "dca", names });
+  assert.equal(sameMixed.sameAsset, true);
+  assert.equal(sameMixed.differentCashflows, true);
+  assert.equal(sameMixed.hasLump, true);
+  assert.equal(sameMixed.showRolling, true);
+  assert.deepEqual(sameMixed.sides.map(s => [s.ticker, s.simMode, s.label]), [
+    ["0050.TW", "lump", "元大台灣50 · 單筆"],
+    ["0050.TW", false, "元大台灣50 · 每月定投"],
+  ]);
+
+  const reversed = resolveComparison({ mode: "assets", a: "0050.TW", b: "0050.TW", styleA: "dca", styleB: "lump", names });
+  assert.equal(reversed.showRolling, true);
+  assert.equal(reversed.differentCashflows, true);
+});
+
+test("resolveComparison blocks same asset with same investment style", () => {
+  assert.throws(
+    () => resolveComparison({ mode: "assets", a: "0050.TW", b: "0050.TW", styleA: "dca", styleB: "dca" }),
+    /同一標的請選不同投入方式/
+  );
+  assert.throws(
+    () => resolveComparison({ mode: "assets", a: "0050.TW", b: "0050.TW", styleA: "lump", styleB: "lump" }),
+    /同一標的請選不同投入方式/
+  );
+});
+
+test("resolveComparison allows cross-asset mixed styles without rolling stats", () => {
+  const names = { "0050.TW": "元大台灣50", QQQ: "Invesco QQQ" };
+  const crossMixed = resolveComparison({ mode: "assets", a: "0050.TW", b: "QQQ", styleA: "lump", styleB: "dca", names });
+  assert.equal(crossMixed.sameAsset, false);
+  assert.equal(crossMixed.differentCashflows, true);
+  assert.equal(crossMixed.hasLump, true);
+  assert.equal(crossMixed.showRolling, false);
+});
+
+test("resolveComparison handles frequency mode without rolling stats", () => {
+  const names = { "0050.TW": "元大台灣50" };
+  const freq = resolveComparison({ mode: "frequency", a: "0050.TW", b: "QQQ", styleA: "lump", styleB: "dca", names });
+  assert.equal(freq.sameAsset, true);
+  assert.equal(freq.differentCashflows, true);
+  assert.equal(freq.hasLump, false);
+  assert.equal(freq.showRolling, false);
+  assert.deepEqual(freq.sides.map(s => [s.ticker, s.simMode, s.label]), [
+    ["0050.TW", false, "元大台灣50 每月"],
+    ["0050.TW", true, "元大台灣50 每週"],
+  ]);
+});
+
+test("buildChartLines returns 3 lines for same cashflow style and 4 lines for mixed", () => {
+  const sample = [
+    { label: "A · 單筆", series: [{ value: 110, paid: 100 }, { value: 120, paid: 100 }] },
+    { label: "B · 每月定投", series: [{ value: 55, paid: 50 }, { value: 115, paid: 100 }] },
+  ];
+  const three = buildChartLines(sample, false);
+  assert.equal(three.length, 3);
+  assert.equal(three[2].label, "兩組累計投入");
+
+  const four = buildChartLines(sample, true);
+  assert.equal(four.length, 4);
+  assert.equal(four[2].label, "A · 單筆 累計投入");
+  assert.equal(four[3].label, "B · 每月定投 累計投入");
+});
+
+test("presetState configures same-asset lump vs dca and existing pair presets", () => {
+  assert.deepEqual(presetState("same-lump", "2330.TW"), {
+    mode: "assets", a: "2330.TW", b: "2330.TW", styleA: "lump", styleB: "dca",
+  });
+  assert.deepEqual(presetState(["0050.TW", "QQQ"], "2330.TW"), {
+    mode: "assets", a: "0050.TW", b: "QQQ", styleA: "dca", styleB: "dca",
+  });
+});
+
+test("formatLumpBudgetHint shows live principal calculation only when lump is active", () => {
+  assert.equal(
+    formatLumpBudgetHint({ mode: "assets", styleA: "lump", styleB: "dca", budget: 10000, from: "2025-01", to: "2025-12", now: "2026-01" }),
+    "單筆本金 = 10,000 × 12 個月 = 120,000"
+  );
+  assert.equal(
+    formatLumpBudgetHint({ mode: "assets", styleA: "dca", styleB: "lump", budget: 300, from: "2025-07", to: "2025-12", now: "2026-01" }),
+    "單筆本金 = 300 × 6 個月 = 1,800"
+  );
+  assert.equal(
+    formatLumpBudgetHint({ mode: "assets", styleA: "dca", styleB: "dca", budget: 10000, from: "2025-01", to: "2025-12", now: "2026-01" }),
+    ""
+  );
+  assert.equal(
+    formatLumpBudgetHint({ mode: "frequency", styleA: "lump", styleB: "dca", budget: 10000, from: "2025-01", to: "2025-12", now: "2026-01" }),
+    ""
+  );
+});
+
+test("rankComparison keeps URL backward compatibility and defaults both styles to dca", () => {
+  const known = new Set(["0050.TW", "QQQ"]);
+  const parsed = rankComparison("?a=0050.TW&b=QQQ&from=2025-01&to=2025-12&currency=TWD&dividends=1", known, "2026-01");
+  assert.deepEqual(parsed, {
+    a: "0050.TW", b: "QQQ", from: "2025-01", to: "2025-12", currency: "TWD", includeDividends: true,
+  });
+  const resolved = resolveComparison({ mode: "assets", a: parsed.a, b: parsed.b });
+  assert.deepEqual(resolved.sides.map(s => s.style), ["dca", "dca"]);
 });
