@@ -37,7 +37,7 @@ class OfficialTWSETests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.cache = Path(temp.name)
 
-    def run_refresh(self, symbol, fresh, *, regenerate=False, full=False, now=None):
+    def run_refresh(self, symbol, fresh, *, regenerate=False, full=False, now=None, period="max"):
         module = generate_site if regenerate else update_market_data
         now = now or datetime(2026, 12, 22, 8, tzinfo=timezone.utc)
         with patch.object(module, "datetime", wraps=datetime) as clock, patch.object(
@@ -46,7 +46,7 @@ class OfficialTWSETests(unittest.TestCase):
             clock.now.side_effect = now.astimezone
             if regenerate:
                 return module.fetch_market_history(symbol, cache_dir=self.cache)
-            return module.refresh_market_history(symbol, cache_dir=self.cache, full_rebuild=full)
+            return module.refresh_market_history(symbol, cache_dir=self.cache, full_rebuild=full, period=period)
 
     def test_registry_and_committed_cache_match_confirmed_official_rows(self):
         source = json.loads(REGISTRY.read_text(encoding="utf-8"))
@@ -109,4 +109,14 @@ class OfficialTWSETests(unittest.TestCase):
         downloaded = bars((PREVIOUS, 114, 115, 113, 114.3, 10, 114.3))
         self.assertNotIn(TARGET, self.run_refresh(symbol, downloaded, full=True, now=early).index)
         downloaded = bars((AFTER, 90, 95, 90, 94, 10, 94))
-        self.assertNotIn(TARGET, self.run_refresh(symbol, downloaded, full=True).index)
+        self.assertNotIn(TARGET, self.run_refresh(symbol, downloaded, full=True, period="1d").index)
+
+    def test_max_rebuild_rejects_silent_truncation_past_official_date(self):
+        symbol = "0051.TW"
+        generate_site.save_cached_history(symbol, bars((TARGET, *EXPECTED[symbol], 114.6)), self.cache)
+        path = self.cache / f"{symbol}.csv.gz"
+        before = path.read_bytes()
+        downloaded = bars((AFTER, 90, 95, 90, 94, 10, 94))
+        with self.assertRaisesRegex(RuntimeError, "full history starts after TWSE"):
+            self.run_refresh(symbol, downloaded, full=True)
+        self.assertEqual(path.read_bytes(), before)

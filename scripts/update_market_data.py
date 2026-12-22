@@ -143,7 +143,9 @@ def refresh_market_history(
         combined = clean_tw_etf_zero_volume(symbol, combined)
     if combined.empty:
         raise RuntimeError(f"{symbol}: no completed daily bars")
-    combined = restore_official_rows(symbol, combined, fresh, as_of)
+    combined = restore_official_rows(
+        symbol, combined, fresh, as_of, require_coverage=full_rebuild and period == "max"
+    )
     if symbol == BTC_SYMBOL:
         if full_rebuild and combined.index[0].date() > COINMETRICS_BTC_START:
             try:

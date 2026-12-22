@@ -63,7 +63,7 @@ def _adjusted(frame, day):
     return float(value) if pd.notna(value) and math.isfinite(value) and value > 0 else None
 
 
-def restore_official_rows(symbol, combined, fresh, as_of):
+def restore_official_rows(symbol, combined, fresh, as_of, *, require_coverage=False):
     """Preserve raw OHLCV, letting the vendor determine the adjustment basis."""
     records = _corrections().get(symbol)
     if not records or combined.empty:
@@ -73,7 +73,11 @@ def restore_official_rows(symbol, combined, fresh, as_of):
     start = combined.index[0].date()
     updated = False
     for day, (raw, previous, previous_close) in records.items():
-        if not start <= day <= latest_completed:
+        if day > latest_completed:
+            continue
+        if day < start:
+            if require_coverage:
+                raise RuntimeError(f"{symbol}: full history starts after TWSE {day}")
             continue
         target = pd.Timestamp(day)
         # Use the latest vendor adjustment when observed. When the vendor
