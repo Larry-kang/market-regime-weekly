@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "provider": "Taiwan Stock Exchange Corporation",
+  "verified_at": "2026-12-22",
+  "original_commit": "9eaabe4cc244c8dc88219b83e7feccc39e7fa5b1",
+  "license_url": "https://data.gov.tw/license",
+  "dataset_url": "https://data.gov.tw/dataset/11549",
+  "corporate_actions_url": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?endDate=20261218&response=json&startDate=20261218",
+  "records": [
+    {
+      "symbol": "0051.TW",
+      "date": "2026-12-18",
+      "provider_date": "115/12/18",
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261218&stockNo=0051&response=json",
+      "open": "116.95",
+      "high": "116.95",
+      "low": "114.15",
+      "close": "114.60",
+      "volume": 50898,
+      "previous_date": "2026-12-17",
+      "previous_close": "114.30",
+      "change": "0.30",
+      "corporate_action": false
+    },
+    {
+      "symbol": "0052.TW",
+      "date": "2026-12-18",
+      "provider_date": "115/12/18",
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261218&stockNo=0052&response=json",
+      "open": "53.85",
+      "high": "53.90",
+      "low": "52.10",
+      "close": "52.50",
+      "volume": 20977694,
+      "previous_date": "2026-12-17",
+      "previous_close": "52.35",
+      "change": "0.15",
+      "corporate_action": false
+    },
+    {
+      "symbol": "00692.TW",
+      "date": "2026-12-18",
+      "provider_date": "115/12/18",
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261218&stockNo=00692&response=json",
+      "open": "78.75",
+      "high": "78.75",
+      "low": "76.40",
+      "close": "76.70",
+      "volume": 603619,
+      "previous_date": "2026-12-17",
+      "previous_close": "76.55",
+      "change": "0.15",
+      "corporate_action": false
+    }
+  ]
+}

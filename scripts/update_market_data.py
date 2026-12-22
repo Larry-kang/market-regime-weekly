@@ -17,7 +17,6 @@ try:
         CACHE_LOOKBACK_DAYS,
         HISTORY_DIR,
         TZ,
-        _cache_path,
         _download_market_history,
         _normalize_history,
         load_cached_history,
@@ -26,6 +25,7 @@ try:
     from .market_snapshot import write_market_snapshot, write_universe_manifest
     from .market_universe import COLLECTION_GROUPS, DATA_ASSETS, collection_group
     from .performance_calendar import TW_SPECIAL_CLOSURES
+    from .twse_official import restore_official_rows
 except ImportError:  # pragma: no cover - direct script execution
     from btc_close_fallback import (BTC_SYMBOL, download_coinbase_btc_daily, merge_btc_gap, missing_recent_closes)
     from btc_coinmetrics import (COINMETRICS_BTC_START, download_coinmetrics_btc_daily, splice_coinmetrics_btc)
@@ -35,7 +35,6 @@ except ImportError:  # pragma: no cover - direct script execution
         CACHE_LOOKBACK_DAYS,
         HISTORY_DIR,
         TZ,
-        _cache_path,
         _download_market_history,
         _normalize_history,
         load_cached_history,
@@ -44,6 +43,7 @@ except ImportError:  # pragma: no cover - direct script execution
     from market_snapshot import write_market_snapshot, write_universe_manifest
     from market_universe import COLLECTION_GROUPS, DATA_ASSETS, collection_group
     from performance_calendar import TW_SPECIAL_CLOSURES
+    from twse_official import restore_official_rows
 
 
 def is_tw_etf(symbol: str) -> bool:
@@ -114,11 +114,8 @@ def refresh_market_history(
     their full listed history. Use --full-rebuild when a cache needs repair.
     """
     as_of = datetime.now(timezone.utc)
-    path = _cache_path(symbol, cache_dir=cache_dir)
-    if full_rebuild and path.exists():
-        path.unlink()
-
-    cached = load_cached_history(symbol, cache_dir=cache_dir)
+    # A failed rebuild must not discard the previous validated cache.
+    cached = pd.DataFrame() if full_rebuild else load_cached_history(symbol, cache_dir=cache_dir)
     try:
         if cached.empty:
             fresh = _download_market_history(symbol, period=period, retries=retries)
@@ -146,6 +143,9 @@ def refresh_market_history(
         combined = clean_tw_etf_zero_volume(symbol, combined)
     if combined.empty:
         raise RuntimeError(f"{symbol}: no completed daily bars")
+    combined = restore_official_rows(
+        symbol, combined, fresh, as_of, require_coverage=full_rebuild and period == "max"
+    )
     if symbol == BTC_SYMBOL:
         if full_rebuild and combined.index[0].date() > COINMETRICS_BTC_START:
             try:
@@ -254,7 +254,7 @@ def main() -> None:
     parser.add_argument(
         "--full-rebuild",
         action="store_true",
-        help="Discard existing history and download full available history",
+        help="Download full available history and replace cache only after validation",
     )
     parser.add_argument("--group", choices=("all", *COLLECTION_GROUPS), default="all")
     parser.add_argument("--recover-btc", action="store_true", help="Catch up stale BTC on an existing US/TW run")
