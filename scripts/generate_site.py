@@ -15,6 +15,11 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 import yfinance as yf
 
+try:
+    from scripts.twse_official import restore_official_rows
+except ImportError:  # direct script or run_path execution
+    from twse_official import restore_official_rows
+
 completed_crypto_history = run_path(str(Path(__file__).with_name("crypto_close.py")))["completed_crypto_history"]
 company_rank_symbols = frozenset(run_path(str(Path(__file__).with_name("company_shares.py")))["ISSUERS"])
 report_calendar = run_path(str(Path(__file__).with_name("report_calendar.py")))
@@ -304,6 +309,7 @@ def fetch_market_history(
     combined = completed_crypto_history(symbol, _normalize_history(pd.concat([cached, fresh])), as_of)
     if combined.empty:
         raise RuntimeError(f"{symbol}: no completed daily bars")
+    combined = restore_official_rows(symbol, combined, fresh, as_of)
     save_cached_history(symbol, combined, cache_dir=cache_dir)
     return combined
 
