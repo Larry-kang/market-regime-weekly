@@ -12,7 +12,7 @@
 <div class="note-card report-summary">
   <p><strong>市場摘要</strong> <span class="report-date">更新：2026-12-22</span></p>
   <p>市場仍偏多，但TAIEX、S&P 500、QQQ已進入過熱或接近過熱，回檔後再布局會比追高舒服。</p>
-  <p class="report-freshness"><strong>部分標的資料較早：</strong>TAIEX（2026-12-21）</p>
+  
 </div>
 
 ## 最新標的狀態
