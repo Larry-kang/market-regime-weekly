@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T11:59:11+08:00",
+  "generated_at": "2026-12-22T14:57:30+08:00",
   "source": "Yahoo Finance via yfinance; Coin Metrics (CC BY-NC 4.0) for BTC-USD 2010-07-18..2014-09-16; Coinbase Exchange fallback for missing BTC-USD daily bars; repository-cached",
   "assets": {
     "taiex": {
