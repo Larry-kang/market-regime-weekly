@@ -3,14 +3,14 @@
 台股、美股與加密市場的每日數據
 
 <nav class="report-entries" aria-label="最新報告">
-  <a class="report-entry" href="daily/2026-12-24/"><strong>讀最新日報</strong><span>2026-12-24 市場日報</span></a>
+  <a class="report-entry" href="daily/2026-12-25/"><strong>讀最新日報</strong><span>2026-12-25 市場日報</span></a>
   <a class="report-entry" href="weekly/2026-12-21/"><strong>讀最新週報</strong><span>2026-12-21 市場週報</span></a>
 </nav>
 
 <p class="report-archives"><a href="daily/">日報歷史索引</a> <a href="weekly/">週報歷史索引</a></p>
 
 <div class="note-card report-summary">
-  <p><strong>市場摘要</strong> <span class="report-date">更新：2026-12-24</span></p>
+  <p><strong>市場摘要</strong> <span class="report-date">更新：2026-12-25</span></p>
   <p>市場仍偏多，但TAIEX、S&P 500、QQQ已進入過熱或接近過熱，回檔後再布局會比追高舒服。</p>
   
 </div>
