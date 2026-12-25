@@ -8,6 +8,10 @@ hide:
 <nav class="performance-subnav" aria-label="DCA 工具">
   <a href="./" aria-current="page">歷史試算</a>
   <a href="./ranking/">歷史績效排行</a>
+  <div class="dca-wake" data-dca-wake hidden>
+    <button type="button" aria-pressed="false" aria-describedby="dca-wake-status">螢幕常亮</button>
+    <span id="dca-wake-status" data-wake-status role="status" aria-live="polite">已關閉</span>
+  </div>
 </nav>
 
 同一筆預算，標的 A 與標的 B 各自可選每月、每週或單筆投入，看看換標的或換投入方式，歷史結果會差多少。

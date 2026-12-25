@@ -10,6 +10,10 @@ hide:
 <nav class="performance-subnav" aria-label="DCA 工具">
   <a href="../">歷史試算</a>
   <a href="./" aria-current="page">歷史績效排行</a>
+  <div class="dca-wake" data-dca-wake hidden>
+    <button type="button" aria-pressed="false" aria-describedby="dca-wake-status">螢幕常亮</button>
+    <span id="dca-wake-status" data-wake-status role="status" aria-live="polite">已關閉</span>
+  </div>
 </nav>
 
 <section class="performance-ranking" data-performance-ranking aria-label="歷史績效排行工具">
