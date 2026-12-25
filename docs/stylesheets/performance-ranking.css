@@ -386,3 +386,13 @@
 [data-performance-ranking] .perf-bench [data-benchmark-name]{font-size:.76rem}
 [data-performance-ranking] .perf-bench [data-benchmark-value]{font-size:.80rem}
 }
+
+/* DCA-only, shared by calculator and rankings; the actual lock state is text. */
+.md-typeset .performance-subnav .dca-wake{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;min-width:0;margin-inline-start:auto}
+.md-typeset .performance-subnav .dca-wake[hidden]{display:none}
+.md-typeset .dca-wake button{display:inline-flex;align-items:center;min-height:44px;padding:4px 12px;border:1px solid var(--report-border,var(--md-default-fg-color--lightest));border-radius:6px;color:var(--md-default-fg-color);background:var(--md-default-bg-color);cursor:pointer;touch-action:manipulation}
+.md-typeset .dca-wake button[aria-pressed="true"]{font-weight:700;border-color:currentColor}
+.md-typeset .dca-wake button:focus-visible{outline:2px solid var(--md-accent-fg-color);outline-offset:3px}
+.md-typeset .dca-wake button:disabled{cursor:default;opacity:.7}
+.md-typeset .dca-wake [data-wake-status]{font-size:.68rem;color:var(--md-default-fg-color);overflow-wrap:anywhere}
+@media(max-width:479px){.md-typeset .performance-subnav .dca-wake{margin-inline-start:0;flex-basis:100%}}
