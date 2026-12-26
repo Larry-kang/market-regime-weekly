@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T20:43:25+08:00",
+  "generated_at": "2026-12-26T11:03:16+08:00",
   "source": "Yahoo Finance via yfinance; Coin Metrics (CC BY-NC 4.0) for BTC-USD 2010-07-18..2014-09-16; Coinbase Exchange fallback for missing BTC-USD daily bars; repository-cached",
   "assets": {
     "taiex": {
@@ -53,7 +53,7 @@
       "rsi14": 57.065319005204174,
       "high_20d": 7436.58984375,
       "drawdown_from_20d_high_pct": -0.07610568940421558,
-      "volume": 1107468000.0
+      "volume": 2065920000.0
     },
     "nasdaq100": {
       "key": "nasdaq100",
@@ -68,18 +68,18 @@
       "status": "ok",
       "latest_date": "2026-12-24",
       "rows": 10389,
-      "close": 28003.51171875,
+      "close": 28003.509765625,
       "previous_close": 27865.0390625,
-      "return_1d_pct": 0.49694047059978264,
-      "return_7d_pct": 8.842462549481954,
-      "return_20d_pct": 7.511877800359068,
-      "sma20": 26997.053515625,
-      "sma50": 27653.979765625,
-      "sma200": 28298.68404296875,
-      "rsi14": 56.74586587870213,
-      "high_20d": 28118.453125,
-      "drawdown_from_20d_high_pct": -0.4087757094568101,
-      "volume": 720887888.0
+      "return_1d_pct": 0.4969334613686316,
+      "return_7d_pct": 8.842454958186385,
+      "return_20d_pct": 7.511870301866086,
+      "sma20": 26997.05341796875,
+      "sma50": 27653.9797265625,
+      "sma200": 28298.684033203124,
+      "rsi14": 56.745851902030154,
+      "high_20d": 28118.44921875,
+      "drawdown_from_20d_high_pct": -0.4087688201821482,
+      "volume": 6351610000.0
     },
     "qqq": {
       "key": "qqq",
@@ -147,17 +147,17 @@
       "status": "ok",
       "latest_date": "2026-12-24",
       "rows": 14214,
-      "close": 106.06400299072266,
+      "close": 106.05999755859376,
       "previous_close": 106.37000274658205,
-      "return_1d_pct": -0.28767485941352255,
-      "return_7d_pct": 0.32538948736993145,
-      "return_20d_pct": 2.3092551982840215,
-      "sma20": 105.42070083618164,
-      "sma50": 103.68628067016601,
-      "sma200": 100.84512031555175,
-      "rsi14": 62.86573001947229,
+      "return_1d_pct": -0.29144042491645594,
+      "return_7d_pct": 0.3216007699251344,
+      "return_20d_pct": 2.30539156155245,
+      "sma20": 105.42050056457519,
+      "sma50": 103.68620056152344,
+      "sma200": 100.84510028839111,
+      "rsi14": 62.80680159929335,
       "high_20d": 106.6500015258789,
-      "drawdown_from_20d_high_pct": -0.5494594718913892,
+      "drawdown_from_20d_high_pct": -0.5532151512834038,
       "volume": 0.0
     },
     "vix": {
@@ -1002,20 +1002,20 @@
         "size_watchlist"
       ],
       "status": "ok",
-      "latest_date": "2026-12-23",
-      "rows": 1756,
-      "close": 26.299999237060547,
-      "previous_close": 26.36000061035156,
-      "return_1d_pct": -0.22762280691089876,
-      "return_7d_pct": -0.5295056511694596,
-      "return_20d_pct": 0.15231914634454835,
-      "sma20": 26.53799991607666,
-      "sma50": 26.20079990386963,
-      "sma200": 26.55890001296997,
-      "rsi14": 48.146595488795214,
+      "latest_date": "2026-12-24",
+      "rows": 1757,
+      "close": 26.280000686645508,
+      "previous_close": 26.299999237060547,
+      "return_1d_pct": -0.07604011785239395,
+      "return_7d_pct": 0.6896563315898607,
+      "return_20d_pct": -0.3790692846943555,
+      "sma20": 26.532999992370605,
+      "sma50": 26.218799934387206,
+      "sma200": 26.556700019836427,
+      "rsi14": 47.6248290110721,
       "high_20d": 27.0,
-      "drawdown_from_20d_high_pct": -2.5925954182942745,
-      "volume": 3423906.0
+      "drawdown_from_20d_high_pct": -2.6666641235351562,
+      "volume": 1870982.0
     },
     "vti": {
       "key": "vti",
@@ -1477,20 +1477,20 @@
         "size_watchlist"
       ],
       "status": "ok",
-      "latest_date": "2026-12-23",
-      "rows": 7317,
-      "close": 1262.199951171875,
-      "previous_close": 1254.0,
-      "return_1d_pct": 0.6539036022228828,
-      "return_7d_pct": 3.918983743019977,
-      "return_20d_pct": 11.54117872071474,
-      "sma20": 1231.3699951171875,
-      "sma50": 1310.0359985351563,
-      "sma200": 1403.122003173828,
-      "rsi14": 49.964953100543,
+      "latest_date": "2026-12-24",
+      "rows": 7318,
+      "close": 1271.800048828125,
+      "previous_close": 1262.199951171875,
+      "return_1d_pct": 0.7605845371279729,
+      "return_7d_pct": 6.213464414322978,
+      "return_20d_pct": 8.868353191790845,
+      "sma20": 1236.55,
+      "sma50": 1306.1880004882812,
+      "sma200": 1403.4940032958984,
+      "rsi14": 51.131626337317726,
       "high_20d": 1332.4000244140625,
-      "drawdown_from_20d_high_pct": -5.268693482128894,
-      "volume": 429903.0
+      "drawdown_from_20d_high_pct": -4.54818181293467,
+      "volume": 105873.0
     },
     "ccb": {
       "key": "ccb",
@@ -1504,18 +1504,18 @@
       "status": "ok",
       "latest_date": "2026-12-25",
       "rows": 4677,
-      "close": 11.779999732971191,
+      "close": 11.710000038146973,
       "previous_close": 11.600000381469728,
-      "return_1d_pct": 1.551718496397636,
-      "return_7d_pct": 2.3457819176393224,
-      "return_20d_pct": -5.076552152998559,
-      "sma20": 11.861999940872192,
-      "sma50": 11.957599983215331,
-      "sma200": 10.580449991226196,
-      "rsi14": 48.60280747549624,
+      "return_1d_pct": 0.9482728712057797,
+      "return_7d_pct": 1.737617769661548,
+      "return_20d_pct": -5.640610941756852,
+      "sma20": 11.85849995613098,
+      "sma50": 11.956199989318847,
+      "sma200": 10.580099992752075,
+      "rsi14": 46.85123232434285,
       "high_20d": 12.5,
-      "drawdown_from_20d_high_pct": -5.760002136230469,
-      "volume": 96745333.0
+      "drawdown_from_20d_high_pct": -6.319999694824219,
+      "volume": 160810903.0
     },
     "cost": {
       "key": "cost",
@@ -1629,18 +1629,18 @@
       "status": "ok",
       "latest_date": "2026-12-25",
       "rows": 104,
-      "close": 36.79999923706055,
+      "close": 36.97999954223633,
       "previous_close": 37.40999984741211,
-      "return_1d_pct": -1.6305816969784392,
-      "return_7d_pct": -8.525976495661459,
-      "return_20d_pct": -0.3520202194447708,
-      "sma20": 39.54400005340576,
-      "sma50": 39.628399963378904,
+      "return_1d_pct": -1.1494261078045076,
+      "return_7d_pct": -8.078548438927813,
+      "return_20d_pct": 0.13538921377571622,
+      "sma20": 39.55300006866455,
+      "sma50": 39.63199996948242,
       "sma200": null,
-      "rsi14": 39.98327677695882,
+      "rsi14": 40.51055329220279,
       "high_20d": 42.459999084472656,
-      "drawdown_from_20d_high_pct": -13.330193050997819,
-      "volume": 48174497.0
+      "drawdown_from_20d_high_pct": -12.90626391991687,
+      "volume": 136453915.0
     },
     "cvx": {
       "key": "cvx",
@@ -1704,18 +1704,18 @@
       "status": "ok",
       "latest_date": "2026-12-25",
       "rows": 3994,
-      "close": 7.699999809265137,
+      "close": 7.690000057220459,
       "previous_close": 7.53000020980835,
-      "return_1d_pct": 2.2576307399746254,
-      "return_7d_pct": 4.904627373206782,
-      "return_20d_pct": -2.0356275003996394,
-      "sma20": 7.504000043869018,
-      "sma50": 7.507400026321411,
-      "sma200": 6.880750012397766,
-      "rsi14": 59.70282953741777,
+      "return_1d_pct": 2.124831911740177,
+      "return_7d_pct": 4.768390972160508,
+      "return_20d_pct": -2.162850806695016,
+      "sma20": 7.503500056266785,
+      "sma50": 7.507200031280518,
+      "sma200": 6.880700013637543,
+      "rsi14": 59.33887555425369,
       "high_20d": 7.880000114440918,
-      "drawdown_from_20d_high_pct": -2.284267799005635,
-      "volume": 143297000.0
+      "drawdown_from_20d_high_pct": -2.4111682038210125,
+      "volume": 286962631.0
     },
     "pg": {
       "key": "pg",
@@ -1969,7 +1969,7 @@
       "rsi14": 42.89305760789422,
       "high_20d": 3881.199951171875,
       "drawdown_from_20d_high_pct": -6.041945865973641,
-      "volume": 61849.0
+      "volume": 89293.0
     },
     "silver": {
       "key": "silver",
@@ -1986,18 +1986,18 @@
       "status": "ok",
       "latest_date": "2026-12-24",
       "rows": 6607,
-      "close": 42.75299835205078,
+      "close": 42.42399978637695,
       "previous_close": 41.46099853515625,
-      "return_1d_pct": 3.1161811402081963,
-      "return_7d_pct": -0.4308569902519932,
-      "return_20d_pct": 6.743733993714507,
-      "sma20": 43.30909938812256,
-      "sma50": 47.66265983581543,
-      "sma200": 62.9150697517395,
-      "rsi14": 44.588128439758286,
+      "return_1d_pct": 2.3226677727120837,
+      "return_7d_pct": -1.197074717622404,
+      "return_20d_pct": 5.922305398475025,
+      "sma20": 43.29264945983887,
+      "sma50": 47.656079864501955,
+      "sma200": 62.913424758911134,
+      "rsi14": 43.41511986748982,
       "high_20d": 46.415000915527344,
-      "drawdown_from_20d_high_pct": -7.889696200030672,
-      "volume": 25240.0
+      "drawdown_from_20d_high_pct": -8.598515674735818,
+      "volume": 49.0
     },
     "platinum": {
       "key": "platinum",
@@ -2013,18 +2013,18 @@
       "status": "ok",
       "latest_date": "2026-12-24",
       "rows": 6633,
-      "close": 1378.4000244140625,
+      "close": 1378.9000244140625,
       "previous_close": 1343.9000244140625,
-      "return_1d_pct": 2.5671552476563164,
-      "return_7d_pct": 5.5759842363242385,
-      "return_20d_pct": 11.035926961952791,
-      "sma20": 1318.554998779297,
-      "sma50": 1419.7099951171874,
-      "sma200": 1722.035498046875,
-      "rsi14": 53.7241918440731,
-      "high_20d": 1393.800048828125,
-      "drawdown_from_20d_high_pct": -1.1048948109171342,
-      "volume": 18067.0
+      "return_1d_pct": 2.6043603961730666,
+      "return_7d_pct": 5.614280805667815,
+      "return_20d_pct": 11.07620406765335,
+      "sma20": 1318.5799987792968,
+      "sma50": 1419.7199951171874,
+      "sma200": 1722.037998046875,
+      "rsi14": 53.78298086096459,
+      "high_20d": 1378.9000244140625,
+      "drawdown_from_20d_high_pct": 0.0,
+      "volume": 0.0
     },
     "palladium": {
       "key": "palladium",
@@ -2040,18 +2040,18 @@
       "status": "ok",
       "latest_date": "2026-12-24",
       "rows": 6644,
-      "close": 929.5999755859376,
+      "close": 920.5999755859376,
       "previous_close": 907.5999755859376,
-      "return_1d_pct": 2.423975384727939,
-      "return_7d_pct": 4.849988854509291,
-      "return_20d_pct": 11.851763072253263,
-      "sma20": 907.3499938964844,
-      "sma50": 963.2379931640625,
-      "sma200": 1254.5419958496093,
-      "rsi14": 50.93559792649808,
+      "return_1d_pct": 1.4323490909756043,
+      "return_7d_pct": 3.8348749082166567,
+      "return_20d_pct": 10.768860862605777,
+      "sma20": 906.8999938964844,
+      "sma50": 963.0579931640625,
+      "sma200": 1254.4969958496094,
+      "rsi14": 49.41031769042708,
       "high_20d": 966.0,
-      "drawdown_from_20d_high_pct": -3.768118469364634,
-      "volume": 3005.0
+      "drawdown_from_20d_high_pct": -4.699795487998182,
+      "volume": 0.0
     },
     "copper": {
       "key": "copper",
@@ -2067,18 +2067,18 @@
       "status": "ok",
       "latest_date": "2026-12-24",
       "rows": 6610,
-      "close": 5.513500213623047,
+      "close": 5.454999923706055,
       "previous_close": 5.410999774932861,
-      "return_1d_pct": 1.8942975966295794,
-      "return_7d_pct": 5.149231790682363,
-      "return_20d_pct": 3.394284732188302,
-      "sma20": 5.445325016975403,
-      "sma50": 5.9035900115966795,
-      "sma200": 6.177857506275177,
-      "rsi14": 47.38545983872061,
+      "return_1d_pct": 0.8131611643569014,
+      "return_7d_pct": 4.033559294813949,
+      "return_20d_pct": 2.2972328779691242,
+      "sma20": 5.442400002479554,
+      "sma50": 5.90242000579834,
+      "sma200": 6.177565004825592,
+      "rsi14": 44.317998661737974,
       "high_20d": 5.667500019073486,
-      "drawdown_from_20d_high_pct": -2.7172440217409166,
-      "volume": 19811.0
+      "drawdown_from_20d_high_pct": -3.7494502805872187,
+      "volume": 549.0
     },
     "gld": {
       "key": "gld",
@@ -2225,22 +2225,22 @@
         "crypto_top20"
       ],
       "status": "ok",
-      "latest_date": "2026-12-24",
-      "rows": 6004,
-      "close": 49181.35,
-      "previous_close": 46998.78515625,
-      "return_1d_pct": 4.643875020373289,
-      "return_7d_pct": 9.847141396759952,
-      "return_20d_pct": 8.428582771788706,
-      "sma20": 46526.967890625,
-      "sma50": 57126.21871875,
-      "sma200": 68511.55149609374,
-      "rsi14": 47.39220731824426,
+      "latest_date": "2026-12-25",
+      "rows": 6005,
+      "close": 49873.28,
+      "previous_close": 49187.49609375,
+      "return_1d_pct": 1.3942240624383873,
+      "return_7d_pct": 9.125150556533534,
+      "return_20d_pct": 15.934935448129227,
+      "sma20": 46870.022398437504,
+      "sma50": 56604.96474062499,
+      "sma200": 68445.49567734376,
+      "rsi14": 49.190659125182485,
       "high_20d": 51023.44921875,
-      "drawdown_from_20d_high_pct": -3.610299277989759,
+      "drawdown_from_20d_high_pct": -2.2541973080238975,
       "volume": null,
       "latest_close_source": "Coinbase Exchange",
-      "expected_latest_date": "2026-12-24",
+      "expected_latest_date": "2026-12-25",
       "missing_latest_close": false
     },
     "eth": {
@@ -2269,7 +2269,7 @@
       "high_20d": 1623.72802734375,
       "drawdown_from_20d_high_pct": -6.13500802160345,
       "volume": 8882105746.0,
-      "expected_latest_date": "2026-12-24",
+      "expected_latest_date": "2026-12-25",
       "missing_latest_close": true
     },
     "bnb": {
@@ -2298,7 +2298,7 @@
       "high_20d": 524.4864501953125,
       "drawdown_from_20d_high_pct": -13.532832874791723,
       "volume": 665943737.0,
-      "expected_latest_date": "2026-12-24",
+      "expected_latest_date": "2026-12-25",
       "missing_latest_close": true
     },
     "xrp": {
@@ -2327,7 +2327,7 @@
       "high_20d": 0.8693789839744568,
       "drawdown_from_20d_high_pct": -10.904794190004097,
       "volume": 1334761382.0,
-      "expected_latest_date": "2026-12-24",
+      "expected_latest_date": "2026-12-25",
       "missing_latest_close": true
     },
     "sol": {
@@ -2356,7 +2356,7 @@
       "high_20d": 69.64974975585938,
       "drawdown_from_20d_high_pct": -15.08214033930061,
       "volume": 2772313142.0,
-      "expected_latest_date": "2026-12-24",
+      "expected_latest_date": "2026-12-25",
       "missing_latest_close": true
     },
     "trx": {
@@ -2385,7 +2385,7 @@
       "high_20d": 0.2847869992256164,
       "drawdown_from_20d_high_pct": -0.2324540758524507,
       "volume": 340713692.0,
-      "expected_latest_date": "2026-12-24",
+      "expected_latest_date": "2026-12-25",
       "missing_latest_close": true
     },
     "hype": {
@@ -2413,7 +2413,7 @@
       "high_20d": 69.5137939453125,
       "drawdown_from_20d_high_pct": -1.903567784749327,
       "volume": 866259630.0,
-      "expected_latest_date": "2026-12-24",
+      "expected_latest_date": "2026-12-25",
       "missing_latest_close": true
     },
     "zec": {
@@ -2441,7 +2441,7 @@
       "high_20d": 972.6525268554688,
       "drawdown_from_20d_high_pct": -26.725635684222937,
       "volume": 1192541876.0,
-      "expected_latest_date": "2026-12-24",
+      "expected_latest_date": "2026-12-25",
       "missing_latest_close": true
     },
     "leo": {
@@ -2469,7 +2469,7 @@
       "high_20d": 9.79928970336914,
       "drawdown_from_20d_high_pct": -9.38146818097768,
       "volume": 705209.0,
-      "expected_latest_date": "2026-12-24",
+      "expected_latest_date": "2026-12-25",
       "missing_latest_close": true
     },
     "doge": {
@@ -2498,7 +2498,7 @@
       "high_20d": 0.0573390014469623,
       "drawdown_from_20d_high_pct": -13.254507052804165,
       "volume": 439322772.0,
-      "expected_latest_date": "2026-12-24",
+      "expected_latest_date": "2026-12-25",
       "missing_latest_close": true
     },
     "xmr": {
@@ -2526,7 +2526,7 @@
       "high_20d": 391.18212890625,
       "drawdown_from_20d_high_pct": -3.118185500430015,
       "volume": 63130484.0,
-      "expected_latest_date": "2026-12-24",
+      "expected_latest_date": "2026-12-25",
       "missing_latest_close": true
     },
     "link": {
@@ -2555,7 +2555,7 @@
       "high_20d": 8.697470664978027,
       "drawdown_from_20d_high_pct": -11.400380199077652,
       "volume": 118371870.0,
-      "expected_latest_date": "2026-12-24",
+      "expected_latest_date": "2026-12-25",
       "missing_latest_close": true
     },
     "wbt": {
@@ -2583,7 +2583,7 @@
       "high_20d": 54.72416305541992,
       "drawdown_from_20d_high_pct": -11.830175793836872,
       "volume": 128808411.0,
-      "expected_latest_date": "2026-12-24",
+      "expected_latest_date": "2026-12-25",
       "missing_latest_close": true
     },
     "ada": {
@@ -2612,7 +2612,7 @@
       "high_20d": 0.1422699987888336,
       "drawdown_from_20d_high_pct": -10.504674588675812,
       "volume": 244238252.0,
-      "expected_latest_date": "2026-12-24",
+      "expected_latest_date": "2026-12-25",
       "missing_latest_close": true
     },
     "xlm": {
@@ -2640,7 +2640,7 @@
       "high_20d": 0.1277920007705688,
       "drawdown_from_20d_high_pct": -9.862900735729664,
       "volume": 78383360.0,
-      "expected_latest_date": "2026-12-24",
+      "expected_latest_date": "2026-12-25",
       "missing_latest_close": true
     },
     "bch": {
@@ -2669,7 +2669,7 @@
       "high_20d": 208.58624267578125,
       "drawdown_from_20d_high_pct": -12.352350871710316,
       "volume": 82810553.0,
-      "expected_latest_date": "2026-12-24",
+      "expected_latest_date": "2026-12-25",
       "missing_latest_close": true
     },
     "ltc": {
@@ -2697,7 +2697,7 @@
       "high_20d": 44.32365417480469,
       "drawdown_from_20d_high_pct": -4.6533490315151305,
       "volume": 169106895.0,
-      "expected_latest_date": "2026-12-24",
+      "expected_latest_date": "2026-12-25",
       "missing_latest_close": true
     },
     "cc": {
@@ -2725,7 +2725,7 @@
       "high_20d": 0.0859600007534027,
       "drawdown_from_20d_high_pct": -8.072360773126942,
       "volume": 13082786.0,
-      "expected_latest_date": "2026-12-24",
+      "expected_latest_date": "2026-12-25",
       "missing_latest_close": true
     },
     "near": {
@@ -2753,7 +2753,7 @@
       "high_20d": 3.52185606956482,
       "drawdown_from_20d_high_pct": -37.1668256978615,
       "volume": 324793863.0,
-      "expected_latest_date": "2026-12-24",
+      "expected_latest_date": "2026-12-25",
       "missing_latest_close": true
     },
     "uni": {
@@ -2781,7 +2781,7 @@
       "high_20d": 4.604763984680176,
       "drawdown_from_20d_high_pct": -5.5173974229798635,
       "volume": 207583262.0,
-      "expected_latest_date": "2026-12-24",
+      "expected_latest_date": "2026-12-25",
       "missing_latest_close": true
     },
     "tw2330": {
@@ -12438,7 +12438,7 @@
       "rsi14": 54.60789545055138,
       "high_20d": 456.7900085449219,
       "drawdown_from_20d_high_pct": -2.620460385907475,
-      "volume": 106628.0
+      "volume": 106633.0
     },
     "hum": {
       "key": "hum",
@@ -19250,13 +19250,13 @@
       "note": "Calendar-date comparison; BTC trades 24/7",
       "status": "ok",
       "latest_common_date": "2026-12-24",
-      "beta_30d": 1.1323156425024439,
-      "correlation_30d": 0.8029766698585281,
+      "beta_30d": 1.1322220994891234,
+      "correlation_30d": 0.8030157196969869,
       "observations_30d": 30,
-      "beta_90d": 1.4153641965627966,
-      "correlation_90d": 0.8042794564319348,
+      "beta_90d": 1.4152837367590712,
+      "correlation_90d": 0.8042836579520549,
       "observations_90d": 90,
-      "relative_return_20d_pct": 0.9607342502225835
+      "relative_return_20d_pct": 0.9505549241917932
     },
     "bitu_vs_ibit": {
       "key": "bitu_vs_ibit",
