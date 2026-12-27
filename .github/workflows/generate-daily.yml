@@ -66,6 +66,16 @@ jobs:
       - name: Validate generated site
         run: python scripts/validate_generated_site.py "${{ steps.report.outputs.date }}" . daily
 
+      # This optional CI-only feature must not block the deterministic report.
+      - name: Generate optional AI digest
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          MARKET_AI_DIGEST_ENABLED: ${{ vars.MARKET_AI_DIGEST_ENABLED }}
+          MARKET_CI_TOKEN: ${{ secrets.MARKET_CI_TOKEN }}
+        run: python -m scripts.market_ai_digest daily "${{ steps.report.outputs.date }}"
+
       - name: Commit changes
         env:
           REPORT_DATE: ${{ steps.report.outputs.date }}

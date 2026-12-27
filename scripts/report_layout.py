@@ -1,9 +1,17 @@
 """Presentation-only navigation and responsive tables for market reports."""
 from datetime import date
 from html import escape, unescape
+from importlib.util import module_from_spec, spec_from_file_location
+from pathlib import Path
 import re
 
 from mkdocs.utils import get_relative_url
+
+# MkDocs loads hooks by path, not as a package (including its CLI entry point).
+_digest_spec = spec_from_file_location("market_digest_data", Path(__file__).with_name("market_digest_data.py"))
+_digest_module = module_from_spec(_digest_spec)
+_digest_spec.loader.exec_module(_digest_module)
+render_digest = _digest_module.render_digest
 
 _TABLE = re.compile(r"<table\b[^>]*>.*?</table>", re.S)
 _ROW = re.compile(r"<tr\b[^>]*>(.*?)</tr>", re.S)
@@ -275,7 +283,9 @@ def on_page_content(html, page, config, files):
             lambda m: before + m[1] + (f'<time datetime="{date}">{date}</time> ' if m[2] and (date := m[2].strip()) else ""),
             html, count=1,
         ) + after
-        html = html.replace("</h1>", "</h1>" + dateline, 1)
+        docs_dir = getattr(config, "docs_dir", None)
+        digest = render_digest(Path(docs_dir), *dated.groups()) if docs_dir else ""
+        html = html.replace("</h1>", "</h1>" + dateline + digest, 1)
     if source.startswith("market/"):
         html = re.sub(r'(<div class="note-card market-basis">.*?</div>)',
                       lambda m: m[1] + asset_nav(page, files), html, count=1, flags=re.S)
