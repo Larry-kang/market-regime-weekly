@@ -12,6 +12,14 @@
   "issuers": {
     "A": [
       {
+        "accession": "0001090872-26-000108",
+        "as_of": "2026-12-10",
+        "filed": "2026-12-21",
+        "form": "10-K",
+        "shares": 281521821,
+        "source": "https://www.sec.gov/Archives/edgar/data/1090872/000109087226000108/0001090872-26-000108-index.htm"
+      },
+      {
         "accession": "0001090872-26-000064",
         "as_of": "2026-08-26",
         "filed": "2026-09-01",
@@ -7431,6 +7439,14 @@
     ],
     "PAYX": [
       {
+        "accession": "0000723531-26-000013",
+        "as_of": "2026-11-30",
+        "filed": "2026-12-22",
+        "form": "10-Q",
+        "shares": 356061443,
+        "source": "https://www.sec.gov/Archives/edgar/data/723531/000072353126000013/0000723531-26-000013-index.htm"
+      },
+      {
         "accession": "0000723531-26-000006",
         "as_of": "2026-08-31",
         "filed": "2026-09-24",
@@ -10589,30 +10605,22 @@
     "CMS": "sec_stale_or_no_recent_10k_10q",
     "CNP": "sec_stale_or_no_recent_10k_10q",
     "D": "sec_stale_or_no_recent_10k_10q",
-    "DLR": "sec_stale_or_no_recent_10k_10q",
     "DTE": "sec_stale_or_no_recent_10k_10q",
-    "DUK": "sec_stale_or_no_recent_10k_10q",
     "ERIE": "sec_concept_unavailable",
     "ES": "sec_stale_or_no_recent_10k_10q",
     "ESS": "sec_stale_or_no_recent_10k_10q",
     "ETR": "sec_stale_or_no_recent_10k_10q",
-    "EVRG": "sec_stale_or_no_recent_10k_10q",
     "EXC": "sec_stale_or_no_recent_10k_10q",
     "FE": "sec_stale_or_no_recent_10k_10q",
     "FER": "sec_stale_or_no_recent_10k_10q",
-    "FRT": "sec_stale_or_no_recent_10k_10q",
     "HSY": "sec_stale_or_no_recent_10k_10q",
     "KIM": "sec_stale_or_no_recent_10k_10q",
     "LNT": "sec_stale_or_no_recent_10k_10q",
-    "MAA": "sec_stale_or_no_recent_10k_10q",
     "NBIS": "sec_concept_unavailable",
     "NEE": "sec_stale_or_no_recent_10k_10q",
     "PCG": "sec_stale_or_no_recent_10k_10q",
     "PDD": "sec_concept_unavailable",
     "PEG": "sec_stale_or_no_recent_10k_10q",
-    "PLD": "sec_stale_or_no_recent_10k_10q",
-    "PPL": "sec_stale_or_no_recent_10k_10q",
-    "REG": "sec_stale_or_no_recent_10k_10q",
     "ROST": "sec_stale_or_no_recent_10k_10q",
     "SO": "sec_stale_or_no_recent_10k_10q",
     "SRE": "sec_stale_or_no_recent_10k_10q",
