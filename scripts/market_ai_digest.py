@@ -34,7 +34,11 @@ class _NoRedirect(HTTPRedirectHandler):
 def ask_gateway(payload: dict, token: str) -> dict:
     req = Request(
         ENDPOINT, data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
-        headers={"Content-Type": "application/json", "Authorization": f"Bearer {token}"},
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {token}",
+            "User-Agent": "market-regime-weekly-ci/1.0",
+        },
         method="POST",
     )
     with build_opener(_NoRedirect).open(req, timeout=TIMEOUT_SECONDS) as response:
