@@ -50,14 +50,24 @@ jobs:
       - name: Validate generated site
         run: python scripts/validate_generated_site.py "$(TZ=Asia/Taipei date +%F)" . weekly
 
+      # This optional CI-only feature must not block the deterministic report.
+      - name: Generate optional AI digest
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          MARKET_AI_DIGEST_ENABLED: ${{ vars.MARKET_AI_DIGEST_ENABLED }}
+          MARKET_CI_TOKEN: ${{ secrets.MARKET_CI_TOKEN }}
+        run: python -m scripts.market_ai_digest weekly "$(TZ=Asia/Taipei date +%F)"
+
       - name: Commit changes
         run: |
-          if git diff --quiet; then
+          git add data/market_history docs README.md
+          if git diff --cached --quiet; then
             echo "No changes to commit"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/market_history docs README.md
           git commit -m "chore: generate weekly market reports"
           git push

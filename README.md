@@ -134,3 +134,26 @@ mkdocs build --strict
 ## 部署
 
 行情快照、歷史行情及報表由 GitHub Actions 更新並提交；Pages HTML 和發布用的歷史檔屬建置產物，不提交。Data Hub 與報表分離，讓其他專案只依賴行情，不必觸發或解析公開報表。
+
+## Optional AI report digest (Phase 1, inactive by default)
+
+Daily and weekly publication remains deterministic. The optional generation step
+runs only on the main workflow, never in a visitor's browser. It requires both
+the repository variable `MARKET_AI_DIGEST_ENABLED=true` and the Actions secret
+`MARKET_CI_TOKEN`. Leave the variable off and the secret unset until the gateway
+is formally approved, deployed and tested. No secret is needed for PR CI or a
+local build.
+
+The optional step sends only the dated public report source to the gateway
+contract's logical `/reports/{group}/{date}/` identity. Site routes remain
+`/daily/{date}/` and `/weekly/{date}/`. Successful schema-checked replies are
+saved as static JSON in `docs/data/ai-digest/{group}/{date}.json`; the matching
+report's source SHA-256 is checked at build time to prevent stale summaries.
+The report build inserts escaped HTML with native expandable glossary terms and
+requires no new visitor JavaScript, authentication or network request.
+
+Disabled, missing-secret, timeout, malformed or unsuccessful responses emit a
+fixed warning and do not block the report. Never run a real gateway request
+before approval. Offline tests use synthetic responses; real model output
+still needs editorial review for source accuracy, Taiwan Traditional Chinese and
+absence of recommendations or predictions before activation.
