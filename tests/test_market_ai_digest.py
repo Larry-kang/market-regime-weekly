@@ -122,6 +122,22 @@ class MarketDigestTests(TestCase):
                 ask_gateway({"markdown": MD}, "dummy-token")
         self.assertIsNone(_NoRedirect().redirect_request(None, None, 302, "", {}, "https://example.invalid"))
 
+    def test_http_request_sends_custom_user_agent_and_keeps_auth_headers(self):
+        response = Mock(status=200)
+        response.read.return_value = json.dumps(RESPONSE).encode("utf8")
+        opener = Mock()
+        opener.open.return_value.__enter__ = Mock(return_value=response)
+        opener.open.return_value.__exit__ = Mock(return_value=False)
+        with patch("scripts.market_ai_digest.build_opener", return_value=opener):
+            self.assertEqual(ask_gateway({"markdown": MD}, "dummy-token"), RESPONSE)
+            req = opener.open.call_args.args[0]
+            ua = req.get_header("User-agent")
+            self.assertIsNotNone(ua)
+            self.assertTrue(ua.strip())
+            self.assertNotIn("python-urllib", ua.lower())
+            self.assertEqual(req.get_header("Content-type"), "application/json")
+            self.assertEqual(req.get_header("Authorization"), "Bearer dummy-token")
+
     def test_real_report_hook_inserts_only_valid_matching_sidecar(self):
         class Files(list):
             def get_file_from_path(self, src):
