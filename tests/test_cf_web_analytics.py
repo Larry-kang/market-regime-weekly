@@ -5,7 +5,7 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-BEACON = """<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0ace16a0733842a2b26720897aad240c"}'></script>"""
+BEACON = """<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4ef9ee0f7037406595017bfd10348fdd"}'></script>"""
 META_TAG_RE = re.compile(r"<meta\b[^>]*>", re.IGNORECASE)
 ATTR_RE = re.compile(
     r"""([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))"""
@@ -24,6 +24,13 @@ class CloudflareWebAnalyticsTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.main_html = (ROOT / "overrides" / "main.html").read_text(encoding="utf-8")
+
+    def test_old_auto_inject_token_absent(self):
+        self.assertNotIn(
+            "0ace16a0733842a2b26720897aad240c",
+            self.main_html,
+            "overrides/main.html must not contain the old auto-inject Cloudflare Web Analytics token",
+        )
 
     def test_beacon_snippet_present_exactly_once(self):
         self.assertEqual(
