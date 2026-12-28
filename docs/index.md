@@ -4,7 +4,7 @@
 
 <nav class="report-entries" aria-label="最新報告">
   <a class="report-entry" href="daily/2026-12-28/"><strong>讀最新日報</strong><span>2026-12-28 市場日報</span></a>
-  <a class="report-entry" href="weekly/2026-12-21/"><strong>讀最新週報</strong><span>2026-12-21 市場週報</span></a>
+  <a class="report-entry" href="weekly/2026-12-28/"><strong>讀最新週報</strong><span>2026-12-28 市場週報</span></a>
 </nav>
 
 <p class="report-archives"><a href="daily/">日報歷史索引</a> <a href="weekly/">週報歷史索引</a></p>
@@ -12,7 +12,7 @@
 <div class="note-card report-summary">
   <p><strong>市場摘要</strong> <span class="report-date">更新：2026-12-28</span></p>
   <p>市場仍偏多，但TAIEX、S&P 500、QQQ已進入過熱或接近過熱，回檔後再布局會比追高舒服。</p>
-  <p class="report-freshness"><strong>部分標的資料較早：</strong>TAIEX（2026-12-24）</p>
+  <p class="report-freshness"><strong>部分標的資料較早：</strong>BTC（2026-12-27）、TAIEX（2026-12-24）、S&P 500（2026-12-24）、QQQ（2026-12-24）、黃金（2026-12-24）、美國 10Y（2026-12-24）、DXY（2026-12-24）、VIX（2026-12-24）</p>
 </div>
 
 ## 最新標的狀態
