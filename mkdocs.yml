@@ -77,6 +77,8 @@ extra_javascript:
     type: module
   - path: assets/asset-ranking.js
     type: module
+  - path: assets/search-excerpts.js
+    type: module
 
   - path: assets/market-header-nav.js
     type: module
